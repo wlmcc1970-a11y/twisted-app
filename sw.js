@@ -4,7 +4,7 @@
 // saved page, while the fresh one is fetched behind it and shows on the next open. Never a half page or an error page.
 // Bump CACHE when deploying updates (keep it in lockstep with the on-screen version stamp).
 
-const CACHE='twisted-v1030';   // 1.1.10 (Back closes the top window first); bump together with APP_VERSION in index.html
+const CACHE='twisted-v1032';   // 1.1.11 (opens faster; other phones' changes arrive without a restart); bump together with APP_VERSION in index.html
 const NAV_WAIT=250;
 const FONT_CACHE='twisted-fonts-v1';
 const LIB_CACHE='twisted-libs-v1';
