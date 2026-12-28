@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <style>:root{--fb-accent:#d4b84a;--fb-accent-ink:#1a140a}</style>
-<script>window.DIGIRUNE_FEEDBACK={app:'Twisted Companion',version:'1.1.9',endpoint:'https://digirune-feedback.will-6d6.workers.dev/report',siteKey:'0x4AAAAAAFW88K0K9FyRmEzA',fallbackEmail:'will@digirunestudios.com'};</script>
+<script>window.DIGIRUNE_FEEDBACK={app:'Twisted Companion',version:'1.1.10',endpoint:'https://digirune-feedback.will-6d6.workers.dev/report',siteKey:'0x4AAAAAAFW88K0K9FyRmEzA',fallbackEmail:'will@digirunestudios.com'};</script>
 <script src="digirune-feedback.js"></script>
 
 <script>
@@ -2079,7 +2079,7 @@ document.getElementById('main-nav').addEventListener('click',e=>{
   const id=btn.dataset.panel;
   _srArmed=false;   // a new section was chosen: Back no longer reopens old search results
   window.scrollTo(0,0);
-  try{history.pushState({panel:id},'');}catch{}
+  pushPage(id);
   document.querySelectorAll('.panel').forEach(p=>{p.classList.remove('active','fade-in','slide-left','slide-right');});
   document.querySelectorAll('.nav-btn').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-selected','false');});
   const panel=document.getElementById('panel-'+id);
@@ -2240,7 +2240,7 @@ const Store={
 };
 
 // ── APP VERSION (diagnostic) ─────────────────────────────
-const APP_VERSION='1.1.9';   // bump together with CACHE in sw.js (twisted-v1029 = 1.1.9)
+const APP_VERSION='1.1.10';   // bump together with CACHE in sw.js (twisted-v1030 = 1.1.10)
 
 // ── HTML ESCAPE HELPER (XSS guard for user-injected strings) ──
 function escapeHTML(s){
@@ -2265,19 +2265,52 @@ window.addEventListener('unhandledrejection',function(e){
 
 // ── HISTORY API / ANDROID BACK BUTTON SUPPORT ─────────────
 // Seed the initial state so the first back press has a target, then listen for popstate
-try{history.replaceState({panel:'welcome'},'');}catch{}
+try{const st=history.state,k=st&&st.panel?(st.layer||0)+(st.drfb?1:0):0;
+  history.replaceState(st&&st.panel?Object.assign({panel:st.panel},k?{layer:k}:{}):{panel:'welcome'},'');}catch{}
+// ── BACK BUTTON: one rule for every window (1.1.10) ──
+// Each open window owns one history step (state.layer counts them), so the phone's Back closes the top window first and
+// only then goes to the page before. Closed another way (X, a tap beside it, a choice), its step is taken away again.
+const LAYERS=[   // from the bottom up
+  {el:()=>document.getElementById('gm-dropdown'),on:e=>e.classList.contains('open'),close:e=>e.classList.remove('open')},
+  {el:()=>document.getElementById('translate-popup'),on:e=>e.style.opacity==='1',close:e=>{e.style.opacity='0';e.style.pointerEvents='none';}},
+  {el:()=>document.getElementById('mobile-menu'),on:e=>e.classList.contains('open'),close:()=>toggleMobileMenu()},
+  {el:()=>document.getElementById('search-overlay'),search:1,on:e=>e.style.display!=='none',close:e=>{_srArmed=false;e.style.display='none';}},
+  {el:()=>document.getElementById('char-modal'),on:e=>e.classList.contains('open'),close:e=>e.classList.remove('open')},
+  {el:()=>document.getElementById('combat-modal'),on:e=>e.classList.contains('open'),close:()=>closeCombatTracker()},
+  {el:()=>document.getElementById('ct-cdmg-input'),on:()=>true,close:e=>e.closest('.modal-overlay').remove()},
+  {el:()=>document.getElementById('term-tooltip'),on:()=>true,close:e=>e.remove()},
+  {el:()=>document.querySelector('.archive-letter-modal'),on:()=>true,close:e=>e.remove()}
+];
+let _backIgnore=0,_layerT=0;
+function openLayers(){return LAYERS.map(l=>({l,e:l.el()})).filter(x=>x.e&&x.l.on(x.e));}
+function backSteps(n){clearTimeout(_backIgnore);_backIgnore=setTimeout(()=>{_backIgnore=0;layersSoon();},600);try{history.go(-n);}catch{}}
+function layersSync(){
+  if(_backIgnore)return;   // a step is on its way: looked at again when it lands
+  const st=history.state||{};if(st.drfb)return;   // the report form looks after its own step
+  const have=st.layer||0,want=openLayers().length;
+  try{
+    if(want>have){const base=Object.assign({},st);delete base.search;for(let k=have+1;k<=want;k++)history.pushState(Object.assign({},base,{panel:activePanel(),layer:k}),'');}
+    else if(want<have)backSteps(have-want);
+  }catch{}
+}
+function layersSoon(){clearTimeout(_layerT);_layerT=setTimeout(layersSync,0);}
+function activePanel(){return((document.querySelector('.panel.active')||{}).id||'panel-welcome').replace('panel-','');}
+// A page chosen while a window's step is on top takes that step's place, so Back never lands on an empty step.
+function pushPage(id){try{const st=history.state||{};if(st.panel===id&&!st.search)return;history[st.layer&&!st.search?'replaceState':'pushState']({panel:id},'');}catch{}}
 window.addEventListener('popstate',function(e){
-  const id=(e.state&&e.state.panel)||'welcome';
-  // pushHistory=false: this IS a back/forward navigation; do not push another entry
-  // Search (walkthrough 2026-10-03): the X closing reopened results eats its own history step; and while
-  // reopened results are showing, Back closes them first and leaves the page underneath alone
-  if(_srIgnorePop){_srIgnorePop=false;return;}
-  const so=document.getElementById('search-overlay');
-  if(_srPushed&&so&&so.style.display!=='none'){_srPushed=false;_srArmed=false;so.style.display='none';return;}
-  _srPushed=false;
-  try{navTo(id,false);}catch{}
-  // Back from a search result: reopen the results for the same words, only while that search is still current
-  try{if(e.state&&e.state.search&&_srArmed)srRestore(e.state.search);}catch{}
+  const st=e.state||{};
+  if(_backIgnore){clearTimeout(_backIgnore);_backIgnore=0;layersSoon();return;}
+  let open=openLayers(),closed=0,search=0;
+  while(open.length>(st.layer||0)){const x=open.pop();x.l.close(x.e);closed++;if(x.l.search)search=1;}
+  if(!closed){if((st.panel||'welcome')!==activePanel())try{navTo(st.panel||'welcome',false);}catch{}}
+  // Back from a search result: show the results for the same words again, while that search is still current
+  if(st.search&&_srArmed&&!search)try{srRestore(st.search);}catch{}
+  layersSoon();
+});
+document.addEventListener('DOMContentLoaded',()=>{
+  const o=new MutationObserver(layersSoon);
+  ['gm-dropdown','translate-popup','mobile-menu','search-overlay','char-modal','combat-modal'].forEach(id=>{const e=document.getElementById(id);if(e)o.observe(e,{attributes:true,attributeFilter:['class','style']});});
+  o.observe(document.body,{childList:true});
 });
 
 // ── COLLAPSIBLE TUTORIAL SYSTEM ──────────────────────────
@@ -6420,22 +6453,21 @@ function globalSearch(q){
 // ── SEARCH: remember, restore and highlight (walkthrough 2026-10-03) ──
 // srMark stores the query on the current history entry, so Back from the page a result opened brings the
 // results back. A Character result opens a pop-up instead of a page, so it adds one entry of its own.
-var _srArmed=false,_srNav=false,_srPushed=false,_srIgnorePop=false;   // var: read by navTo, which can run before this line
-// forget saved results: Back will not reopen them, and a reopened-results history step is used up
+var _srArmed=false,_srNav=false;   // var: read by navTo, which can run before this line
+// forget saved results: Back will not reopen them
 function srForget(){
   _srArmed=false;
   try{if(history.state&&history.state.search){const st=Object.assign({},history.state);delete st.search;history.replaceState(st,'');}}catch(e){}
-  if(_srPushed){_srPushed=false;_srIgnorePop=true;try{history.back();}catch(e){_srIgnorePop=false;}}
 }
 function srMark(isPopup){
   try{
     const q=(document.getElementById('global-search')||{}).value||'';
     if(q.trim().length<2)return;
-    _srArmed=true;_srPushed=false;_srNav=true;setTimeout(()=>{_srNav=false;},0);
+    _srArmed=true;_srNav=true;setTimeout(()=>{_srNav=false;},0);
     const cur=(document.querySelector('.panel.active')||{}).id;
     const panel=cur?cur.replace('panel-',''):'welcome';
-    history.replaceState(Object.assign({},history.state||{},{panel:(history.state&&history.state.panel)||panel,search:q}),'');
-    if(isPopup)history.pushState({panel:panel,srPopup:1},'');
+    history.replaceState({panel:panel,layer:1,search:q},'');   // the search window's own step now stands for its results
+    if(isPopup)history.pushState({panel:panel,layer:1},'');   // and this one for the card that opens
   }catch(e){}
 }
 function srRestore(q){
@@ -6448,8 +6480,6 @@ function srRestore(q){
   inp.value=q;
   globalSearch(q);
   const r=document.getElementById('search-results');if(r)r.scrollTop=0;
-  // one history step for the reopened results, so the next Back closes them instead of moving the page
-  try{if(!(history.state&&history.state.srOverlay))history.pushState({panel:(history.state&&history.state.panel)||'welcome',srOverlay:1},'');_srPushed=true;}catch(e){}
 }
 // wraps each matched word in the result titles and previews with <mark>; text nodes only, so markup stays intact
 function srHighlight(root,q){
@@ -7120,15 +7150,16 @@ if('serviceWorker' in navigator){
   window.addEventListener('load',swStart);setTimeout(swStart,6000);
 }
 // "What's new": one card on Home after an update, once per version, on this phone only. A brand-new customer never sees it.
-const WHATS_NEW=['Two secret Tasks for each player, hidden until you tap.','Lock your phone mid-game: your cards and your spirit are still there.','Take two of the same Character where the book allows it.','Rules, cards and help corrected against the books.','Undo after Clear All and other one-tap wipes.'];
+const WHATS_NEW_FOR='1.1.9';   // change this, and the list, only when customers should see the card again
+const WHATS_NEW=['The phone\u2019s Back button closes the open card or menu first.','Two secret Tasks for each player, hidden until you tap.','Lock your phone mid-game: your cards and your spirit are still there.','Take two of the same Character where the book allows it.','Rules, cards and help corrected against the books.','Undo after Clear All and other one-tap wipes.'];
 function showWhatsNew(){
   try{
-    const K='twseen.v1',was=localStorage.getItem(K);if(was===APP_VERSION)return;
+    const K='twseen.v1',was=localStorage.getItem(K);if(was===WHATS_NEW_FOR)return;
     let old=!!was;if(!was)for(let i=0;i<localStorage.length;i++)if(/^twisted_(roster$|fav_|camp_|mission$|ct_(?!version$)|ess_)/.test(localStorage.key(i)||'')){old=true;break;}
-    if(!old||!WHATS_NEW.length){localStorage.setItem(K,APP_VERSION);return;}
+    if(!old||!WHATS_NEW.length){localStorage.setItem(K,WHATS_NEW_FOR);return;}
     const home=document.getElementById('panel-welcome');if(!home||document.getElementById('whats-new'))return;
     const c=document.createElement('section');c.id='whats-new';c.innerHTML='<h2>What\u2019s new</h2><ul>'+WHATS_NEW.map(t=>'<li>'+t+'</li>').join('')+'</ul><p>Your saved Companies are safe.</p>';
-    const b=document.createElement('button');b.type='button';b.textContent='Got it';b.onclick=()=>{try{localStorage.setItem(K,APP_VERSION);}catch{}c.remove();};c.appendChild(b);
+    const b=document.createElement('button');b.type='button';b.textContent='Got it';b.onclick=()=>{try{localStorage.setItem(K,WHATS_NEW_FOR);}catch{}c.remove();};c.appendChild(b);
     home.insertBefore(c,home.firstChild);
   }catch(e){}
 }
@@ -7172,7 +7203,7 @@ function navTo(id,pushHistory){
   window.scrollTo(0,0);
   if(pushHistory!==false&&!_srNav)_srArmed=false;   // a new section was chosen: Back no longer reopens old results
   if(pushHistory!==false){
-    try{history.pushState({panel:id},'');}catch{}
+    pushPage(id);
   }
   document.querySelectorAll('.panel').forEach(p=>{p.classList.remove('active','fade-in','slide-left','slide-right');});
   document.querySelectorAll('.nav-btn').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-selected','false');});
@@ -7240,6 +7271,7 @@ function navTo(id,pushHistory){
     document.querySelectorAll('.panel').forEach(p=>{p.classList.remove('active','fade-in','slide-left','slide-right');});
     document.querySelectorAll('.nav-btn').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-selected','false');});
 
+    _srArmed=false;pushPage(id);
     const panel=document.getElementById('panel-'+id);
     panel.classList.add('active',slideClass);
     panel.addEventListener('animationend',()=>panel.classList.remove(slideClass),{once:true});
@@ -7258,8 +7290,9 @@ document.addEventListener('DOMContentLoaded',function(){
   // Restore last active tab on refresh
   const lastPanel=sessionStorage.getItem('last_panel')||'welcome';
   if(lastPanel&&lastPanel!=='welcome'){
-    navTo(lastPanel);
+    navTo(lastPanel,!(history.state&&history.state.panel===lastPanel));
   }
+  layersSoon();
   setTimeout(function(){
     const splash=document.getElementById('splash-screen');
     if(splash){splash.style.opacity='0';setTimeout(()=>splash.remove(),800);}
