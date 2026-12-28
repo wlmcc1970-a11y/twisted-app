@@ -1,0 +1,196 @@
+/* Shared helpers for the three looks. Visual layer only: it moves and dresses the app's own nodes.
+   It never writes rules text, numbers, saves, sign-in or translate code. */
+(function(){
+var D=document,$=function(s,r){return (r||D).querySelector(s)},$$=function(s,r){return [].slice.call((r||D).querySelectorAll(s))};
+var LK=window.LK={look:D.documentElement.getAttribute('data-look'),$:$,$$:$$};
+var ART={"Bill Psyches":"bill_psyches","Nancy":"nancy","Feygin":"feygin","Dodger":"dodger","Ollyver":"ollyver","Sowerberry":"sowerberry","Ratcatcha":"ratcatcha","Shrike":"shrike","Nouveau":"nouveau","M'Dusa":"m_dusa","Launcelot":"launcelot","Nightingale":"nightingale","Tesla":"tesla","Gretel & Hansel":"gretel_and_hansel","Blacksmith":"blacksmith","Highwaywoman":"highwaywoman","Lancer":"lancer","Flower Seller":"flower_seller","Teacher":"teacher","Gamekeeper":"gamekeeper","Sailor":"sailor","Miner":"miner","Carter":"carter","Agatha":"agatha","Hercule":"hercule","Indigo Ford":"indigo_ford","Horace De Havilland":"horace_de_havilland","Avatar of Set":"avatar_of_set","Guardian Dervish":"guardian_dervish","Guardian Hunter":"guardian_hunter","Hound of Set":"hound_of_set","Overseer of Hounds":"overseer_of_hounds","Rotten Mummy":"rotten_mummy","Scarab Mummy":"scarab_mummy"};
+LK.fig=function(n){return ART[n]?'look/art/fig/'+ART[n]+'.webp':''};
+var el=LK.el=function(t,c,h){var e=D.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+/* the old gold is written into hundreds of style attributes: take out color and type, keep layout */
+var OLD=/212,\s*184,\s*74|--brass|--parch|--copper|--rust|--green|--iron|26,\s*18,\s*8|Josefin|Cinzel|Fell|107,|200,160,60|61,170,133|220,56,56|154, 143|#9a8f7a|255,255,255,\.35/;
+var SEEN=new WeakMap(),TEXT=['color','font-family','font-size','letter-spacing','text-shadow','text-transform','accent-color','opacity'];
+var TIER={'160, 160, 160':'1','100, 170, 100':'2','80, 130, 200':'3','200, 160, 60':'4'};
+/* The old skin's colors are written into the pages by hand. Meaning is kept as a class (red, green, tier, button), the color itself goes. Layout and show/hide are never touched. */
+LK.strip=function(root){if(!root)return;$$('[style]',root).forEach(function(e){
+  var a=e.getAttribute('style');if(SEEN.get(e)===a)return;
+  if(/^(google|apple)-signin-btn$/.test(e.id)||e.classList.contains('lk-gs')||e.classList.contains('tw-plate')||e.classList.contains('char-hero-bg')||e.closest('.ee-sigil,svg,.lh,.lk-face,.tw-tray,#translate-popup')){SEEN.set(e,a);return}
+  var s=e.style,bg=s.background+s.backgroundColor+s.backgroundImage,all=s.cssText,B=e.tagName==='BUTTON',c=e.classList;
+  if(/50%/.test(s.borderRadius)&&e.tagName==='SPAN'&&/em/.test(s.width)){SEEN.set(e,a);return}   /* a faction's dot */
+  for(var k in TIER)if(all.replace(/,(?! )/g,', ').indexOf(k)>-1&&/delight/.test((e.closest('[id^=delight-]')||{}).id||''))c.add('lk-t'+TIER[k]);
+  if(!B&&(bg||s.borderColor)&&/220, ?56, ?56/.test(all))c.add('lk-red');else if(!B&&(bg||s.borderColor)&&/61, ?170, ?133/.test(all))c.add('lk-grn');
+  if(B&&/220, ?56, ?56/.test(all))c.add('lk-b3');
+  TEXT.forEach(function(p){if(p!=='opacity'||!/^0$/.test(s.opacity))s.removeProperty(p)});
+  if(bg&&!/url\(/.test(bg)&&!/transparent$/.test(bg)){s.background=''}
+  if(!/none/.test(s.border)&&(s.border||s.borderTop||s.borderLeft||s.borderBottom||s.borderColor)){s.border='';s.borderColor='';if(!c.contains('lk-was'))c.add('lk-was')}
+  s.boxShadow='';if(s.outline)s.outline='';
+  SEEN.set(e,e.getAttribute('style'))
+})};
+/* ---------- which page am I on ---------- */
+LK.page=function(){var p=$('.panel.active');return p?p.id.slice(6):'welcome'};
+var FAC={dickensians:'dickensians',servants:'servants',scions:'scions',guild:'guild'};
+LK.fac=function(n){try{var f=String(getFaction(n)).toLowerCase();for(var k in FAC)if(f.indexOf(k)>-1)return k;if(/sand|egypt/.test(f))return 'scions'}catch(e){}return 'dickensians'};
+/* ---------- header: the publisher's own white wordmark from the rulebook banner, in place of retyped letters ---------- */
+LK.header=function(){var l=$('.logo-twisted');if(l&&!l.classList.contains('lk-wm')){l.classList.add('lk-wm')}};
+/* ---------- home ---------- */
+LK.homeCards=function(){var o={};$$('#panel-welcome .welcome-card').forEach(function(c){
+  var m=/navTo\('(\w+)'\)/.exec(c.getAttribute('onclick')||'');var k=m?m[1]:(/toggleSearch/.test(c.getAttribute('onclick')||'')?'search':'shop');
+  c.setAttribute('data-k',k);if(!$('.lk-pic',c)){c.insertBefore(el('span','lk-pic'),c.firstChild);var t=el('span','lk-txt');[$('.wc-title',c),$('.wc-desc',c)].forEach(function(x){x.innerHTML=x.innerHTML.replace(/&nbsp;/g,' ');t.appendChild(x)});c.appendChild(t)}
+  if(c.tagName==='DIV'){c.setAttribute('role','button');c.tabIndex=0;c.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click()}}}
+  o[k]=c});return o};
+LK.sign=function(){ /* optional sign-in on Home: the app's real buttons do the work */
+  var b=el('div','lk-sign'),note=$('#sync-note');b.appendChild(el('div','lk-opt','Optional'));
+  if(note){var n=el('p','lk-note',note.innerHTML.replace(/^\s*Optional\.\s*/,'').replace(/ style="[^"]*"/g,''));b.appendChild(n)}
+  ['google','apple'].forEach(function(k){var o=$('#'+k+'-signin-btn');if(!o)return;var c=o.cloneNode(true);c.removeAttribute('id');c.style.display='flex';c.classList.add('lk-gs');c.onclick=function(){o.click()};b.appendChild(c)});
+  return b};
+/* ---------- character pop-up ---------- */
+LK.modal=function(){var b=$('#m-body');if(!b||!b.firstElementChild||b.firstElementChild.classList.contains('lh'))return;
+  var n=$('#m-name').textContent,h=b.firstElementChild,k=h.children;h.classList.add('lh');h.removeAttribute('style');
+  ['lh-bg','lh-art','lh-shade','lh-cap','lh-pts'].forEach(function(c,i){if(k[i]){k[i].classList.add(c);k[i].removeAttribute('style')}});
+  var cap=$('.lh-cap',h);if(cap){cap.children[0].className='lh-name';cap.children[1].className='lh-role';cap.children[0].removeAttribute('style');cap.children[1].removeAttribute('style')}
+  var im=$('img',h);if(im&&LK.fig(n)){im.src=LK.fig(n);im.classList.add('lk-fig')}else h.classList.add('lk-crest');
+  var pt=$('.lh-pts span',h);if(pt)pt.removeAttribute('style');
+  var L=$('.life-bar',b);if(L&&L.parentElement!==b)L.parentElement.classList.add('lk-life');
+  $$('#m-body>.highlight-box').forEach(function(x){x.classList.add('lk-lore')});
+  $$('.modal-section',b).forEach(function(s){var t=$('.modal-section-title',s);s.setAttribute('data-s',t?t.textContent.trim().toLowerCase().split(' ')[0]:'act')});
+  $('#char-modal').setAttribute('data-fac',LK.fac(n));var ab=$('.modal-section[data-s=act] button',b);if(ab)ab.classList.toggle('rem',/Remove/.test(ab.textContent));LK.strip(b);if(LK.onModal)LK.onModal(b,n)};
+/* ---------- company ---------- */
+LK.company=function(){var p=$('#panel-company');if(!p||!$('.bldr-summary',p))return;$$('.bldr-roster-item:not(.lk-r)',p).forEach(function(r){r.classList.add('lk-r');
+  var nm=$('.bldr-char-name',r).textContent,meta=$('.bldr-char-meta',r),pic=el('span','lk-face');
+  if(meta){r.setAttribute('data-fac',LK.fac(nm));if(LK.fig(nm))pic.innerHTML='<img alt="" src="'+LK.fig(nm)+'">';else{try{var c=getCharCrest(nm,meta.textContent.split(' · ')[0],getFaction(nm));pic.innerHTML=c.svg||''}catch(e){}pic.classList.add('crest')}}
+  else{r.setAttribute('data-fac','delight');pic.innerHTML='<svg class="gi"><use href="#gi-delights"/></svg>'}
+  r.insertBefore(pic,r.firstChild)});
+  if(!$('.lk-lead',p)&&LK.onCompany)LK.onCompany(p)};
+/* ---------- dice: the four tools the page already has, one at a time, picked from a small menu ---------- */
+LK.dice=function(){var s=$('#panel-dice .dice-section');if(!s||s.classList.contains('lk-d'))return;s.classList.add('lk-d');
+  var c=[].slice.call(s.children),sc=c[0],mn=c[1],dm=c[2],op=c[3],T=[['main','Dice',mn,'gi-dice'],['opp','Opposed Roll',op,'gi-crossed-swords'],['dmg','Damage Calculator',dm,'gi-impact-point'],['sc','Scatter Die',sc,'gi-grenade']];
+  var nav=el('div','lk-dtabs');nav.setAttribute('role','tablist');s.insertBefore(nav,s.firstChild);
+  T.forEach(function(t,i){t[2].classList.add('lk-tool','tool-'+t[0]);s.appendChild(t[2]);var b=el('button','lk-dtab','<svg class="gi" aria-hidden="true"><use href="#'+t[3]+'"/></svg><span>'+t[1]+'</span>');b.type='button';b.setAttribute('role','tab');b.setAttribute('data-t',t[0]);
+    b.onclick=function(){$$('.lk-dtab',nav).forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});T.forEach(function(q){q[2].classList.toggle('on',q===t)})};nav.appendChild(b);if(!i)b.click()});
+  $$('.dice-btns .d-btn',s).forEach(function(b){var m=/rollD\((\d+)\)/.exec(b.getAttribute('onclick'));if(m){b.setAttribute('data-d',m[1]);b.innerHTML='<span class="lk-die" aria-hidden="true">'+LK.die(+m[1])+'</span><span class="lk-dl">'+b.textContent+'</span>'}});
+  var dn=$('#dn'),st=el('div','lk-stage');dn.parentNode.insertBefore(st,dn);st.appendChild(el('span','lk-bigdie',LK.die(20)));st.appendChild(dn);
+  var _r=window.rollD;if(_r&&!_r.lk){window.rollD=function(n){$('.lk-bigdie',st).innerHTML=LK.die(n);st.setAttribute('data-d',n);$$('.dice-btns .d-btn').forEach(function(b){b.classList.toggle('lk-last',b.getAttribute('data-d')==n)});return _r.apply(this,arguments)};window.rollD.lk=1}
+  if(LK.onDice)LK.onDice(s)};
+/* flat facet drawings of the real dice shapes */
+LK.die=function(n){var P={4:['50,8 94,86 6,86',['50,8 50,62 6,86','50,8 50,62 94,86','6,86 50,62 94,86']],6:['50,6 90,26 90,74 50,94 10,74 10,26',['50,6 90,26 50,48 10,26','10,26 50,48 50,94 10,74','90,26 50,48 50,94 90,74']],8:['50,4 92,50 50,96 8,50',['50,4 72,58 28,58','50,4 72,58 92,50','50,4 28,58 8,50','28,58 72,58 50,96','8,50 28,58 50,96','92,50 72,58 50,96']],
+  10:['50,5 92,42 92,58 50,95 8,58 8,42',['50,5 74,56 50,70 26,56','50,5 74,56 92,42','50,5 26,56 8,42','8,42 26,56 8,58','92,42 74,56 92,58','8,58 26,56 50,70 50,95','92,58 74,56 50,70 50,95']],
+  12:['50,4 80,14 97,40 97,62 79,87 50,96 21,87 3,62 3,40 20,14',['50,24 76,43 66,74 34,74 24,43','50,4 80,14 76,43 50,24','50,4 20,14 24,43 50,24','80,14 97,40 97,62 76,43','20,14 3,40 3,62 24,43','97,62 79,87 66,74 76,43','3,62 21,87 34,74 24,43','79,87 50,96 21,87 34,74 66,74']],
+  20:['50,3 91,26 91,74 50,97 9,74 9,26',['50,22 77,68 23,68','50,3 50,22 91,26','50,3 50,22 9,26','50,22 77,68 91,26','50,22 23,68 9,26','91,26 77,68 91,74','9,26 23,68 9,74','77,68 91,74 50,97','23,68 9,74 50,97','23,68 77,68 50,97']]}[n];
+  return '<svg viewBox="0 0 100 100" aria-hidden="true">'+P[1].map(function(p,i){return '<polygon class="fc f'+i+'" points="'+p+'"/>'}).join('')+'<polygon class="rim" points="'+P[0]+'"/></svg>'};
+/* ---------- section openers ---------- */
+LK.opener=function(){D.documentElement.setAttribute('data-page',LK.page());$$('.section-header').forEach(function(h){if(!$('.lk-op',h)){h.insertBefore(el('div','lk-op'),h.firstChild)}})};
+var busy=false;
+LK.run=function(){busy=true;try{LK.header();LK.opener();LK.strip($('main'));LK.company();LK.dice();LK.modal();if($('#panel-welcome .tw-home-wrap')&&!$('#panel-welcome .lk-home'))LK.home();if(LK.each)LK.each()}catch(e){console.error('look',e)}busy=false};
+LK.start=function(){LK.strip($('header'));LK.strip($('#mobile-menu'));LK.run();
+  var t=0;new MutationObserver(function(){if(t)return;t=1;Promise.resolve().then(function(){t=0;if(!busy)LK.run()})}).observe(D.body,{childList:true,subtree:true});
+  new MutationObserver(function(){D.documentElement.setAttribute('data-page',LK.page())}).observe($('main'),{attributes:true,attributeFilter:['class'],subtree:true})};
+})();
+/* A. The Book Comes Alive */
+LK.home=function(){var el=LK.el,$=LK.$,w=$('#panel-welcome .tw-home-wrap');if(!w)return;var C=LK.homeCards(),H=el('div','lk-home');
+  var hero=el('div','lk-hero');hero.appendChild($('.welcome-title'));H.appendChild(hero);
+  function grp(t,cls,ks){H.appendChild(el('h2','lk-h',t));var g=el('div',cls);ks.forEach(function(k){g.appendChild(C[k])});H.appendChild(g)}
+  grp('Start here','lk-chap',['company','characters','rules']);
+  var f=el('div','lk-find');f.appendChild(C.search);H.appendChild(f);
+  grp('At the table','lk-grid',['dice','missions','eye','canopic']);
+  grp('In the books','lk-grid',['lore','campaign','abilities','alchemancy','delights','features']);
+  var s=el('div','lk-shop');s.appendChild(C.shop);H.appendChild(s);H.appendChild(LK.sign());
+  var ft=el('div','lk-foot');[].slice.call(w.children).forEach(function(c){if(c!==H&&!c.classList.contains('tw-home-art')&&!c.classList.contains('welcome-grid')&&!c.classList.contains('welcome-divider'))ft.appendChild(c)});H.appendChild(ft);w.appendChild(H)};
+LK.onCompany=function(p){var el=LK.el,$=LK.$,l=el('div','lk-lead lk-line'),n=0;
+  LK.$$('.bldr-roster-item:not([data-fac=delight])',p).forEach(function(r){var i=LK.$('.lk-face img',r);if(!i||n>=(innerWidth<701?5:8))return;n++;var c=i.cloneNode();c.onclick=function(){openChar($('.bldr-char-name',r).textContent)};l.appendChild(c)});
+  if(n){var pl=$('#company-pills')||$('.tut-wrap',p);pl.parentNode.insertBefore(l,pl.nextSibling)}else{l.style.display='none';p.appendChild(l)}
+  var t=$('.tut-wrap',p);if(t)p.appendChild(t);
+  LK.$$('div',p).forEach(function(d){if(/^\s*Delights \(\d+pts\)\s*$/.test(d.textContent)&&!d.classList.contains('lk-dhead')){d.classList.add('lk-dhead');d.parentNode.classList.add('lk-dwrap')}})};
+/* The pick: hosts on the three Home banners, and the Dice Library tray on the dice page */
+(function(){var H={company:'bill_psyches',characters:'launcelot',rules:'carter'},h0=LK.home;
+LK.home=function(){h0();var st=LK.$('.lk-shop .wc-title');if(st&&!LK.$('img',st))st.innerHTML=st.innerHTML.replace('Twisted','<img class="tw-word" src="look/art/orn/logo.webp" alt="Twisted">');Object.keys(H).forEach(function(k){var c=LK.$('.lk-chap [data-k='+k+']');if(!c||LK.$('.tw-host',c))return;var i=LK.el('img','tw-host');i.alt='';i.src='look/art/fig/'+H[k]+'.webp';c.appendChild(i)})};
+LK.onDice=function(s){var $=LK.$,el=LK.el,D=window.TWDice;if(!D)return;
+  /* Built like the Sheetmancer Dice Library: tray with a tag on every die, one result bar, the controls, the Roll button. */
+  var nav=$('.lk-dtabs',s),box=el('div','tw-tray','<canvas role="button" tabindex="0" aria-label="Dice tray. Tap to roll."></canvas><div class="tw-chips" aria-hidden="true"></div><span class="tw-grab"></span><span class="tw-hint">Tap to roll · hold, then flick to throw</span>'),cv=$('canvas',box),chips=$('.tw-chips',box);
+  nav.parentNode.insertBefore(box,nav.nextSibling);
+  var bar=el('div','tw-bar','<div class="tw-top"><div class="tw-idle">Tap Roll or the tray.</div></div>'),top=$('.tw-top',bar);box.parentNode.insertBefore(bar,box.nextSibling);
+  var slot=function(k,ns){var d=el('div','tw-res');d.setAttribute('data-t',k);ns.forEach(function(n){if(n)d.appendChild(n)});top.appendChild(d);return d};
+  var hist=$('#roll-history'),hh=hist.previousElementSibling,line=el('div','tw-last');
+  slot('main',[$('#dn'),$('#dspec')]);slot('opp',[$('#opp-res'),$('#opp-clear-btn')]);slot('dmg',[$('#dmg-res'),$('#dmg-det'),$('#dmg-clear-btn')]);slot('sc',[$('#scatter-result'),$('#scatter-detail'),$('#scatter-clear-btn')]);
+  top.appendChild(el('button','tw-snd','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path class="w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>'));
+  hh.classList.add('tw-hh');line.appendChild(hh.firstElementChild);line.appendChild(hist);line.appendChild(hh.lastElementChild);hh.remove();bar.appendChild(line);
+  var bt=$('.dice-btns',s);bt.appendChild($('.primary',bt));
+  var cmp=$('#scatter-compass'),scw=cmp.parentNode;cmp.classList.add('tw-old');
+  LK.$$('.lk-tool',s).forEach(function(t){t.classList.add('tw-ctl')});
+  var lastD=20,tool=function(){return $('.lk-dtab.on',nav).getAttribute('data-t')};
+  var pick=function(n){var a=new Uint32Array(1),m=4294967296-4294967296%n;do crypto.getRandomValues(a);while(a[0]>=m);return a[0]%n+1};
+  /* The app's own functions still do all the wording and sums. The numbers are chosen first, the dice land on them, then the app's function runs with those numbers. */
+  var withNums=function(v,f){var R=Math.random,i=0;Math.random=function(){var x=v[i++];return x?(x[0]-.5)/x[1]:R()};try{return f()}finally{Math.random=R}};
+  var done={};
+  var show=function(k){bar.setAttribute('data-t',k);bar.classList.toggle('has',!!done[k]);chips.innerHTML=''};
+  var tag=function(p,t,c){if(!p)return;var x=el('span','tw-chip'+(c?' '+c:''));x.textContent=t;chips.appendChild(x);var W=chips.clientWidth,H=chips.clientHeight,w=x.offsetWidth/2,h=x.offsetHeight;x.style.left=Math.max(w+4,Math.min(W-w-4,p.x))+'px';x.style.top=Math.max(4,Math.min(H-h-4,p.y-h-(c&&c.indexOf('tip')>-1?-6:24)))+'px';[].forEach.call(chips.children,function(q){if(q===x)return;var A=x.getBoundingClientRect(),Q=q.getBoundingClientRect();if(A.left<Q.right&&A.right>Q.left&&A.top<Q.bottom&&A.bottom>Q.top){var t=q.offsetTop+(q.offsetTop>H/2?-h-4:h+4);x.style.top=Math.max(4,Math.min(H-h-4,t))+'px'}})};
+  var go=function(k,items,f,aim,x){if(D.busy){D.skip();return}chips.innerHTML='';box.classList.add('used');s.classList.add('tw-rolling');
+    D.roll(items,function(){s.classList.remove('tw-rolling');withNums(items.map(function(i){return[i.value,i.sides]}),f);done[k]=1;bar.classList.add('has')},aim,{arrow:x&&x.arrow,after:function(){var q=D.spots(),t=x.tags();q.dice.forEach(function(p,i){tag(p,t[i][0],t[i][1])});if(q.tip&&x.tip){var A=x.arrow.deg*Math.PI/180;tag({x:q.tip.x+Math.sin(A)*34,y:q.tip.y-Math.cos(A)*20+(Math.cos(A)>.5?-12:-18)},x.tip(),'win tip')}}})};
+  var o={rollD:window.rollD,rollOpp:window.rollOpp,rollDmg:window.rollDmg,rollScatter:window.rollScatter},V=function(){return window._oppVals||{}};
+  var ot=function(x){var v=V()[x],n=x==='a'?'Attacker':'Defender';return n+' '+(v.mod?v.raw+(v.mod>0?' + ':' − ')+Math.abs(v.mod)+' = '+v.total:v.total)};
+  var win=function(x){var a=V().a,b=V().b;return a&&b&&(x==='a'?a.total>b.total:b.total>a.total)?'win':''};
+  window.rollD=function(n,aim){lastD=n;var v=pick(n);go('main',[{sides:n,value:v}],function(){o.rollD(n)},aim,{tags:function(){return[[String(v),n===20&&v===20?'win':n===20&&v===1?'bad':'']]}})};window.rollD.lk=1;
+  window.rollOpp=function(x,aim){go('opp',[{sides:20,value:pick(20),second:x==='b'}],function(){o.rollOpp(x)},aim,{tags:function(){return[[ot(x),win(x)]]}})};
+  window.rollBoth=function(aim){go('opp',[{sides:20,value:pick(20)},{sides:20,value:pick(20),second:1}],function(){o.rollOpp('a');o.rollOpp('b')},aim,{tags:function(){return[[ot('a'),win('a')],[ot('b'),win('b')]]}})};
+  window.rollDmg=function(aim){var n=parseInt($('#dd').value.slice(1)),v=pick(n);go('dmg',[{sides:n,value:v}],o.rollDmg,aim,{tags:function(){return[['D'+n+': '+v,'']]}})};
+  window.rollScatter=function(aim){var d=pick(8),i=pick(6);go('sc',[{sides:8,value:d},{sides:6,value:i,second:1}],o.rollScatter,aim,{arrow:{deg:(d-1)*45,dist:i},tags:function(){return[[String(d),''],[i+'"','']]},tip:function(){return $('#scatter-result').textContent}})};
+  var roll=function(aim){({main:function(){rollD(lastD,aim)},opp:function(){rollBoth(aim)},dmg:function(){rollDmg(aim)},sc:function(){rollScatter(aim)}})[tool()]()};
+  var rest=function(k){var n=parseInt($('#dd').value.slice(1));D.ring(k==='sc'?'num':'cog');D.still({main:[{sides:lastD,value:lastD}],opp:[{sides:20,value:14},{sides:20,value:9,second:1}],dmg:[{sides:n,value:n}],sc:[{sides:8,value:8},{sides:6,value:6,second:1}]}[k])};
+  cv.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();roll()}};
+  show('main');
+  Promise.all([document.fonts.load('700 40px Zilla','0123456789'),document.fonts.load('600 40px Zilla','0')]).catch(function(){}).then(function(){D.mount(cv,$('.tw-grab',box),roll);rest('main');
+    LK.$$('.dice-btns .d-btn',s).forEach(function(b){$('.lk-die',b).innerHTML='<img alt="" src="'+D.thumb(+b.getAttribute('data-d'))+'">'});
+    LK.$$('.lk-dtab',nav).forEach(function(b){b.addEventListener('click',function(){if(D.busy)D.skip();var k=b.getAttribute('data-t');show(k);rest(k)})});
+    $('#dd').addEventListener('change',function(){if(tool()==='dmg'&&!D.busy){chips.innerHTML='';rest('dmg')}});});
+  LK.$$('#opp-clear-btn,#dmg-clear-btn,#scatter-clear-btn',bar).concat([line.lastElementChild]).forEach(function(b){b.addEventListener('click',function(){var k=b===line.lastElementChild?'main':tool();done[k]=0;if(tool()===k)show(k)})});
+  var sb=$('.tw-snd',bar);sb.type='button';sb.setAttribute('aria-label','Dice sounds');sb.setAttribute('aria-pressed','true');sb.onclick=function(){var on=!D.sound();D.sound(on);sb.setAttribute('aria-pressed',on)}};
+})();
+(function(){var F={dickensians:'#3F4A1D',servants:'#006A71',scions:'#9A5508',guild:'#50605C'};LK.each=function(){LK.$$('.char-card:not(.tw-c)').forEach(function(c){c.classList.add('tw-c');var n=LK.$('.char-name',c);if(n)c.style.setProperty('--fc',F[LK.fac(n.textContent.trim())])})}})();
+/* the Archivist's Letter card appears after all five eggs are found: give it a place on the new Home */
+(function(){var e0=LK.each;LK.each=function(){e0&&e0();var a=LK.$('.welcome-card.archives'),g=LK.$$('.lk-grid')[1];if(a&&g&&a.parentNode!==g){a.setAttribute('data-k','archives');var t=LK.el('span','lk-txt');[LK.$('.wc-title',a),LK.$('.wc-desc',a)].forEach(function(x){t.appendChild(x)});a.innerHTML='';a.appendChild(LK.el('span','lk-pic'));a.appendChild(t);g.appendChild(a)}}})();
+/* one Search on Home is enough (list item 29) */
+(function(){var e0=LK.each;LK.each=function(){e0&&e0();LK.$$('.lk-foot button').forEach(function(b){if(/Search Everything/.test(b.textContent))b.style.display='none'})}})();
+
+
+
+/* ===================== EVERY OTHER PAGE ===================== */
+(function(){
+var $=LK.$,$$=LK.$$,el=LK.el,D=document;
+/* a page that has no painting of its own yet in the picked look takes the one it already had */
+/* help: a question mark in the banner, the words stay where they open */
+LK.help=function(){$$('.panel .tut-wrap').forEach(function(w){var p=w.closest('.panel'),h=$('.section-header',p),b=$('.tut-btn',w);if(!h||!b||$('.lk-q',h))return;
+  var q=el('button','lk-q','?');q.type='button';q.setAttribute('aria-label',b.textContent.trim());q.title=b.textContent.trim();
+  q.onclick=function(){b.click();var body=$('.tut-body',w);q.setAttribute('aria-expanded',body.classList.contains('open'));w.classList.toggle('lk-open',body.classList.contains('open'));if(body.classList.contains('open'))setTimeout(function(){var y=w.getBoundingClientRect().top;if(y>innerHeight*.6)scrollBy({top:y-160,behavior:'smooth'})},60)};
+  h.appendChild(q);if($('.tut-body',w).classList.contains('open')){w.classList.add('lk-open');q.setAttribute('aria-expanded','true')}})};
+/* ---------- the bar that stays put ---------- */
+var PLAY=[['dice','Dice Roller'],['missions','Missions'],['eye','Eye of The Engine'],['canopic','Canopic Jars'],['alchemancy','Alchemancy'],['campaign','Campaign']],LOOK=[['search','Search'],['characters','Characters'],['rules','Rules'],['abilities','Abilities'],['delights','Delights'],['features','Features'],['lore','Lore']];
+var ICON={search:'gi-search',company:'gi-company'};
+function ic(k){var b=$('.nav-btn[data-panel='+k+'] use');return '<svg class="gi" aria-hidden="true"><use href="'+(b?b.getAttribute('href'):'#'+(ICON[k]||'gi-'+k))+'"/></svg>'}
+var HOUSE='<svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3 2.5 11.2l1.3 1.5L5 11.7V21h5.5v-6h3v6H19v-9.3l1.2 1 1.3-1.5z"/></svg>';
+function close(){var s=$('#lk-sheet');if(s)s.remove()}
+function sheet(k,title,list){var open=$('#lk-sheet');close();if(open&&open.getAttribute('data-k')===k)return;
+  var s=el('div','','<div class="lk-sh" role="dialog" aria-label="'+title+'"><div class="lk-sht">'+title+'</div><div class="lk-shg"></div></div>');s.id='lk-sheet';s.setAttribute('data-k',k);
+  s.onclick=function(e){if(e.target===s)close()};var g=$('.lk-shg',s);
+  list.forEach(function(x){if(D.body.classList.contains('game-mode')){var n=$('.nav-btn[data-panel='+x[0]+']');if(n&&n.classList.contains('game-hidden'))return}
+    var b=el('button','lk-shb',ic(x[0])+'<span translate="no">'+x[1]+'</span>');b.type='button';if(LK.page()===x[0])b.classList.add('on');b.onclick=function(){close();x[0]==='search'?toggleSearch():navTo(x[0])};g.appendChild(b)});
+  D.body.appendChild(s);var f=$('.lk-shb',s);if(f)f.focus({preventScroll:true})}
+LK.bar=function(){if($('#lk-bar'))return;var b=el('nav','');b.id='lk-bar';b.setAttribute('aria-label','Main places');
+  [['welcome','Home',HOUSE],['company','Company',ic('company')],['play','Play',ic('dice')],['look','Look it up',ic('rules')]].forEach(function(x){var t=el('button','',x[2]+'<span>'+x[1]+'</span>');t.type='button';t.setAttribute('data-b',x[0]);
+    t.onclick=function(){if(x[0]==='play')sheet('play','At the table',PLAY);else if(x[0]==='look')sheet('look','In the books',LOOK);else{close();if(LK.page()===x[0])scrollTo({top:0,behavior:'smooth'});else navTo(x[0])}};b.appendChild(t)});
+  D.body.appendChild(b);
+  try{LAYERS.unshift({el:function(){return $('#lk-sheet')},on:function(){return true},close:function(e){e.remove()}})}catch(e){}};
+LK.barNow=function(){var p=LK.page(),k=p==='welcome'?'welcome':p==='company'?'company':PLAY.some(function(x){return x[0]===p})?'play':'look';$$('#lk-bar button').forEach(function(b){var on=b.getAttribute('data-b')===k;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})};
+/* rules: choosing a chapter takes you to its first line */
+D.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.rules-nav-item');if(b)setTimeout(function(){var c=$('.rules-content');if(c)scrollTo({top:c.getBoundingClientRect().top+scrollY-84,behavior:'smooth'})},30)});
+/* the figure stands beside its numbers, however many there are */
+LK.onModal=function(b){var st=$('.modal-stats',b),a=$('.lh-art',b);if(!st||!a)return;var go=function(){if(!a.isConnected)return;var h=st.offsetHeight,t=st.getBoundingClientRect().top-b.getBoundingClientRect().top;if(!h)return;a.style.setProperty('top',Math.round(t-12)+'px','important');a.style.setProperty('height',Math.round(h+12)+'px','important')};go();requestAnimationFrame(go);setTimeout(go,350)};
+/* each essence in its own words */
+LK.signed=function(){var b=$('#sync-btn'),h=$('.lk-sign');if(!h)return;var on=/^(Synced|Signed in|Saved on)/.test(($('#sync-status')||{}).textContent||'')||(b&&b.style.display!=='none'&&/Sign out/.test(b.textContent));if(h.hidden!==!!on)h.hidden=!!on};
+var e0=LK.each;LK.each=function(){e0&&e0();LK.signed();var eg=$('#panel-dice .ee-sigil'),tb=$('#panel-dice .section-title');if(eg&&tb&&eg.parentNode!==tb)tb.appendChild(eg);   /* the hidden mark needs a place that shows on all four tools */
+  LK.help();LK.bar();LK.barNow();LK.strip($('#search-overlay'));LK.strip($('#combat-modal'));LK.strip($('#mobile-menu'));
+  $$('.camp-missions[style*="grid-template"]').forEach(function(x){x.style.gridTemplateColumns=''});
+  /* the publisher's own map of each deployment, from Madame Moon's Mission Matrix (pages 63 to 65), with the book's own words about the colors */
+  $$('#mission-result .m-detail:not(.lk-m)').forEach(function(d){d.classList.add('lk-m');var v=$('.m-dval',d),n=v&&/^(\d+)\. /.exec(v.textContent);if(!n||!/Deployment/.test(($('.m-dlbl',d)||{}).textContent||''))return;var i=+n[1];if(!(i>=1&&i<=10))return;
+    var f=el('figure','lk-map','<img alt="" src="look/art/map/'+i+'.webp" width="540" height="540"><figcaption>The deployment zones are marked on the graphics shown in orange and green for two player games and you then add in one or more of the purple zones for extra players if needed.</figcaption>');f.firstChild.alt='Map: '+v.textContent.replace(/^\d+\. /,'');v.parentNode.insertBefore(f,v.nextSibling)});
+  $$('main button.lk-was:not(.lk-b)').forEach(function(b){if(/^[+\u2212\u2713\u2715\u00d7]$/.test(b.textContent.trim()))b.classList.add('lk-round');b.classList.add('lk-b')})};
+})();
+
+LK.start();LK.ok=true;

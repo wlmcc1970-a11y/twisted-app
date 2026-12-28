@@ -4,7 +4,8 @@
 // saved page, while the fresh one is fetched behind it and shows on the next open. Never a half page or an error page.
 // Bump CACHE when deploying updates (keep it in lockstep with the on-screen version stamp).
 
-const CACHE='twisted-v1034';   // 1.1.12 (points limit, rename and copy for each Company); bump together with APP_VERSION in index.html
+const CACHE='twisted-v1036';   // 1.1.13 (the new look is inside, switched off); bump together with APP_VERSION in index.html
+const LOOK_CACHE='twisted-look-6f4e530a4c';   // the new look's own files: only on phones where it is switched on
 const NAV_WAIT=250;
 const FONT_CACHE='twisted-fonts-v1';
 const LIB_CACHE='twisted-libs-v1';
@@ -14,15 +15,22 @@ self.addEventListener('install',e=>e.waitUntil(
   caches.open(CACHE).then(c=>c.addAll(ASSETS.map(u=>new Request(u,{cache:'no-cache'})))).then(()=>self.skipWaiting())
 ));
 
+// A phone that already shows the new look gets the new files with the update, before the old ones go.
+self.addEventListener('install',e=>e.waitUntil(caches.keys().then(k=>k.some(x=>x.indexOf('twisted-look-')===0)?fetch('./look/files.json',{cache:'no-cache'}).then(r=>r.json()).then(l=>caches.open(LOOK_CACHE).then(c=>Promise.allSettled(l.files.map(u=>c.match(u).then(h=>h||c.add(new Request(u,{cache:'reload'}))))))):0).catch(()=>{})));
+
 self.addEventListener('activate',e=>e.waitUntil(
   caches.keys().then(keys=>Promise.all(
-    keys.filter(k=>k!==CACHE&&k!==FONT_CACHE&&k!==LIB_CACHE&&k!==ART_CACHE).map(k=>caches.delete(k))
+    keys.filter(k=>k!==CACHE&&k!==LOOK_CACHE&&k!==FONT_CACHE&&k!==LIB_CACHE&&k!==ART_CACHE).map(k=>caches.delete(k))
   )).then(()=>self.clients.claim())
 ));
 
 self.addEventListener('fetch',e=>{
   // Only handle GET requests — ignore POST/PUT/etc.
   if(e.request.method!=='GET')return;
+  if(/\/look\//.test(new URL(e.request.url).pathname)&&new URL(e.request.url).origin===self.location.origin&&!/files\.json$/.test(e.request.url)){
+    e.respondWith(caches.open(LOOK_CACHE).then(c=>c.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request).then(res=>{if(res&&res.status===200)c.put(e.request,res.clone());return res;}).catch(()=>new Response('',{status:504,statusText:'Offline'})))));
+    return;
+  }
   if(pkArtResponse(e))return;   // Polish Kit art folder (art/): precached, cache-first
 
   const url=new URL(e.request.url);

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <style>:root{--fb-accent:#d4b84a;--fb-accent-ink:#1a140a}</style>
-<script>window.DIGIRUNE_FEEDBACK={app:'Twisted Companion',version:'1.1.12',endpoint:'https://digirune-feedback.will-6d6.workers.dev/report',siteKey:'0x4AAAAAAFW88K0K9FyRmEzA',fallbackEmail:'will@digirunestudios.com'};</script>
+<script>window.DIGIRUNE_FEEDBACK={app:'Twisted Companion',version:'1.1.13',endpoint:'https://digirune-feedback.will-6d6.workers.dev/report',siteKey:'0x4AAAAAAFW88K0K9FyRmEzA',fallbackEmail:'will@digirunestudios.com'};</script>
 <script src="digirune-feedback.js"></script>
 
 <script>
@@ -2286,7 +2286,7 @@ const Store={
 };
 
 // ── APP VERSION (diagnostic) ─────────────────────────────
-const APP_VERSION='1.1.12';   // bump together with CACHE in sw.js (twisted-v1034 = 1.1.12)
+const APP_VERSION='1.1.13';   // bump together with CACHE in sw.js (twisted-v1036 = 1.1.13)
 
 // ── HTML ESCAPE HELPER (XSS guard for user-injected strings) ──
 function escapeHTML(s){
@@ -2682,7 +2682,7 @@ function eeSigilHTML(key,inlineStyle){
   <div style="text-align:center;margin-top:2rem;padding-top:1rem;border-top:1px solid rgba(212,184,74,.1)">
     <div style="font-family:'Josefin Sans',sans-serif;font-size:.68rem;letter-spacing:.15em;color:var(--brass-dark);text-transform:uppercase">Developed by</div>
     <a href="https://www.digirunestudios.com" target="_blank" rel="noopener" style="font-family:'IM Fell English',serif;font-size:.95rem;color:var(--brass);letter-spacing:.04em;margin-top:.2rem;text-decoration:none;display:block;transition:color .3s" onmouseover="this.style.color='var(--brass-light)'" onmouseout="this.style.color='var(--brass)'" translate="no">DigiRune Studios</a>
-    <div style="font-family:'Josefin Sans',sans-serif;font-size:.68rem;color:rgba(212,197,169,.55);margin-top:.3rem" translate="no">Twisted © Demented Games · App © DigiRune Studios · Version ${APP_VERSION} · Icons by <a href="https://game-icons.net" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline" translate="no">game-icons.net</a> (CC BY 3.0)</div>
+    <div style="font-family:'Josefin Sans',sans-serif;font-size:.68rem;color:rgba(212,197,169,.55);margin-top:.3rem" translate="no">Twisted © Demented Games · App © DigiRune Studios · <span id="app-version">Version ${APP_VERSION}</span> · Icons by <a href="https://game-icons.net" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline" translate="no">game-icons.net</a> (CC BY 3.0)</div>
     <a href="#" data-feedback style="display:inline-block;margin-top:.5rem;min-height:44px;line-height:44px;font-family:'Josefin Sans',sans-serif;font-size:.75rem;color:var(--brass,#d4b84a);text-decoration:underline">Report a problem or suggest an idea</a>
   </div>
 </div>`;
@@ -8568,5 +8568,29 @@ else document.addEventListener('DOMContentLoaded',xlRestore);
 
 </script>
 <script src="digirune-keepawake.js" defer></script>
+<script>
+/* ── THE NEW LOOK, SWITCHED OFF (1.1.13) ──
+   Nothing here runs for customers: the look's files are only fetched after seven taps on the version line at the foot of Home, and only on that phone.
+   One switch for every section. The switch is phone-only (no twisted_ in front, so it never syncs) and touches no saves. */
+(function(){
+  var KEY='twlook.v1',on=false;try{on=localStorage.getItem(KEY)==='1';}catch(e){}
+  window.__look={on:on,
+    set:function(v){
+      if(!v){try{localStorage.removeItem(KEY);}catch(e){}
+        var back=function(){location.reload();};caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x.indexOf('twisted-look-')===0;}).map(function(x){return caches.delete(x);}));}).then(back,back);return;}
+      showToast('Getting the new look\u2026',60000);
+      var go=function(){try{localStorage.setItem(KEY,'1');}catch(e){}location.reload();};
+      var name='',late=new Promise(function(a,no){setTimeout(no,45000);});
+      Promise.race([late,fetch('look/files.json',{cache:'no-cache'}).then(function(x){if(!x.ok)throw 0;return x.json();}).then(function(l){name=l.cache;   /* everything first, so it also opens without a signal */
+        return caches.open(l.cache).then(function(c){return Promise.all(l.files.map(function(u){return c.match(u).then(function(h){return h||c.add(new Request(u,{cache:'reload'}));});}));});
+      })]).then(go,function(){if(name&&window.caches)caches.delete(name);   /* nothing half-fetched is left on the phone */
+        showToast('The new look could not be fetched. Check your connection, then try again.',6000);});
+    }};
+  if(on){document.write('<link rel="stylesheet" href="look/look.css" onerror="window.__lookBad=1"><script src="look/tw-dice3d.js" onerror="window.__lookBad=1"><\/script><script src="look/look.js" onerror="window.__lookBad=1"><\/script>');
+    addEventListener('load',function(){if(window.__lookBad||!window.LK||!LK.ok){[].forEach.call(document.querySelectorAll('link[href^="look/"]'),function(l){l.remove();});try{localStorage.removeItem(KEY);}catch(e){}location.reload();}});}   /* half a look is never shown: back to the old one */
+  var n=0,t=0;
+  document.addEventListener('click',function(e){var v=e.target.closest&&e.target.closest('#app-version');if(!v)return;clearTimeout(t);t=setTimeout(function(){n=0;},1500);if(++n>=7){n=0;window.__look.set(!on);}});
+})();
+</script>
 </body>
 </html>
