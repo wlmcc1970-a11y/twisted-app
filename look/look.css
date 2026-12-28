@@ -740,3 +740,212 @@ main .bldr-empty{color:var(--ink)!important;font-family:Zilla,serif!important;fo
 
 .modal-overlay:has(#ct-cdmg-input) #ct-cdmg-ok{color:#fff!important;font-weight:700}
 #term-tooltip .tooltip-close{padding:0!important;width:48px!important;height:48px!important;display:grid;place-items:center}
+
+/* ===================== THE BOOK COVER, ON EVERY PAGE =====================
+   Home is the Core Rulebook's cover; every other page is bound in the same cloth, in its own chapter's color. */
+:root{--cloth:url(art/cov/cloth.webp);--plum:var(--band);--edge:9px;--drop:calc(100vw*.1315)}
+html[data-page=welcome]{--edge:11px}
+html{--plum:var(--band)}#char-modal .modal{--plum:var(--band)}#char-modal[data-fac=scions] .modal{--plum:#8A4A06}
+header{background:var(--cloth) center top/553px 167px,var(--band)!important}
+.lk-wm{background-image:url(art/cov/logo.webp)!important}
+/* the page edge */
+main{position:relative}
+main::before,main::after{content:"";position:absolute;top:0;bottom:0;width:var(--edge);background:var(--cloth) 0 0/553px 167px,var(--band);box-shadow:0 0 8px rgba(20,18,10,.55);z-index:0;pointer-events:none}
+main::before{left:0}main::after{right:0}
+/* chapter opener: cloth, scroll, full-strength painting, and a clean closing edge */
+.section-header.tw-banner{background:var(--cloth) center -74px/553px 167px,var(--band);z-index:2}
+.lk-op::before{-webkit-mask-image:none!important;mask-image:none!important;background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,0) 62%),var(--op) center var(--opy,40%)/cover}
+.lk-op::after{background:var(--cloth) center/553px 167px,var(--bandimg) center top/100% 100% no-repeat;-webkit-mask:var(--bandimg) center top/100% 100% no-repeat;mask:var(--bandimg) center top/100% 100% no-repeat;filter:none}
+.section-header.tw-banner::after{content:"";position:absolute;left:0;right:0;top:calc(100% + var(--oph,calc(var(--drop) + 75px)) - 1px);height:10px;background:var(--cloth) center/553px 167px,var(--band);box-shadow:0 4px 7px rgba(35,31,32,.4);z-index:1}
+/* ---- Home: the cover itself ---- */
+html[data-page=welcome] header{background:none!important;z-index:5}
+html[data-page=welcome] .header-icon-btn,html[data-page=welcome] .hamburger-btn,html[data-page=welcome] .hib-cap{color:#F6EFD9!important}
+.lk-home{position:relative}
+.lk-hero{height:342px!important;margin-top:var(--up,-103px)!important;z-index:2}
+.lk-hero .welcome-title{z-index:3;top:80px!important;width:min(344px,90vw)!important;height:117px!important;background:url(art/cov/logo.webp) center/contain no-repeat!important;filter:drop-shadow(0 3px 4px rgba(0,0,0,.55))}
+.lk-hero::before{top:0;bottom:0;height:auto!important;-webkit-mask-image:none!important;mask-image:none!important;background:url(art/cov/head.webp) 0 0/100% 224px no-repeat,url(art/cov/foot.webp) 0 100%/412px 61px no-repeat,var(--cloth) 0 100%/553px 39px no-repeat,linear-gradient(#3F4A1D,#3F4A1D) 0 100%/100% 39px no-repeat,url(art/cov/cover-art.webp) center 172px/max(100%,412px) auto no-repeat!important;filter:drop-shadow(0 4px 5px rgba(35,31,32,.5))}
+.lk-h{position:relative;z-index:2;color:#EDEBC4!important;text-shadow:0 1px 2px rgba(0,0,0,.7);font-size:30px;height:61px;line-height:39px;padding-top:22px;box-sizing:border-box;margin:18px 0 16px;background:url(art/cov/foot.webp) 0 100%/412px 61px no-repeat,var(--cloth) 0 100%/553px 39px repeat-x,linear-gradient(#3F4A1D,#3F4A1D) 0 100%/100% 39px no-repeat;filter:drop-shadow(0 3px 4px rgba(35,31,32,.45))}
+.lk-hero+.lk-h{margin:-39px 0 0!important;height:39px;line-height:40px;padding:0;background:none;filter:none;z-index:4}
+.lk-chap{padding:0 20px}.lk-chap .welcome-card{margin-top:24px;filter:drop-shadow(0 3px 3px rgba(35,31,32,.35))}.lk-chap .welcome-card:first-child{margin-top:34px}
+.lk-chap .welcome-card::before{background:var(--cloth) center/553px 167px,var(--b)}
+.lk-chap .welcome-card::after{background:var(--cloth) center/553px 167px,var(--bi) center/100% 100% no-repeat;-webkit-mask:var(--bi) center/100% 100% no-repeat;mask:var(--bi) center/100% 100% no-repeat;filter:none}
+.lk-find{margin:20px 22px 0}.lk-grid{padding-left:20px!important;padding-right:20px!important}
+.lk-shop{margin-left:20px;margin-right:20px}.lk-shop .welcome-card{background:var(--cloth) center/553px 167px,#7A1F1B!important}
+.lk-sign{margin-left:22px;margin-right:22px}.lk-foot{padding:0 24px}
+@media (min-width:701px){:root{--edge:20px}html[data-page=welcome]{--edge:22px}
+ .lk-hero{height:560px!important}.lk-hero .welcome-title{width:480px!important;height:163px!important;top:84px!important}
+ .lk-hero::before{background:url(art/cov/head-wide.webp) 0 0/100% 340px no-repeat,url(art/cov/foot.webp) 0 100%/412px 61px no-repeat,var(--cloth) 0 100%/553px 39px repeat-x,linear-gradient(#3F4A1D,#3F4A1D) 0 100%/100% 39px no-repeat,url(art/pic/wide-rooftops.webp) center 96%/100% auto no-repeat,#1a1510!important}
+ .lk-chap,.lk-grid{padding-left:34px!important;padding-right:34px!important}}
+/* ---- one color story: the page's own, never the old pink ---- */
+.lk-foot a,.lk-note a,main a:not([class]),#mobile-menu a,main .term-link{color:#7A1F1B!important}
+.lk-tool .card-title,.rules-nav-item.active,.opp-side .opp-val,.tw-last .roll-hist>* span,#search-overlay button{color:var(--band)!important}
+.tw-res .dice-num,#dmg-res,#scatter-result,.tooltip-title{color:#7A1F1B!important}
+#mobile-menu .mobile-nav-item:not(.active) .gi,#mobile-menu .mobile-nav-item:not(.active) .ig{fill:#3F4A1D!important;color:#3F4A1D!important}
+.char-card .fav-btn{border-color:#7A1F1B!important;color:#7A1F1B!important}.char-card .fav-btn:not(.fav-active){color:transparent!important;-webkit-text-stroke-color:#7A1F1B}.char-card .fav-btn.fav-active{background:#7A1F1B!important;color:#fff!important}
+.tooltip-card,#term-tooltip>div,.tooltip-example,#search-overlay input,#search-overlay div:has(>input){border-color:var(--band)!important}.lk-sh{border-top-color:var(--band)}
+.bldr-roster-item[data-fac=delight]{border-left-color:#7A1F1B!important}.tw-chip.win{background:#7A1F1B}
+#lk-bar{background:var(--cloth) center/553px 167px,#26301A;border-top-color:#86934E}
+html:not([data-page=welcome]) #lk-bar{background:var(--cloth) center/553px 167px,color-mix(in srgb,var(--band) 72%,#000)}
+
+/* ===================== EVERY PAGE ITS OWN SCENE ===================== */
+/* a taller painting, and room under it */
+:root{--oph:calc(var(--drop) + 112px)}
+html:not([data-page=dice]) .section-header.tw-banner{margin-bottom:calc(var(--oph) + 26px)!important}
+html:not([data-page=dice]) .section-header.tw-banner>.lk-op{height:var(--oph)!important}
+html[data-page=dice] .section-header.tw-banner::after{display:none}
+/* faction and chapter colors, from the publisher's own books */
+html:is([data-page=characters],[data-page=lore])[data-tab=dickensians]{--band:#3F4A1D;--fil:#6B7540;--bandimg:url(art/orn/band-green.svg);--op:url(art/pic/dickensians-army.webp);--opy:34%}
+html:is([data-page=characters],[data-page=lore])[data-tab=servants]{--band:#006A71;--fil:#4E9EA3;--bandimg:url(art/orn/band-teal.svg);--op:url(art/pic/servants-army.webp);--opy:36%}
+html:is([data-page=characters],[data-page=lore])[data-tab=scions]{--band:#8A4A06;--fil:#C98A3C;--bandimg:url(art/orn/band-brown.svg);--op:url(art/pic/egypt-cover.webp);--opy:52%}
+html:is([data-page=characters],[data-page=lore])[data-tab=guild]{--band:#4C5F5B;--fil:#9FB1B2;--bandimg:url(art/orn/band-slate.svg);--op:url(art/pic/guild-rooftops.webp);--opy:62%}
+html[data-page=lore][data-tab=engine]{--op:url(art/pic/time-bubble.webp);--opy:60%}html[data-page=lore][data-tab=factions]{--op:url(art/pic/lore-old-london.webp);--opy:12%}
+html[data-page=rules][data-tab=turn]{--op:url(art/pic/street-masked-lady.webp);--opy:24%}html[data-page=rules][data-tab=favour]{--op:url(art/pic/time-bubble.webp);--opy:60%}
+html[data-page=rules][data-tab=movement]{--op:url(art/pic/dodger-motor.webp);--opy:30%}html[data-page=rules][data-tab=ranged]{--op:url(art/pic/servants-four.webp);--opy:12%}
+html[data-page=rules][data-tab=closecombat]{--op:url(art/pic/launcelot.webp);--opy:30%}html[data-page=rules][data-tab=alcsystem]{--op:url(art/pic/alchemist-blue.webp);--opy:50%}
+html[data-page=rules][data-tab=states]{--op:url(art/pic/roaring-brute.webp);--opy:46%}html[data-page=rules][data-tab=terrain]{--op:url(art/pic/lore-old-london.webp);--opy:30%}
+html[data-page=rules][data-tab=grenades]{--op:url(art/pic/bills-den.webp);--opy:66%}html[data-page=rules][data-tab=company]{--op:url(art/pic/dickensians-army.webp);--opy:34%}
+html[data-page=rules][data-tab=canopic]{--op:url(art/pic/set-throne.webp);--opy:44%}
+html[data-page=eye]{--band:#2C1C57;--fil:#7A6AA6;--bandimg:url(art/orn/band-violet.svg)}
+html[data-page=missions]{--op:url(art/pic/coach-robbery.webp);--opy:34%}
+.lk-op::before{transition:background-image .25s}
+/* anything that opens and closes is a strip of the cover */
+main .card:has(>.card-title [class$=chev]){padding:0!important;border:0!important;background:none!important}
+main .card>.card-title:has([class$=chev]){position:relative;background:var(--cloth) center/553px 167px,var(--band)!important;color:#F3ECCF!important;padding:12px 44px 12px 16px!important;margin:0!important;border-radius:3px;font-size:26px!important;min-height:56px;display:flex;align-items:center;gap:10px;text-shadow:0 1px 2px rgba(0,0,0,.6);box-shadow:0 3px 5px rgba(35,31,32,.35)}
+main .card>.card-title [class$=chev]{position:absolute;right:14px;top:50%;margin-top:-14px;font-size:24px;line-height:28px}
+main .card:has(>.card-title [class$=chev])>:not(.card-title){background:var(--cardbg);border:1.5px solid var(--line);border-top:0;padding:14px!important}
+main .invoc-power-tag{background:var(--band)!important}
+/* pencil drawings from the books */
+.tw-sk{text-align:center;margin:22px auto 24px;pointer-events:none}.tw-sk img{width:auto;max-width:min(78%,340px);max-height:250px;opacity:.88}
+/* ---- Abilities ---- */
+.tw-let{height:38px;margin:18px 0 10px;padding-left:16px;background:var(--cloth) center/553px 167px,var(--band);border-radius:3px;box-shadow:0 3px 5px rgba(35,31,32,.35);display:flex;align-items:center}
+.tw-let::before{content:attr(data-l);font:400 30px/1 Smythe,serif;color:#F3ECCF;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.tw-let:first-child{margin-top:4px}
+/* ---- Delights ---- */
+.tw-shelf{display:flex;justify-content:space-between;align-items:flex-end;gap:6px;height:112px;padding:0 6px 6px;margin:4px 0 16px;border-bottom:12px solid var(--band);border-image:linear-gradient(#5A4A22,#33270F) 1;pointer-events:none}
+.tw-shelf img{min-width:0;max-width:19%;max-height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 4px 3px rgba(35,31,32,.4))}
+main .tw-has{position:relative;min-height:128px;padding-right:118px!important}
+.tw-item{position:absolute;right:12px;bottom:12px;width:96px;height:calc(100% - 24px);max-height:118px;object-fit:contain;object-position:right bottom;filter:drop-shadow(0 4px 3px rgba(35,31,32,.35));pointer-events:none}
+#panel-delights .tw-has{padding-right:12px!important}#panel-delights .tw-has>div{padding-right:0}#panel-delights .tw-has>div:not(:first-child){padding-right:104px!important}#panel-delights .tw-has .tw-item{height:auto;max-height:92px;width:92px}
+#panel-delights .tw-has{min-height:150px}
+/* ---- Features ---- */
+.tw-strip{height:112px;margin:-14px -14px 12px;background:var(--p) center var(--y,40%)/cover;border-bottom:5px solid var(--band)}
+.tw-strip[data-f="4"]{--y:43%}.tw-strip[data-f="13"]{--y:60%}.tw-strip[data-f="16"]{--y:42%}.tw-strip[data-f="20"]{--y:60%}.tw-strip[data-f="3"]{--y:52%}.tw-strip[data-f="7"]{--y:12%}
+/* ---- Eye of The Engine ---- */
+.tw-deck{display:block;position:relative;width:132px;height:184px;margin:14px auto 14px;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tw-deck i{position:absolute;inset:0;border-radius:8px;background:url(art/card/back.webp) center/100% 100%;box-shadow:0 2px 5px rgba(0,0,0,.45);transition:transform .2s}
+.tw-deck i:nth-child(1){transform:translate(7px,6px) rotate(4deg)}.tw-deck i:nth-child(2){transform:translate(4px,4px) rotate(2deg)}.tw-deck i:nth-child(3){transform:translate(2px,1px) rotate(-1.5deg)}
+.tw-deck:active i:nth-child(4){transform:translateY(-10px) rotate(-3deg)}
+#eye-drawn{perspective:1200px}
+#eye-drawn>.tw-eye{position:relative;max-width:420px;margin:0 auto 20px!important;padding:0 18px 58px!important;border:0!important;border-radius:14px!important;overflow:hidden;background:#F8F1DF url(art/orn/paper.webp) center/cover!important;box-shadow:0 5px 14px rgba(20,14,34,.5)!important;text-align:center;animation:twFace .34s ease-out .3s both!important}
+.tw-eye-h{display:block;width:calc(100% + 36px);margin:0 -18px 12px;height:auto}.tw-eye-f{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto}
+#eye-drawn .tw-eye .tw-eye-n{font-family:Zilla,serif!important;font-size:27px!important;font-weight:700;font-style:italic;line-height:1.1;color:#4A1D4E!important}
+#eye-drawn .tw-eye .tw-eye-n .gi{color:#4A1D4E}
+#eye-drawn .tw-eye>div{justify-content:center!important;flex-wrap:wrap;gap:6px}#eye-drawn .tw-eye div{text-align:center}#eye-drawn .tw-eye [class*=lk-r],#eye-drawn .tw-eye [class*=lk-g]{text-align:left}
+.tw-back{position:absolute;inset:0;display:none}
+@keyframes twFace{from{transform:rotateY(-88deg)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){#eye-drawn>.tw-eye{animation:none!important}}
+/* ---- Canopic Jars ---- */
+.tw-jars{display:flex;justify-content:center;align-items:flex-end;gap:16px;height:170px;margin:2px 0 14px;pointer-events:none}.tw-jars img{max-height:100%;min-width:0;max-width:32%;object-fit:contain;object-position:bottom}
+main .can-deck .jar-icon{display:none!important}
+main .can-deck{border:0!important;background:none!important}
+main .spirit-card{position:relative;border-radius:12px!important;border-top:0!important;outline:0!important;padding:88px 18px 20px!important;background:#F8F1DF url(art/orn/paper.webp) center/cover!important;box-shadow:0 5px 14px rgba(40,22,4,.45)!important;overflow:hidden}
+main .spirit-card>div:first-child{position:absolute;left:0;right:0;top:0;height:72px;margin:0!important;padding:8px 16px;align-items:center!important;background:var(--cloth) center/553px 167px,#8A4A06;border-bottom:3px solid #C98A3C}
+main .spirit-card>div:first-child *{color:#FFF6E0!important}main .spirit-card .sp-name{font-size:33px!important}
+/* ---- Missions ---- */
+main .mission-box.tw-wait{text-align:center;padding:4px 0 26px!important;min-height:0!important}
+main .mission-box.tw-wait>div{padding:0 20px!important;margin:0!important}
+.tw-table{display:block;width:min(100%,448px);margin:0 auto 6px;filter:drop-shadow(0 10px 8px rgba(35,31,32,.4));pointer-events:none}
+main .mission-box:not(.tw-wait) .m-name{background:var(--cloth) center/553px 167px,var(--band);color:#F3ECCF!important;padding:12px 14px;margin:0 0 14px!important;border-radius:3px;text-shadow:0 1px 2px rgba(0,0,0,.6);box-shadow:0 3px 5px rgba(35,31,32,.35)}
+main .m-detail{padding-top:0!important;overflow:hidden}main .m-detail>.m-dlbl:first-child{margin:0 -14px 12px;padding:8px 14px;background:var(--cloth) center/553px 167px,var(--band);color:#F3ECCF!important;font-size:19px!important}main .m-detail>.m-dlbl:first-child *{color:inherit!important;fill:currentColor}
+/* ---- Campaign ---- */
+main .card.tw-intro{padding:0 16px 18px!important;overflow:hidden}
+.tw-side{height:190px;margin:0 -16px 16px;background:url(art/pic/feygin-tall.webp) center 15%/cover;border-bottom:6px solid var(--band)}
+main .act-head{min-height:132px!important;align-items:flex-end!important;padding:12px 16px!important;border-radius:4px!important;background:linear-gradient(rgba(20,8,34,0) 20%,rgba(24,8,40,.9) 88%),var(--ap) center var(--ay,30%)/cover!important;border-bottom:6px solid #410B5F!important;box-shadow:0 4px 8px rgba(35,31,32,.4)!important;text-shadow:0 1px 3px #000,0 0 10px rgba(0,0,0,.8)}
+.camp-act[data-act="1"]{--ap:url(art/pic/dodger-motor.webp);--ay:26%}.camp-act[data-act="2"]{--ap:url(art/pic/servants-four.webp);--ay:6%}.camp-act[data-act="3"]{--ap:url(art/pic/nancy-lab.webp);--ay:24%}.camp-act[data-act="4"]{--ap:url(art/pic/witch-duel.webp);--ay:40%}.camp-act[data-act="5"]{--ap:url(art/pic/dickensians-army.webp)}
+/* ---- Alchemancy: the publisher's element counters ---- */
+main .pip{width:29px!important;height:29px!important;border:0!important;border-radius:50%;background:var(--tk) center/100% 100% no-repeat!important;filter:grayscale(1) opacity(.32)!important}
+main .pip.full{background:var(--tk) center/100% 100% no-repeat!important;filter:drop-shadow(0 2px 2px rgba(35,31,32,.4))!important}
+.pip-fire,.sc-fire{--tk:url(art/tok/fire.webp)}.pip-earth,.sc-earth{--tk:url(art/tok/earth.webp)}.pip-air,.sc-air{--tk:url(art/tok/air.webp)}.pip-water,.sc-water{--tk:url(art/tok/water.webp)}
+main .ess-pips{gap:3px!important}
+main .school-card{background:var(--cloth) center/553px 167px,var(--sc)!important;padding:12px 8px 14px!important;opacity:1!important;box-shadow:0 3px 6px rgba(35,31,32,.4)!important}
+main .school-card .sc-icon{display:block;width:74px;height:74px;margin:0 auto 6px;background:var(--tk) center/contain no-repeat;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}main .school-card .sc-icon>*{display:none!important}
+#panel-alchemancy .invoc-list h3{color:#fff!important;padding:9px 12px;border-radius:3px;background:var(--cloth) center/553px 167px,var(--hc);text-shadow:0 1px 2px rgba(0,0,0,.6);box-shadow:0 3px 5px rgba(35,31,32,.35)}#panel-alchemancy .invoc-list h3 *{color:inherit!important;fill:currentColor}
+#il-fire{--hc:#8F2B12}#il-earth{--hc:#3F4A1D}#il-air{--hc:#1F6476}#il-water{--hc:#1E447B}#panel-alchemancy .invoc-power-tag{background:var(--hc)!important}#panel-alchemancy .invoc-name{color:var(--hc)!important}
+/* ---- My Company: the crew stands in the scene ---- */
+html[data-page=company]{--op:url(art/pic/bills-den.webp);--opy:40%}
+#panel-company .section-header .lk-op::before{display:block!important}
+#panel-company.tw-crew .section-header{margin-bottom:0!important}#panel-company.tw-crew .section-header .lk-op{height:var(--drop)!important}#panel-company.tw-crew .section-header .lk-op::before{display:none!important}#panel-company.tw-crew .section-header::after{display:none}
+#panel-company>.lk-lead{position:relative;margin:0 0 22px!important;padding:calc(var(--drop) + 58px) 16px 10px!important;background:linear-gradient(rgba(10,6,4,.35),rgba(10,6,4,.25) 45%,rgba(10,6,4,.62)),var(--cop,url(art/pic/lore-old-london.webp)) center 40%/cover;box-shadow:0 4px 7px rgba(35,31,32,.4);z-index:1}
+#panel-company>.lk-lead::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:var(--cloth) center/553px 167px,var(--band)}
+#company-pills{margin-bottom:12px!important}
+#panel-company>.lk-lead img{filter:drop-shadow(0 0 10px rgba(255,226,170,.35)) drop-shadow(0 5px 4px rgba(0,0,0,.6))}
+html[data-tab=servants]{--cop:url(art/pic/lamplight-sparks.webp)}html[data-tab=scions]{--cop:url(art/pic/carters-camp.webp)}html[data-tab=guild]{--cop:url(art/pic/guild-rooftops.webp)}
+/* ---- Characters ---- */
+main .char-card .char-hero-overlay{background:var(--cloth) center/553px 167px,var(--cb,var(--band))!important}
+/* ---- Rules and Lore ---- */
+#panel-rules .rule-block h3{background:var(--cloth) center/553px 167px,var(--band);color:#F3ECCF!important;margin:-1px -1px 14px!important;padding:9px 12px!important;text-shadow:0 1px 2px rgba(0,0,0,.6)}#panel-rules .rule-block h3 *{color:inherit!important;fill:currentColor}
+
+.tw-plate2{height:210px;margin:22px calc(var(--edge) - 16px);background:var(--p) center 35%/cover;border-top:6px solid var(--band);border-bottom:6px solid var(--band);box-shadow:0 4px 8px rgba(35,31,32,.35)}
+.tw-plate2[data-n=servants-army]{background-position:center 30%}@media (min-width:701px){.tw-plate2{height:340px}.tw-sk img{max-height:320px}}
+
+/* the deck stands beside its count, so every button is on the first screen */
+#panel-eye>div:has(>#eye-count){display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:center;gap:0 6px}
+#panel-eye>div:has(>#eye-count)>*{grid-column:1/-1}
+#panel-eye>div:has(>#eye-count)>.tw-deck{grid-column:1/5;grid-row:1/3;width:92px;height:128px;margin:0 auto 14px}
+#panel-eye>div:has(>#eye-count)>div:first-child{grid-column:5/-1;grid-row:1;align-self:end;color:var(--band)!important;padding-bottom:4px;text-align:left;font-size:clamp(24px,7vw,31px);white-space:nowrap}#panel-eye>div:has(>#eye-count)>div:first-child *{color:inherit!important}
+#panel-eye>div:has(>#eye-count)>#eye-count{grid-column:5/-1;grid-row:2;align-self:start;text-align:left;margin:0 0 14px!important}
+#panel-eye>div:has(>#eye-count)>.lk-b:not(.draw-btn){grid-column:1/8;justify-self:end;margin:8px 0 0!important}#panel-eye>div:has(>#eye-count)>.newgame-btn{grid-column:8/-1;justify-self:start;margin:8px 0 0!important}
+
+main .feature-card>.tw-strip+div>div>div:first-child span{font-size:21px;font-weight:700;color:var(--red)}
+.can-deck .tw-jars~div:not([class]):not([id]):has(+#can-count){font-family:Smythe,serif;font-size:32px;color:#8A4A06;line-height:1.05}
+main .spirit-entry>div:first-child{gap:10px}main .spirit-entry>div:first-child>*:first-child{min-width:0;flex:1}
+#panel-company>.lk-lead{height:auto!important;min-height:0!important}#panel-company>.lk-lead img{height:112px!important}
+@media (max-width:385px){main .pip{width:25px!important;height:25px!important}}
+#panel-company>.lk-lead img{height:128px!important}#panel-company>.lk-lead img[src*=dodger]{height:100px!important}#panel-company>.lk-lead img[src*=hound]{height:78px!important}
+/* ---- a character's own page ---- */
+.lh-cap{background:var(--cloth) center/553px 167px,var(--band)!important}
+.lh-cap::after{background:var(--cloth) center/553px 167px,var(--bandimg) center/100% 100% no-repeat!important;-webkit-mask:var(--bandimg) center/100% 100% no-repeat;mask:var(--bandimg) center/100% 100% no-repeat;filter:none!important}
+#char-modal .modal{box-shadow:inset 9px 0 0 var(--band),inset -9px 0 0 var(--band)!important}
+/* ---- search: old London waits under the box until there is something to show ---- */
+#search-overlay{padding-top:0!important}
+#search-overlay::before{content:"";position:absolute;left:0;right:0;top:0;height:92px;background:var(--cloth) center/553px 167px,#3F4A1D;border-bottom:4px solid #86934E;z-index:0}
+#search-overlay>*{position:relative;z-index:1}#search-overlay div:has(>#global-search){margin-top:18px!important;background:none!important;border:0!important;box-shadow:none!important}#search-results{margin-top:30px!important;max-height:calc(100dvh - 122px)!important}
+#search-overlay:has(#search-results:empty)::after{content:"";position:absolute;left:0;right:0;top:96px;bottom:0;background:linear-gradient(rgba(0,0,0,.35),transparent 30%),url(art/pic/guild-dawn.webp) center 60%/cover}
+/* ---- menu and sheets ---- */
+#mobile-menu .mobile-menu-header{background:var(--cloth) center/553px 167px,#3F4A1D;border-bottom:4px solid #86934E!important;margin:0}
+.mobile-menu-header>span{background-image:url(art/cov/logo.webp)!important;width:170px!important;height:58px!important}
+.lk-sh{padding-top:0!important;border-top:0!important}.lk-sht{background:var(--cloth) center/553px 167px,var(--band);color:#F3ECCF!important;margin:0 -16px 16px!important;padding:12px 16px!important;text-shadow:0 1px 2px rgba(0,0,0,.6);text-align:center}
+main{min-height:100dvh}
+html[data-page=welcome] header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html:is([data-page=characters],[data-page=lore])[data-tab=guild]{--opy:24%}
+/* ---- combat tracker: the same cloth ---- */
+#combat-modal{--plum:#3F4A1D}#combat-modal .ct-hero{background:var(--cloth) center/553px 167px,#3F4A1D!important}
+#combat-modal .ct-section-title{background:var(--cloth) center/553px 167px,#3F4A1D;color:#F3ECCF!important;padding:8px 10px!important;margin:-2px 0 12px!important;font-size:24px!important;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+#combat-modal .ct-hero-overlay{background:linear-gradient(to top,rgba(20,24,8,.88) 18%,transparent 70%)!important}
+@media (min-width:701px){.lk-find{margin-left:auto!important;margin-right:auto!important}.lk-shop{margin-left:auto!important;margin-right:auto!important}
+ .lk-chap .welcome-card,.lk-chap .welcome-card:first-child{margin-top:36px!important}
+ .lk-hero::before{background-position:0 0,0 100%,0 100%,0 100%,center 62%,0 0!important}
+ #panel-company>.lk-lead.lk-lead{max-width:none!important;width:auto!important;padding-top:calc(var(--drop) + 70px)!important}#panel-company>.lk-lead img{height:200px!important}#panel-company>.lk-lead img[src*=dodger]{height:156px!important}#panel-company>.lk-lead img[src*=hound]{height:122px!important}
+ #panel-eye>div:has(>#eye-count){max-width:480px!important}
+ .tw-side{height:240px;background:url(art/pic/nancy-lab.webp) center 24%/cover}.tw-shelf{height:150px}.tw-strip{height:190px}main .act-head{min-height:190px!important}}
+#combat-modal .ct-hero-overlay{background:linear-gradient(to top,rgba(20,24,8,.8) 12%,transparent 52%)!important}
+.tw-home-wrap,.lk-home{max-width:none!important;width:auto!important}html[data-page=welcome] main .panel{max-width:none!important;padding-left:0!important;padding-right:0!important}
+@media (max-width:350px){main .pip{width:20px!important;height:20px!important}main .ess-pips{gap:2px!important}}
+main .act-head{background:linear-gradient(rgba(20,8,34,.05) 0,rgba(24,8,40,.72) 48%,rgba(24,8,40,.94) 90%),var(--ap) center var(--ay,30%)/cover!important}
+.faction-tab.active>span:first-child{outline:2px solid #FFF6E0!important;outline-offset:1px;border-radius:50%}
+#char-modal[data-fac=scions] .modal{--band:#8A4A06;--bandimg:url(art/orn/band-brown.svg)}#char-modal[data-fac=guild] .modal{--band:#4C5F5B}
+
+/* ---- after the independent check ---- */
+.tw-let.off,.tw-sk.off{display:none!important}.tw-let,#glo-list>.tw-sk{grid-column:1/-1}
+main .task-card{background:#FFFBEF!important;color:#231F20!important;border:1.5px solid #C2B181!important;border-radius:3px;padding:14px!important}main .task-card *{color:#231F20!important;font-size:18px!important;line-height:1.5}main .task-card>strong{color:#006A71!important;font-size:21px!important}main .task-card>span{color:#2F5A1E!important;font-weight:700}
+#panel-company:not(.tw-crew) .section-header.tw-banner .lk-op{height:var(--oph)!important}
+#panel-company>.lk-lead img{flex:0 1 auto!important;min-width:0!important;object-fit:contain;object-position:bottom}#panel-company>.lk-lead{overflow:hidden}
+#panel-dice .section-title .ee-sigil{position:static!important;left:auto!important;margin:0 0 0 4px!important}
+@media (max-width:385px){main .ess-row .lk-b{padding:0 8px!important;min-width:max-content}main .pip{width:22px!important;height:22px!important}main .ess-row{grid-template-columns:52px 1fr auto!important;gap:6px 5px!important}}
+@media (max-width:350px){main .pip{width:18px!important;height:18px!important}main .ess-tracker{padding:12px 9px!important}main .ess-lbl{font-size:16px!important}}
+#panel-abilities>input.glo-search{display:block;width:min(760px,100% - 32px)!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
+main>.panel{position:relative;z-index:1}
+#eye-drawn .tw-eye>div:not(:last-of-type)>div:not(:first-child){flex-basis:100%;flex-shrink:1;background:none!important;color:#4A1D4E!important;border:0!important;padding:0!important}
+main .feature-card.tw-has{padding-right:14px!important}main .feature-card.tw-has>div:first-child{padding-right:100px;min-height:96px}main .feature-card.tw-has>.tw-item{top:46px;bottom:auto;height:80px;width:88px;right:14px}main .feature-card.tw-has .feat-chevron{position:absolute;right:14px;top:14px}
+#combat-modal .ct-section-title .gi,#combat-modal .ct-section-title svg{color:#F3ECCF!important;fill:#F3ECCF!important}
+#whats-new{margin:26px 20px 4px!important}

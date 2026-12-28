@@ -193,4 +193,75 @@ var e0=LK.each;LK.each=function(){e0&&e0();LK.signed();var eg=$('#panel-dice .ee
   $$('main button.lk-was:not(.lk-b)').forEach(function(b){if(/^[+\u2212\u2713\u2715\u00d7]$/.test(b.textContent.trim()))b.classList.add('lk-round');b.classList.add('lk-b')})};
 })();
 
+/* ===================== THE BOOK COVER, ON EVERY PAGE ===================== */
+(function(){var $=LK.$,$$=LK.$$,D=document,R=D.documentElement;
+/* Home's cover reaches the very top of the screen, whatever the phone's status bar takes */
+var up=function(){var h=$('.lk-hero');if(!h||LK.page()!=='welcome')return;R.style.setProperty('--up','0px');var y=h.getBoundingClientRect().top+scrollY;R.style.setProperty('--up',-Math.round(y)+'px')};
+/* the What's new card opens under Start here, so it never pushes the cover about */
+var news=function(){var n=$('#whats-new'),c=$('.lk-home .lk-chap');if(n&&c&&n.nextElementSibling!==c)c.parentNode.insertBefore(n,c)};
+var e0=LK.each;LK.each=function(){e0&&e0();news();if($('.lk-hero')&&!LK.upped){LK.upped=1;up();addEventListener('resize',up);addEventListener('load',up);setTimeout(up,600)}};
+})();
+
+/* ===================== EVERY PAGE ITS OWN SCENE =====================
+   Publisher art only, placed around the app's own words. Nothing here writes, moves or hides a word, and nothing touches a save. */
+(function(){var $=LK.$,$$=LK.$$,el=LK.el,D=document,R=D.documentElement,A='look/art/';
+var pic=function(src,cls){var i=el('img',cls);i.alt='';i.setAttribute('aria-hidden','true');i.loading='lazy';i.decoding='async';i.src=A+src+'.webp';return i};
+var set=function(k,v){if(R.getAttribute(k)!==v)R.setAttribute(k,v||'')};
+/* ---- the scene behind the title follows the tab that is open ---- */
+var FAC=[['Dickens','dickensians'],['Guild','guild'],['Scions','scions'],['Servants','servants'],['Favour','fav'],['Factions','factions'],['Engine','engine']];
+var tab=function(){var p=LK.page(),v='';
+  if(p==='characters'){var f=$('#panel-characters .faction-panel.active');v=f?(f.id||'').replace('fp-',''):''}
+  else if(p==='lore'){var l=$('#panel-lore .lore-panel.active');v=l?l.id.replace('lp-',''):''}
+  else if(p==='rules'){var r=$('#panel-rules .rules-page.active');v=r?r.id.replace('rp-',''):''}
+  else if(p==='alchemancy'){var s=$('#panel-alchemancy .invoc-list.active');v=s?s.id.replace('il-',''):''}
+  else if(p==='company'){var n={},b='';$$('#panel-company .bldr-roster-item[data-fac]').forEach(function(x){var k=x.getAttribute('data-fac');if(k==='delight')return;n[k]=(n[k]||0)+1;if(!b||n[k]>n[b])b=k});v=b||'none'}
+  set('data-tab',v.replace('egypt','scions'))};
+/* ---- Abilities: a letter on the cover's strip, and the book's own pencil drawings between the letters ---- */
+var SK=['bigclock','hunter','pistols','lady','boiler','sniper','clock','axeman','gearline','treewoman','mask','lampman','gent','beastman','crowd'];
+var abil=function(){var L=$('#glo-list');if(!L)return;var es=$$('.glo-entry',L);if(!es.length||L.firstElementChild.classList.contains('tw-let'))return;
+  var last='',n=0,k=0,many=es.length>30;es.forEach(function(e){var c=(($('.glo-name',e)||{}).textContent||'').trim().charAt(0).toUpperCase();if(!/[A-Z]/.test(c))return;
+    if(c!==last){last=c;if(many&&n>5&&k<SK.length){var f=el('div','tw-sk');f.appendChild(pic('sk/'+SK[k++]));L.insertBefore(f,e);n=0}var h=el('div','tw-let');h.setAttribute('data-l',c);h.setAttribute('aria-hidden','true');L.insertBefore(h,e)}n++})};
+/* a letter with nothing under it steps aside while you search or filter, and so do the drawings */
+var letters=function(){var L=$('#glo-list');if(!L)return;var let0=null,any=false,cut=!!$('.glo-entry.hidden',L);var end=function(){if(let0)let0.classList.toggle('off',!any)};
+  [].forEach.call(L.children,function(x){if(x.classList.contains('tw-let')){end();let0=x;any=false}else if(x.classList.contains('tw-sk'))x.classList.toggle('off',cut);else if(x.classList.contains('glo-entry')&&!x.classList.contains('hidden'))any=true});end()};
+var ab0=abil;abil=function(){ab0();var L=$('#glo-list');if(L&&!L.twO){L.twO=1;var q=0;new MutationObserver(function(){if(q)return;q=1;requestAnimationFrame(function(){q=0;letters()})}).observe(L,{attributes:true,attributeFilter:['class'],subtree:true,childList:true})}letters()};
+/* ---- Delights: the ten the book draws, on their own cards, and all of them in the shop window ---- */
+var IT={'Engine Charm':'charm','Burning Bullet':'bullet','Potion of Pain Relief':'potion','Seeker Round':'seeker','Wall Breaker Round':'wallbreaker','Wallbreaker Round':'wallbreaker','Wallbreaker Rounds':'wallbreaker','Hades Amulet':'scarab','Gorget of Grace':'gorget','Vile Vial':'vial','Eyeglasses of Accuracy':'glasses','Feather of Finesse':'feather'};
+var del=function(){var p=$('#panel-delights');if(!p)return;$$('[id^=delight-].card,#delight-roll-result .card',p).forEach(function(c){if(c.twA)return;c.twA=1;var s=$('strong',c),k=s&&IT[s.textContent.trim()];if(k){c.classList.add('tw-has');c.appendChild(pic('item/'+k,'tw-item'))}});
+  var w=$('.filter-pills',p)||($('.filter-pill',p)||{}).parentNode;if(w&&!$('.tw-shelf',p)){var h=el('div','tw-shelf');['potion','charm','vial','scarab','feather','glasses','seeker'].forEach(function(k){h.appendChild(pic('item/'+k))});w.parentNode.insertBefore(h,w)}};
+/* ---- Fascinating Features: the painting the book prints with it, or one that shows it ---- */
+var FT={3:'glow-digger',4:'slime',7:'lamplight-sparks',9:'lore-old-london',10:'gang-in-sewer',12:'foundry',13:'engine-panel-tall',16:'green-rage',18:'dickensians-army',19:'coach-robbery',20:'time-bubble'};
+var feat=function(){$$('#panel-features .feature-card').forEach(function(c){if(c.twA)return;c.twA=1;var n=+((c.id||'').replace('feat-',''));if(!n){var m=/^\s*(\d+)\./.exec(c.textContent);n=m?+m[1]:0}
+  if(FT[n]){var s=el('div','tw-strip');s.setAttribute('data-f',n);s.style.setProperty('--p','url(art/pic/'+FT[n]+'.webp)');c.insertBefore(s,c.firstChild)}
+  else if(n===8||n===14){c.classList.add('tw-has');c.appendChild(pic(n===8?'sk/amulet':'sk/harness','tw-item'))}})};
+/* ---- Eye of The Engine: the publisher's own card, back and front ---- */
+var redOf=function(name){try{var c=EYE_CARDS.find(function(x){return x.name===name});return c?(c.eye?c.eye==='red':c.type==='negative'):null}catch(e){return null}};
+var eye=function(){var p=$('#panel-eye'),d=$('#eye-drawn');if(!p||!d)return;
+  if(!$('.tw-deck',p)){var b=$('.draw-btn',p),k=el('button','tw-deck');k.type='button';k.tabIndex=-1;k.setAttribute('aria-hidden','true');for(var i=0;i<4;i++)k.appendChild(el('i',''));k.onclick=function(){b.click()};var cnt=$('#eye-count');cnt.parentNode.insertBefore(k,cnt)}
+  p.classList.toggle('tw-drawn',!!d.children.length);
+  [].forEach.call(d.children,function(c){if(c.twA)return;c.twA=1;if(!/Play: /.test(c.textContent))return;var nm=null;$$('div',c).some(function(x){if(x.children.length<2&&redOf(x.textContent.trim())!==null){nm=x;return true}});var red=nm?redOf(nm.textContent.trim()):null;if(red===null)return;
+    c.classList.add('tw-eye');c.setAttribute('data-eye',red?'red':'green');nm.classList.add('tw-eye-n');c.appendChild(el('span','tw-back'));c.insertBefore(pic('card/head-'+(red?'red':'green'),'tw-eye-h'),c.firstChild);c.appendChild(pic('card/foot','tw-eye-f'));$$('.tw-eye-h,.tw-eye-f',c).forEach(function(x){x.loading='eager'});
+    if(Date.now()-pull<1500){pull=0;setTimeout(function(){if(c.isConnected)scrollTo({top:c.getBoundingClientRect().top+scrollY-88,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})},60)}})};
+var pull=0;D.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#panel-eye .draw-btn,#panel-eye .tw-deck'))pull=Date.now()},true);
+/* ---- Canopic Jars: the jar the book draws ---- */
+var can=function(){var k=$('#panel-canopic .can-deck');if(k&&!$('.tw-jars',k)){var j=el('div','tw-jars');['jar1','jarbig','jar3'].forEach(function(n){j.appendChild(pic('sk/'+n))});k.insertBefore(j,k.firstChild)}};
+/* ---- Missions: the publisher's own table, waiting to be fought over ---- */
+var mis=function(){var m=$('#mission-result');if(!m)return;var t=$('.tw-table',m),k=[].filter.call(m.children,function(x){return x!==t}),e=k.length===1&&!$('.m-name,.m-detail',m);m.classList.toggle('tw-wait',e);if(e&&!t){t=pic('table','tw-table');t.src=A+'pic/table.webp';m.insertBefore(t,m.firstChild)}else if(!e&&t)t.remove()};
+/* ---- Campaign: a scene for each act ---- */
+var camp=function(){$$('#panel-campaign .camp-act').forEach(function(a,i){a.setAttribute('data-act',i+1)});var c=$('#panel-campaign .card');if(c&&!$('.tw-side',c)){c.classList.add('tw-intro');c.insertBefore(el('div','tw-side'),c.firstChild)}};
+/* ---- Rules: the book's drawings at the end of a chapter ---- */
+var RS={basics:'bigclock',turn:'clock',favour:'gearline',movement:'hunter',ranged:'pistols',closecombat:'axeman',alcsystem:'sniper',states:'beastman',terrain:'lampman',grenades:'boiler',company:'gent',canopic:'priest'};
+var rul=function(){Object.keys(RS).forEach(function(k){var p=$('#rp-'+k);if(p&&!$('.tw-sk',p)){var f=el('div','tw-sk');f.appendChild(pic('sk/'+RS[k]));p.appendChild(f)}})};
+var LS={engine:'bigclock',factions:'gearline',dickensians:'clock',guild:'gent',egypt:'carter',servants:'boiler'};
+/* Lore: paintings between the paragraphs, the way the books are laid out */
+var LP={engine:['foundry','alchemist-blue','servants-army'],factions:['coach-robbery'],dickensians:['bills-den'],guild:['guild-dawn'],egypt:['tomb-lantern','set-throne'],servants:['servants-four']};
+var plates=function(k,p){var t=$('.lore-text',p);if(!t||t.twP)return;t.twP=1;var ps=[].filter.call(t.children,function(x){return x.tagName==='P'}),a=(LP[k]||[]).slice(0,Math.max(1,ps.length-1)),step=Math.max(2,Math.floor(ps.length/(a.length+1)));a.forEach(function(n,i){var q=ps[step*(i+1)-1];if(!q||!q.nextElementSibling)q=ps[Math.max(0,ps.length-2)];if(q){var d=el('div','tw-plate2');d.style.setProperty('--p','url(art/pic/'+n+'.webp)');d.setAttribute('data-n',n);t.insertBefore(d,q.nextSibling)}})};
+var lor=function(){Object.keys(LS).forEach(function(k){var p=$('#lp-'+k);if(p)plates(k,p);if(p&&!$('.tw-sk',p)){var f=el('div','tw-sk');f.appendChild(pic('sk/'+LS[k]));p.appendChild(f)}})};
+/* My Company: the crew stands in the painting under the title */
+var comp=function(){var p=$('#panel-company'),l=$('.lk-lead',p);if(!l)return;var on=l.style.display!=='none'&&l.children.length>0;p.classList.toggle('tw-crew',on);var h=$('.section-header',p);if(on&&h.nextSibling!==l)p.insertBefore(l,h.nextSibling)};
+var W={company:comp,abilities:abil,delights:del,features:feat,eye:eye,canopic:can,missions:mis,campaign:camp,rules:rul,lore:lor};
+var o=0;D.addEventListener('click',function(){clearTimeout(o);o=setTimeout(tab,0)});
+var e0=LK.each;LK.each=function(){e0&&e0();tab();var f=W[LK.page()];if(f)f()};
+})();
+
 LK.start();LK.ok=true;

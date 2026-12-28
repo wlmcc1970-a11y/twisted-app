@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <style>:root{--fb-accent:#d4b84a;--fb-accent-ink:#1a140a}</style>
-<script>window.DIGIRUNE_FEEDBACK={app:'Twisted Companion',version:'1.1.13',endpoint:'https://digirune-feedback.will-6d6.workers.dev/report',siteKey:'0x4AAAAAAFW88K0K9FyRmEzA',fallbackEmail:'will@digirunestudios.com'};</script>
+<script>window.DIGIRUNE_FEEDBACK={app:'Twisted Companion',version:'1.1.14',endpoint:'https://digirune-feedback.will-6d6.workers.dev/report',siteKey:'0x4AAAAAAFW88K0K9FyRmEzA',fallbackEmail:'will@digirunestudios.com'};</script>
 <script src="digirune-feedback.js"></script>
 
 <script>
@@ -2286,7 +2286,7 @@ const Store={
 };
 
 // ── APP VERSION (diagnostic) ─────────────────────────────
-const APP_VERSION='1.1.13';   // bump together with CACHE in sw.js (twisted-v1036 = 1.1.13)
+const APP_VERSION='1.1.14';   // bump together with CACHE in sw.js (twisted-v1038 = 1.1.14)
 
 // ── HTML ESCAPE HELPER (XSS guard for user-injected strings) ──
 function escapeHTML(s){
@@ -2682,7 +2682,7 @@ function eeSigilHTML(key,inlineStyle){
   <div style="text-align:center;margin-top:2rem;padding-top:1rem;border-top:1px solid rgba(212,184,74,.1)">
     <div style="font-family:'Josefin Sans',sans-serif;font-size:.68rem;letter-spacing:.15em;color:var(--brass-dark);text-transform:uppercase">Developed by</div>
     <a href="https://www.digirunestudios.com" target="_blank" rel="noopener" style="font-family:'IM Fell English',serif;font-size:.95rem;color:var(--brass);letter-spacing:.04em;margin-top:.2rem;text-decoration:none;display:block;transition:color .3s" onmouseover="this.style.color='var(--brass-light)'" onmouseout="this.style.color='var(--brass)'" translate="no">DigiRune Studios</a>
-    <div style="font-family:'Josefin Sans',sans-serif;font-size:.68rem;color:rgba(212,197,169,.55);margin-top:.3rem" translate="no">Twisted © Demented Games · App © DigiRune Studios · <span id="app-version">Version ${APP_VERSION}</span> · Icons by <a href="https://game-icons.net" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline" translate="no">game-icons.net</a> (CC BY 3.0)</div>
+    <div style="font-family:'Josefin Sans',sans-serif;font-size:.68rem;color:rgba(212,197,169,.55);margin-top:.3rem" translate="no">Twisted © Demented Games · App © DigiRune Studios · <span id="app-version" style="padding:5px 12px 14px;margin:0 -12px">Version ${APP_VERSION}</span> · Icons by <a href="https://game-icons.net" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline" translate="no">game-icons.net</a> (CC BY 3.0)</div>
     <a href="#" data-feedback style="display:inline-block;margin-top:.5rem;min-height:44px;line-height:44px;font-family:'Josefin Sans',sans-serif;font-size:.75rem;color:var(--brass,#d4b84a);text-decoration:underline">Report a problem or suggest an idea</a>
   </div>
 </div>`;
