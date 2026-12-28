@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <style>:root{--fb-accent:#d4b84a;--fb-accent-ink:#1a140a}</style>
-<script>window.DIGIRUNE_FEEDBACK={app:'Twisted Companion',version:'1.1.8',endpoint:'https://digirune-feedback.will-6d6.workers.dev/report',siteKey:'0x4AAAAAAFW88K0K9FyRmEzA',fallbackEmail:'will@digirunestudios.com'};</script>
+<script>window.DIGIRUNE_FEEDBACK={app:'Twisted Companion',version:'1.1.9',endpoint:'https://digirune-feedback.will-6d6.workers.dev/report',siteKey:'0x4AAAAAAFW88K0K9FyRmEzA',fallbackEmail:'will@digirunestudios.com'};</script>
 <script src="digirune-feedback.js"></script>
 
 <script>
@@ -942,9 +942,25 @@ body.archive-complete .welcome-title{filter:drop-shadow(0 0 16px rgba(245,220,12
 
 
 /* TOAST */
-#toast{position:fixed;bottom:5rem;left:50%;transform:translateX(-50%);background:rgba(42,38,30,.97);border:1px solid var(--brass);color:var(--parchment);font-family:'Josefin Sans',sans-serif;font-size:.8rem;padding:.65rem 1.25rem;border-radius:6px;z-index:300;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap;}
+#toast{position:fixed;bottom:5rem;left:50%;transform:translateX(-50%);background:rgba(42,38,30,.97);border:1px solid var(--brass);color:var(--parchment);font-family:'Josefin Sans',sans-serif;font-size:.8rem;padding:.65rem 1.25rem;border-radius:6px;z-index:1200;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap;}
 #toast.show{opacity:1;}
-#undo-bar{position:fixed;bottom:max(5rem,calc(env(safe-area-inset-bottom) + 4.5rem));left:50%;transform:translateX(-50%);z-index:301;display:flex;align-items:center;gap:.9rem;width:max-content;max-width:min(92vw,420px);background:#2a261e;border:1px solid var(--brass);border-radius:8px;padding:.35rem .4rem .35rem 1rem;color:#f2ead6;font-family:'Josefin Sans',sans-serif;font-size:.95rem;line-height:1.35;box-shadow:0 8px 28px rgba(0,0,0,.5);}
+.task-peek,.task-swap,.newgame-btn,.sync-offer button,#whats-new button,.co-row button{min-height:44px;border-radius:8px;font-family:'Josefin Sans',sans-serif;font-size:1rem;cursor:pointer}
+.task-peek{width:100%;border:1px solid var(--brass);background:rgba(212,184,74,.12);color:var(--brass-light);font-weight:600;padding:.6rem .8rem}
+.task-card{margin-top:.7rem;padding:.7rem .8rem;border:1px solid rgba(212,184,74,.35);border-radius:8px;background:rgba(20,16,10,.55);color:#f2ead6;font-size:1rem;line-height:1.5}
+.task-card>strong{color:var(--brass-light);font-size:1.1rem}.task-card>span{color:#86C9AC;font-weight:600;margin-left:.4rem}
+.task-swap{display:block;width:100%;margin-top:.7rem;border:1px solid rgba(212,184,74,.4);background:transparent;color:#e8d8a0;padding:.4rem .7rem}
+.task-note{margin:.8rem 0 0;font-size:.95rem;line-height:1.5;color:#e0d6bd}
+.newgame-btn{border:1px solid rgba(212,184,74,.45);background:transparent;color:#e8d8a0;padding:.3rem 1rem;margin:.65rem 0 0 .4rem}
+.sync-offer{display:block;overflow:hidden;box-sizing:border-box;max-width:720px;margin:1.6rem auto .5rem;padding:1rem 1rem 1.1rem!important;border:1px solid rgba(212,184,74,.35);border-radius:10px;background:rgba(20,16,10,.55);color:#f2ead6;font:400 1rem/1.45 'Josefin Sans',sans-serif}
+.sync-offer span{display:block;margin-bottom:.8rem}.sync-offer button{margin-right:.6rem}.sync-offer button,#whats-new button{border:0;background:#d4b84a;color:#1a140a;font-weight:700;padding:.4rem 1.2rem}.sync-offer button.no{background:transparent;color:#e8d8a0;border:1px solid rgba(212,184,74,.45);font-weight:400}
+#whats-new{max-width:720px;margin:0 auto 1.2rem;padding:1rem 1.1rem;border:1px solid var(--brass);border-radius:12px;background:#231e15;color:#f2ead6;font:400 1.05rem/1.5 'Josefin Sans',sans-serif;text-align:left}
+#whats-new h2{font-family:'Cinzel',serif;font-size:1.3rem;color:var(--brass-light);margin:0 0 .5rem}#whats-new ul{margin:0 0 .6rem;padding-left:1.2rem}#whats-new li{margin:.25rem 0}#whats-new p{margin:0 0 .8rem;font-weight:600}
+.uniq{display:inline-block;margin-left:.4rem;padding:.05rem .4rem;border:1px solid currentColor;border-radius:4px;font-size:.68rem;letter-spacing:.06em}
+.co-more{position:absolute;top:.1rem;left:5.7rem;display:flex;align-items:center;z-index:3;color:#6BCFA8;font:700 1.05rem 'Josefin Sans',sans-serif;text-shadow:0 1px 4px rgba(0,0,0,.9)}.co-more[hidden]{display:none}
+.co-more button{min-width:44px;min-height:44px;border:0;background:transparent;color:#fff;font-size:1.6rem;line-height:1;cursor:pointer;text-shadow:0 1px 4px rgba(0,0,0,.9)}
+.co-row{display:flex;align-items:center;justify-content:space-between;gap:.6rem;border:1px solid rgba(61,170,133,.45);border-radius:8px;padding:.3rem;color:#6BCFA8;font:600 1.05rem 'Josefin Sans',sans-serif}.co-row button{min-width:56px;border:0;background:rgba(61,170,133,.2);color:#d9f5ea;font-size:1.6rem;line-height:1}.co-row button:disabled{opacity:.35}
+.co-rule{margin:0 0 .6rem;text-align:center;font:400 1rem 'Josefin Sans',sans-serif;color:#e0d6bd}
+#undo-bar{position:fixed;bottom:max(5rem,calc(env(safe-area-inset-bottom) + 4.5rem));left:50%;transform:translateX(-50%);z-index:1201;display:flex;align-items:center;gap:.9rem;width:max-content;max-width:min(92vw,420px);background:#2a261e;border:1px solid var(--brass);border-radius:8px;padding:.35rem .4rem .35rem 1rem;color:#f2ead6;font-family:'Josefin Sans',sans-serif;font-size:.95rem;line-height:1.35;box-shadow:0 8px 28px rgba(0,0,0,.5);}
 #undo-bar button{flex:none;min-width:76px;min-height:44px;border:0;border-radius:6px;background:#d4b84a;color:#1a140a;font:700 1rem 'Josefin Sans',sans-serif;cursor:pointer;}
 
 /* CHAR HERO (replaces image) */
@@ -1807,7 +1823,7 @@ main{padding-bottom:calc(5rem + env(safe-area-inset-bottom,0px))!important}
   body.game-mode #main-nav{max-width:560px}
 }
 /* First-run sync tip at the bottom: lift Back to top above it while it shows */
-body:has(#sync-tip) #back-top{bottom:calc(var(--tw-tip-h,96px) + 24px + env(safe-area-inset-bottom,0px))}
+
 
 /* Keyboard shortcut hint only where there is a keyboard */
 @media (hover:none),(pointer:coarse){.kbd-hint{display:none}}
@@ -1993,11 +2009,11 @@ body:has(#sync-tip) #back-top{bottom:calc(var(--tw-tip-h,96px) + 24px + env(safe
   </div>
   <div class="mobile-menu-nav" id="mobile-menu-nav"></div>
   <div id="sync-section" style="border-top:1px solid rgba(212,184,74,.25);margin-top:.4rem;padding:.85rem 1.1rem;">
-    <div id="sync-status" style="font-family:'Josefin Sans',sans-serif;font-size:.8rem;letter-spacing:.03em;color:var(--brass-light,#e8d8a0);margin-bottom:.55rem;">Cloud sync (off)</div>
+    <div id="sync-status" style="font-family:'Josefin Sans',sans-serif;font-size:.8rem;letter-spacing:.03em;color:var(--brass-light,#e8d8a0);margin-bottom:.55rem;">Not signed in</div>
     <button id="sync-btn" type="button" style="display:none;width:100%;min-height:44px;padding:.6rem 1rem;font-family:'Josefin Sans',sans-serif;font-size:.85rem;font-weight:600;letter-spacing:.03em;color:#1a140a;background:linear-gradient(135deg,var(--brass-light,#e8d8a0),var(--brass,#d4b84a));border:none;border-radius:8px;cursor:pointer;">Sign in to sync</button>
     <button id="google-signin-btn" type="button" style="display:none;width:100%;min-height:44px;border-radius:8px;border:1px solid #747775;background:#fff;color:#1f1f1f;font-family:'Josefin Sans',sans-serif;font-size:.9rem;font-weight:600;cursor:pointer;align-items:center;justify-content:center;gap:.5rem;"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Sign in with Google</button>
     <button id="apple-signin-btn" type="button" style="display:none;width:100%;min-height:44px;margin-top:.5rem;border-radius:8px;border:1px solid #000;background:#000;color:#fff;font-family:'Josefin Sans',sans-serif;font-size:.9rem;font-weight:600;cursor:pointer;align-items:center;justify-content:center;gap:.5rem;"><svg width="15" height="18" viewBox="0 0 14 17" fill="currentColor" aria-hidden="true"><path d="M11.6 9c0-1.9 1.5-2.8 1.6-2.9-0.9-1.3-2.2-1.5-2.7-1.5-1.1-.1-2.2.7-2.8.7s-1.5-.7-2.4-.6c-1.2 0-2.4.7-3 1.8-1.3 2.2-.3 5.5.9 7.3.6.9 1.3 1.9 2.3 1.8.9 0 1.3-.6 2.4-.6s1.4.6 2.4.6 1.6-.9 2.2-1.8c.7-1 .9-2 1-2-.1 0-1.9-.7-1.9-2.9zM9.8 3.2c.5-.6.8-1.5.8-2.4-.7 0-1.6.5-2.1 1.1-.5.5-.9 1.4-.8 2.3.8.1 1.6-.4 2.1-1z"/></svg>Sign in with Apple</button>
-    <div id="sync-note" style="font-size:.7rem;line-height:1.4;color:#9a8f7a;margin-top:.6rem;">Optional. Signing in saves your selections to your Google or Apple account (via Firebase) so they sync across your devices. The app works fully without it. <a href="https://www.digirunestudios.com" target="_blank" rel="noopener" style="color:var(--brass,#d4b84a);">Privacy Policy</a>.</div>
+    <div id="sync-note" style="font-size:.95rem;line-height:1.45;color:#e8d8a0;margin-top:.6rem;">Optional. Signing in saves your Companies, battle notes, campaign and favourites online with DigiRune Studios, so they follow you to your other devices. Signing out leaves them on this phone. <a href="https://digirunestudios.com/privacy/" target="_blank" rel="noopener" style="color:var(--brass,#d4b84a);display:inline-block;padding:.5rem 0">Privacy Policy</a> &nbsp; <a href="https://digirunestudios.com/privacy/#data-deletion" target="_blank" rel="noopener" style="color:var(--brass,#d4b84a);display:inline-block;padding:.5rem 0">Deleting your data</a></div>
     <button id="delete-account-btn" type="button" style="display:none;width:100%;min-height:44px;margin-top:.75rem;border-radius:8px;border:1px solid #a33;background:transparent;color:#e08a8a;font-family:'Josefin Sans',sans-serif;font-size:.82rem;cursor:pointer;">Delete account &amp; synced data</button>
     <p id="delete-account-note" style="display:none;font-size:.7rem;color:#9a8f7a;margin:.35rem 0 0;">Permanently deletes your synced cloud data and your sign-in account. Your on-device data stays unless you remove the app. This cannot be undone.</p>
     <div id="sync-copies" style="display:none;margin-top:.85rem;font-family:'Josefin Sans',sans-serif;color:var(--brass-light,#e8d8a0);"></div>
@@ -2160,6 +2176,7 @@ function cleanSave(k,v,def){
   if(v===null)return def;
   if((k==='roster'||k==='delights_roster')&&Array.isArray(v))v=v.filter(c=>c&&typeof c==='object'&&(c.name||c.n));
   if((k==='camp_scores'||k==='camp_names')&&(typeof v!=='object'||Array.isArray(v)))return def;
+  if(k==='mission'&&v&&typeof v==='object'){if(!Array.isArray(v.gone))v.gone=[];const seen=[];['t1Idx','t2Idx','t3Idx','t4Idx'].forEach(f=>{const x=v[f];if(!Number.isInteger(x)||!TAROT[x]||(seen.includes(x)&&f>'t2Idx'))delete v[f];else seen.push(x);});}
   if(k==='mission'&&!(DEPLOYS[v.depIdx]&&OBJECTIVES[v.objIdx]&&Array.isArray(v.featIds)&&TAROT[v.t1Idx]&&TAROT[v.t2Idx]))return def;
   if(/^ct_(?!version$)/.test(k)&&!/_(life|conds|notes|actions|round|maint)$/.test(k)){if(typeof v!=='object'||Array.isArray(v))return def;['conds','maint'].forEach(f=>{if(!Array.isArray(v[f]))v[f]=[];});}
   const num=x=>{const n=Number(x);return isFinite(n)?n:0;},txt=x=>x==null?'':String(x);
@@ -2192,7 +2209,6 @@ function offerUndo(msg,old,then){
     hideUndo();if(f)f();if(window.__syncSoon)window.__syncSoon();showToast('Put back');
   };
   b.append(s,u);document.body.appendChild(b);
-  const tip=document.getElementById('sync-tip');if(tip)b.style.bottom=(innerHeight-tip.getBoundingClientRect().top+10)+'px';
   undoBar.keys=Object.keys(old).concat('twisted_active_company');undoBar.old=old;undoBar.then=then;undoBar.t=setTimeout(hideUndo,10000);
 }
 function refreshCompany(){   // draw the open Company again everywhere it shows
@@ -2206,9 +2222,16 @@ function refreshMarks(){
   const names={};Object.values(CHARS).flat().forEach(c=>{names["toggleCompany('"+c.name.replace(/'/g,"\\'")+"',"]=c.name;});
   document.querySelectorAll('.company-btn').forEach(b=>{
     const m=(b.getAttribute('onclick')||'').match(/toggleCompany\('(?:[^'\\]|\\.)*',/),n=m&&names[m[0]];if(!n)return;
-    const on=isInCompany(n);b.style.color=on?'#6BCFA8':'rgba(255,255,255,.35)';b.classList.toggle('in-company',on);b.title=on?'Remove from Company':'Add to Company';
+    const on=isInCompany(n);b.style.color=on?'#6BCFA8':'rgba(255,255,255,.35)';b.classList.toggle('in-company',on);const many=MULTI.has(n);b.title=on&&!many?'Remove from Company':on?'Add another':'Add to Company';
   });
+  document.querySelectorAll('.co-more').forEach(e=>{const k=countIn(e.dataset.co);e.hidden=!k;const t=e.querySelector('b');if(t)t.textContent='×'+k;});
+  const mc=document.getElementById('m-name');if(mc&&mc.textContent){openCount(mc.textContent);openLabel(mc.textContent);}
 }
+const TABLE_KEY='twtable.v1';
+function tableGet(){try{const v=JSON.parse(localStorage.getItem(TABLE_KEY)||'{}');return v&&typeof v==='object'&&!Array.isArray(v)?v:{};}catch{return {};}}
+function tableSet(part,v){const t=tableGet();if(v===null)delete t[part];else t[part]=v;try{localStorage.setItem(TABLE_KEY,JSON.stringify(t));}catch{}}
+// Cards are kept by name. A pack that no longer matches the app's own list is dropped, never half used.
+function samePack(names,list){const a=names.slice().sort(),b=list.slice().sort();return a.length===b.length&&a.every((x,i)=>x===b[i]);}
 const Store={
   get(k,def=null){try{const v=localStorage.getItem('twisted_'+k);return v===null?def:cleanSave(k,JSON.parse(v),def);}catch{return def;}},
   set(k,v){if(undoBar.keys&&undoBar.keys.indexOf('twisted_'+k)>=0)hideUndo();   // newer changes win over an old Undo
@@ -2217,7 +2240,7 @@ const Store={
 };
 
 // ── APP VERSION (diagnostic) ─────────────────────────────
-const APP_VERSION='1.1.8';   // bump together with CACHE in sw.js (twisted-v1028 = 1.1.8)
+const APP_VERSION='1.1.9';   // bump together with CACHE in sw.js (twisted-v1029 = 1.1.9)
 
 // ── HTML ESCAPE HELPER (XSS guard for user-injected strings) ──
 function escapeHTML(s){
@@ -3041,7 +3064,7 @@ reg('characters',function(){
     <div style="padding:.65rem .85rem;font-size:.82rem;line-height:1.65;color:var(--parchment)">
       Every playable Character from all four factions is listed here. Use the <strong style="color:var(--brass-light)">faction tabs</strong> to browse Dickensians, Servants of The Engine, Scions of the Sands, and Guild of Harmony. Tap any card to expand full stats, weapons, abilities, and lore.
       <div style="margin-top:.65rem;padding:.55rem .75rem;background:rgba(212,184,74,.06);border-radius:5px;border-left:2px solid var(--brass-dark)">
-        <strong style="color:var(--brass-light)">Building a Company:</strong> A standard game uses <strong>200 points</strong>. Tap the <span style="color:#6BCFA8;font-weight:700">⊕</span> button on any card to add that Character to your roster; view and manage it on the <span style="color:var(--brass-light)"><svg class="gi gi-inl" aria-hidden="true"><use href="#gi-company"/></svg> My Company</span> tab. Characters marked with <svg class="gi gi-inl" aria-hidden="true"><use href="#gi-star-formation"/></svg> (Engine Eyecon) are unique: only one copy may be taken. Any unspent points can be used on the <svg class="gi gi-inl" aria-hidden="true"><use href="#gi-delights"/></svg> Delights tab for equipment. Use the <span style="color:var(--brass)">★</span> to favourite Characters for quick access.
+        <strong style="color:var(--brass-light)">Building a Company:</strong> A standard game uses <strong>200 points</strong>. Tap the <span style="color:#6BCFA8;font-weight:700">⊕</span> button on any card to add that Character to your roster; view and manage it on the <span style="color:var(--brass-light)"><svg class="gi gi-inl" aria-hidden="true"><use href="#gi-company"/></svg> My Company</span> tab. Characters marked <strong>Unique</strong> have the Engine Eyecon on their card and may only be taken once in a Company. The others may be taken more than once: tap \u2295 again to add one, and \u2212 to take one away. Any unspent points can be used on the <svg class="gi gi-inl" aria-hidden="true"><use href="#gi-delights"/></svg> Delights tab for equipment. Use the <span style="color:var(--brass)">★</span> to favourite Characters for quick access.
       </div>
     </div>
   </div>
@@ -3683,11 +3706,12 @@ function charCard(c){
       ${crest.svg}
       <div class="char-hero-overlay">
         <div class="char-name" translate="no">${c.name}</div>
-        <div class="char-role" translate="no">${c.role}</div>
+        <div class="char-role"><span translate="no">${c.role}</span>${MULTI.has(c.name)?'':' <span class="uniq">Unique</span>'}</div>
       </div>
       <div class="char-pts-badge">${c.pts}<span>pts</span></div>
       <button class="fav-btn${isFav?' fav-active':''}" onclick="event.stopPropagation();toggleFav('${c.name.replace(/'/g,"\\'")}',this)" title="${isFav?'Unfavourite':'Favourite'}">★</button>
       <button class="company-btn${isInCompany(c.name)?' in-company':''}" onclick="event.stopPropagation();toggleCompany('${c.name.replace(/'/g,"\\'")}',${attrJs(c.pts)},this)" title="${isInCompany(c.name)?'Remove from Company':'Add to Company'}" style="position:absolute;top:.35rem;left:2.6rem;background:transparent;border:none;font-size:1.15rem;cursor:pointer;color:${isInCompany(c.name)?'#6BCFA8':'rgba(255,255,255,.35)'};transition:color .25s,transform .2s,filter .25s;line-height:1;padding:.35rem;text-shadow:0 1px 4px rgba(0,0,0,.6);z-index:2">⊕</button>
+      ${MULTI.has(c.name)?`<span class="co-more" data-co="${escapeHTML(c.name)}"${isInCompany(c.name)?'':' hidden'}><b>×${countIn(c.name)}</b><button type="button" aria-label="One ${escapeHTML(c.name)} less" onclick="event.stopPropagation();lessCompany('${jsAttr(c.name)}')">−</button></span>`:''}
     </div>
     <div class="char-stats" style="grid-template-columns:repeat(${Math.ceil(sk.length/2)},1fr)">
       ${sk.map((k,i)=>`<div class="stat-cell" translate="no"${sk.length%2&&i===sk.length-1?' style="grid-column:span 2"':''}><span class="stat-lbl">${k}</span><span class="stat-val ${statClass(c.stats[k])}">${c.stats[k]}</span></div>`).join('')}
@@ -3921,6 +3945,9 @@ function filterType(t,btn){
   document.querySelectorAll('#panel-abilities .glo-entry').forEach(e=>e.classList.toggle('hidden',t!=='All'&&e.dataset.type!==t));
 }
 
+function openCount(name){const e=document.getElementById('co-count'),k=countIn(name);if(e){e.textContent=k+' in your Company';e.previousElementSibling.disabled=!k;}}
+function openLabel(name){const b=document.getElementById('co-one'),c=Object.values(CHARS).flat().find(x=>x.name===name);if(b&&c)b.textContent=isInCompany(name)?'✕ Remove from Company':'⊕ Add to Company'+(typeof c.pts==='number'?' ('+c.pts+'pts)':'');}
+function openToggle(name,pts){toggleCompany(name,pts);openLabel(name);}
 function openChar(name){
   const c=Object.values(CHARS).flat().find(x=>x.name===name);
   if(!c)return;
@@ -3972,7 +3999,9 @@ function openChar(name){
     ${c.ammo?`<div class="modal-section"><div class="modal-section-title"><svg class="gi gi-inl" aria-hidden="true"><use href="#gi-bullets"/></svg>Ammunition Types</div><div class="weapon-entry">${c.ammo.split(' · ').map(a=>`<div class="weapon-stats">${a.replace(/ (Range:)/,'<br>$1')}</div>`).join('<div style="border-top:1px solid rgba(212,184,74,.08);"></div>')}</div></div>`:''}
     ${c.needsVerification?`<div class="notice warning" style="margin-top:.75rem"><svg class="gi gi-inl" aria-hidden="true"><use href="#gi-hazard-sign"/></svg> Guild character: stats pending verification against physical cards. Some values may differ from final printed cards.</div>`:''}
     <div class="modal-section" style="margin-top:.5rem">
-      <button onclick="toggleCompany('${c.name.replace(/'/g,"\\'")}',${attrJs(c.pts)})" style="width:100%;background:linear-gradient(135deg,rgba(61,170,133,.1),rgba(61,170,133,.06));border:1px solid rgba(61,170,133,.35);color:#6BCFA8;font-family:'Josefin Sans',sans-serif;font-size:.78rem;letter-spacing:.08em;padding:.55rem;border-radius:6px;cursor:pointer;transition:all .2s">${isInCompany(c.name)?'✕ Remove from Company':'⊕ Add to Company ('+c.pts+'pts)'}</button>
+      <p class="co-rule">${MULTI.has(c.name)?'You may take more than one of these in a Company.':'<b>Unique:</b> only one in a Company.'}</p>
+      ${MULTI.has(c.name)?`<div class="co-row"><button type="button" aria-label="One less" ${countIn(c.name)?'':'disabled'} onclick="lessCompany('${jsAttr(c.name)}');openCount('${jsAttr(c.name)}')">−</button><span id="co-count" aria-live="polite">${countIn(c.name)} in your Company</span><button type="button" aria-label="One more" onclick="toggleCompany('${jsAttr(c.name)}',${attrJs(c.pts)});openCount('${jsAttr(c.name)}')">+</button></div>`:`
+      <button id="co-one" onclick="openToggle('${c.name.replace(/'/g,"\\'")}',${attrJs(c.pts)})" style="width:100%;background:linear-gradient(135deg,rgba(61,170,133,.1),rgba(61,170,133,.06));border:1px solid rgba(61,170,133,.35);color:#6BCFA8;font-family:'Josefin Sans',sans-serif;font-size:.78rem;letter-spacing:.08em;padding:.55rem;border-radius:6px;cursor:pointer;transition:all .2s">${isInCompany(c.name)?'✕ Remove from Company':'⊕ Add to Company'+(typeof c.pts==='number'?' ('+c.pts+'pts)':'')}</button>`}
     </div>`;
   document.getElementById('char-modal').classList.add('open');document.querySelector('#char-modal .modal').scrollTop=0;
 }
@@ -4231,6 +4260,7 @@ reg('canopic',function(){
       <button class="draw-btn" onclick="event.stopPropagation();drawSpirit()">Draw Spirit</button>
       <div style="margin-top:.65rem">
         <button onclick="event.stopPropagation();resetDeck()" style="background:transparent;border:1px solid rgba(212,184,74,.18);color:var(--brass-dark);font-size:.72rem;padding:.25rem .5rem;border-radius:3px;cursor:pointer;font-family:'Josefin Sans',sans-serif"><svg class="gi gi-inl" aria-hidden="true"><use href="#gi-card-random"/></svg> Shuffle & Reset</button>
+        <button type="button" class="newgame-btn" onclick="event.stopPropagation();newGame()">New game</button>
       </div>
     </div>
     <div id="drawn-spirit" style="margin-top:1.35rem"></div>
@@ -4261,15 +4291,24 @@ reg('canopic',function(){
 </div>
 <div id="spirit-detail" style="display:none"></div>`;
   // Init deck
-  window._canDeck=[...SPIRITS];shuffle(window._canDeck);
-  window._drawn=null;window._domLevel=0;
+  canLoad();
+  if(window._drawn||window._canDeck.length<SPIRITS.length)document.getElementById('can-count').textContent=window._canDeck.length+' spirits remaining';
+  if(window._drawn)renderDrawn();
   setTimeout(()=>initTutorial('canopic'),50);
 });
 
+function canSave(){hideUndo();tableSet('can',{deck:window._canDeck.map(x=>x.n),drawn:window._drawn?window._drawn.n:null,dom:window._domLevel||0});}
+function canLoad(){
+  window._drawn=null;window._domLevel=0;
+  try{const t=tableGet().can,by={};SPIRITS.forEach(x=>{by[x.n]=x;});
+    if(t&&t.deck.concat(t.drawn?[t.drawn]:[]).every(n=>by[n])&&new Set(t.deck.concat(t.drawn||[])).size===t.deck.length+(t.drawn?1:0)){window._canDeck=t.deck.map(n=>by[n]);window._drawn=t.drawn?by[t.drawn]:null;window._domLevel=Math.max(0,Math.min(+t.dom||0,(window._drawn&&window._drawn.domTotal)||5));return;}
+  }catch{}
+  window._canDeck=[...SPIRITS];shuffle(window._canDeck);
+}
 function drawSpirit(){
   if(!window._canDeck)return;
   if(window._canDeck.length===0){window._canDeck=[...SPIRITS];shuffle(window._canDeck);}
-  window._drawn=window._canDeck.pop();window._domLevel=0;
+  window._drawn=window._canDeck.pop();window._domLevel=0;canSave();
   document.getElementById('can-count').textContent=window._canDeck.length+' spirits remaining';
   renderDrawn();
 }
@@ -4302,15 +4341,25 @@ function renderDrawn(){
     </div>
   </div>`;
 }
-function setDom(v){const dt=(window._drawn&&window._drawn.domTotal)||5;window._domLevel=Math.min(v,dt);renderDrawn();}
+function setDom(v){const dt=(window._drawn&&window._drawn.domTotal)||5;window._domLevel=Math.min(v,dt);canSave();renderDrawn();}
 function disconnectJar(){
   if(window._drawn){window._canDeck.push(window._drawn);shuffle(window._canDeck);}
-  window._drawn=null;window._domLevel=0;
+  window._drawn=null;window._domLevel=0;canSave();
   document.getElementById('can-count').textContent=window._canDeck.length+' spirits remaining';
   document.getElementById('drawn-spirit').innerHTML='<div class="notice"><svg class="gi gi-inl" aria-hidden="true"><use href="#gi-canopic"/></svg> Spirit returned and deck shuffled.</div>';
 }
+// One button for the start of a game: both decks full and shuffled, every Essence back. Undo for 10 seconds.
+function newGame(){
+  const els=['fire','earth','air','water'],old=rawSaves(els.map(e=>'ess_'+e)),table=localStorage.getItem(TABLE_KEY);
+  tableSet('eye',null);tableSet('can',null);els.forEach(e=>Store.set('ess_'+e,[true,true,true,true,true,true]));showTable();
+  offerUndo('New game: decks shuffled, Essences full',old,()=>{try{if(table===null)localStorage.removeItem(TABLE_KEY);else localStorage.setItem(TABLE_KEY,table);}catch{}showTable();});
+}
+function showTable(){   // draw the decks, the spirit and the Essences again from what is saved
+  ['eye','canopic'].forEach(id=>{const el=document.getElementById('panel-'+id);if(el.innerHTML.trim()){el.innerHTML='';builders[id]();}});
+  if(document.querySelector('#ep-fire .pip'))['fire','earth','air','water'].forEach(e=>{const v=Store.get('ess_'+e,null);document.querySelectorAll('#ep-'+e+' .pip').forEach((p,i)=>p.classList.toggle('full',v?!!v[i]:true));});
+}
 function resetDeck(){
-  window._canDeck=[...SPIRITS];shuffle(window._canDeck);window._drawn=null;window._domLevel=0;
+  window._canDeck=[...SPIRITS];shuffle(window._canDeck);window._drawn=null;window._domLevel=0;canSave();
   document.getElementById('can-count').textContent='20 spirits · tap to draw';
   document.getElementById('drawn-spirit').innerHTML='';
 }
@@ -4499,9 +4548,9 @@ reg('missions',function(){
   <div class="tut-body" id="tut-body-missions">
   <div class="card" style="margin-top:.75rem;border-color:rgba(212,184,74,.2);background:linear-gradient(135deg,rgba(212,184,74,.06),rgba(30,28,40,.9));text-align:left">
     <div style="padding:.65rem .85rem;font-size:.82rem;line-height:1.65;color:var(--parchment)">
-      Every game of Twisted uses a randomly generated mission. After setting up terrain, players determine their mission by rolling for a <strong style="color:var(--brass-light)">Deployment Type</strong> (D10), a <strong style="color:var(--brass-light)">Primary Objective</strong> (D20), and optionally <strong style="color:var(--brass-light)">Fascinating Features</strong> (D6 for quantity, then D20 each). Each player also draws a secret <strong style="color:var(--brass-light)">Tarot of Taxing Tasks</strong> card for bonus Victory Points.
+      This page makes a mission for a pick-up game. The story missions are on the Campaign page. After setting up terrain, players determine their mission by rolling for a <strong style="color:var(--brass-light)">Deployment Type</strong> (D10), a <strong style="color:var(--brass-light)">Primary Objective</strong> (D20), and optionally <strong style="color:var(--brass-light)">Fascinating Features</strong> (D6 for quantity, then D20 each). Each Company also draws two secret <strong style="color:var(--brass-light)">Tarot of Taxing Tasks</strong> cards for bonus Victory Points.
       <div style="margin-top:.65rem;padding:.55rem .75rem;background:rgba(212,184,74,.06);border-radius:5px;border-left:2px solid var(--brass-dark)">
-        <strong style="color:var(--brass-light)">Using This Page:</strong> Tap <strong><svg class="ig" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96a7.03 7.03 0 0 0-1.62-.94l-.36-2.54A.484.484 0 0 0 13.9 2h-3.84a.48.48 0 0 0-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.07.63-.07.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.47.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 0 0-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg> Generate Mission</strong> to instantly roll all components at once: deployment, objective, features, and two secret Tarot cards. Or browse the full lists of deployments and objectives below. Objectives marked with a green <strong style="color:#86C9AC">3+</strong> badge are suitable for <span class="nw">multi-company</span> games.
+        <strong style="color:var(--brass-light)">Using This Page:</strong> Tap <strong><svg class="ig" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96a7.03 7.03 0 0 0-1.62-.94l-.36-2.54A.484.484 0 0 0 13.9 2h-3.84a.48.48 0 0 0-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.07.63-.07.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.47.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 0 0-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg> Generate Mission</strong> to instantly roll all components at once: deployment, objective, features, and two secret Tasks for each player, hidden until that player taps. Or browse the full lists of deployments and objectives below. Objectives marked with a green <strong style="color:#86C9AC">3+</strong> badge are suitable for <span class="nw">multi-company</span> games.
       </div>
     </div>
   </div>
@@ -4543,7 +4592,7 @@ reg('missions',function(){
       <span class="tr-chev" style="display:inline-block;transition:transform .2s;color:var(--brass);margin-right:.3rem">▸</span> <svg class="gi gi-inl" aria-hidden="true"><use href="#gi-tarot"/></svg> Tarot of Taxing Tasks (${TAROT.length} Cards)
     </div>
     <div id="tarot-ref" style="display:none;margin-top:.5rem">
-      <div style="font-size:.78rem;color:var(--parchment-dark);line-height:1.6;margin-bottom:.6rem">Each player draws one Tarot card at the start of the game as a secret bonus objective. Keep it hidden from your opponent. Reveal it at the end of the game to claim bonus Victory Points if you fulfilled the condition.</div>
+      <div style="font-size:.78rem;color:var(--parchment-dark);line-height:1.6;margin-bottom:.6rem">Each Company draws two cards at the start of the game and keeps them secret. Once you achieve a Task you must reveal the card to your opponent to claim the Victory Points associated with it. Should your Task, as drawn, be unachievable for you then you may show the card to your opponent, discard it and draw a replacement card.</div>
       ${TAROT.map(t=>`<div id="tarot-${t.n.replace(/[^a-zA-Z0-9]/g,'_')}" style="padding:.5rem 0;border-bottom:1px solid rgba(212,184,74,.07);font-size:.79rem">
         <div style="display:flex;justify-content:space-between;align-items:center"><strong style="color:var(--brass-light)" translate="no">${t.n}</strong><span style="font-family:'Josefin Sans',sans-serif;font-size:.72rem;color:var(--green);white-space:nowrap">${t.vp}VP</span></div>
         <div style="font-size:.75rem;color:var(--parchment-dark);margin-top:.25rem;line-height:1.55">${t.d}</div>
@@ -4584,19 +4633,42 @@ function genMission(){
   const objIdx=Math.floor(Math.random()*20);
   const d6=Math.floor(Math.random()*6)+1,off=document.getElementById('mission-nofeat'),nf=off&&off.checked?0:d6<5?1:d6===5?2:3;   // rulebook: 1-4 one, 5 two, 6 three
   const featIds=shuffle([...FEATURES]).slice(0,nf).map(f=>f.id);
-  const t1Idx=Math.floor(Math.random()*TAROT.length);
-  const t2Pool=TAROT.filter((_,i)=>i!==t1Idx);
-  const t2Idx=TAROT.indexOf(t2Pool[Math.floor(Math.random()*t2Pool.length)]);
-  Store.set('mission',{depIdx,objIdx,featIds,t1Idx,t2Idx});
+  const [t1Idx,t2Idx,t3Idx,t4Idx]=shuffle(TAROT.map((_,i)=>i));   // the first Task each, then the second: t1 and t3 are Player A's, t2 and t4 Player B's
+  window._peek=null;
+  Store.set('mission',{depIdx,objIdx,featIds,t1Idx,t2Idx,t3Idx,t4Idx,gone:[]});
   renderMission();
-  if(had)offerUndo('New mission',old,renderMission);
+  if(had)offerUndo('New mission',old,()=>{window._peek=null;renderMission();});
 }
+const TASK_KEYS={a:['t1Idx','t3Idx'],b:['t2Idx','t4Idx']};
+function freeTask(m){   // a Task nobody holds and nobody has discarded; when all are gone the discards go back
+  const held=['t1Idx','t2Idx','t3Idx','t4Idx'].map(k=>m[k]),all=TAROT.map((_,i)=>i).filter(i=>!held.includes(i));
+  let left=all.filter(i=>!(m.gone||[]).includes(i));if(!left.length){m.gone=[];left=all;}
+  return left[Math.floor(Math.random()*left.length)];
+}
+function peekTasks(who){window._peek=window._peek===who?null:who;renderTasks();const b=document.querySelectorAll('.task-peek')[who==='a'?0:1];if(b)b.focus({preventScroll:true});}
+function secondTasks(){const m=Store.get('mission',null);if(!m)return;Object.values(TASK_KEYS).flat().forEach(k=>{if(!TAROT[m[k]])m[k]=freeTask(m);});Store.set('mission',m);renderTasks();}
+function swapTask(who,n){
+  const m=Store.get('mission',null),k=TASK_KEYS[who][n];if(!m||!TAROT[m[k]])return;
+  const old=rawSaves(['mission']),name=TAROT[m[k]].n;m.gone=(m.gone||[]).concat(m[k]);m[k]=freeTask(m);
+  Store.set('mission',m);renderTasks();offerUndo('New Task drawn',old,renderTasks);
+}
+function renderTasks(){
+  const el=document.getElementById('mission-tasks'),m=Store.get('mission',null);if(!el||!m)return;
+  el.innerHTML=['a','b'].map(w=>{
+    const P='Player '+w.toUpperCase(),open=window._peek===w,ks=TASK_KEYS[w].filter(k=>TAROT[m[k]]);
+    return `<div class="m-obj"><button type="button" class="task-peek" aria-expanded="${open}" onclick="peekTasks('${w}')">${open?P+': tap to hide':P+': tap to look at your '+(ks.length>1?'2 Tasks':'Task')}</button>${open?ks.map((k,n)=>`<div class="task-card"><strong translate="no">${TAROT[m[k]].n}</strong> <span>${TAROT[m[k]].vp}VP</span><div>${TAROT[m[k]].d}</div><button type="button" class="task-swap" onclick="swapTask('${w}',${n})">Cannot be done? Discard and draw another</button></div>`).join(''):''}</div>`;}).join('')
+    +(Object.values(TASK_KEYS).flat().every(k=>TAROT[m[k]])?'':'<button type="button" class="task-swap" onclick="secondTasks()">Deal the second Task to each player</button>')
+    +'<p class="task-note">Keep your Tasks secret. Once you achieve a Task, show the card to your opponent to claim its Victory Points. If a Task is unachievable for you, show it to your opponent, discard it and draw another. More than two Companies? Each extra Company draws two from the real deck.</p>';
+}
+// Tasks close by themselves when the page or the phone is left, so nobody sees them by accident.
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&window._peek){window._peek=null;renderTasks();}});
+{const f=builders.missions;builders.missions=function(){window._peek=null;const x=f.apply(this,arguments);renderTasks();return x;};}
 function clearMission(){
   const old=rawSaves(['mission']);
-  Store.set('mission',null);
+  window._peek=null;Store.set('mission',null);
   document.getElementById('mission-result').innerHTML=NO_MISSION;
   const cb=document.getElementById('mission-clear-btn');if(cb)cb.style.display='none';
-  offerUndo('Mission cleared',old,renderMission);
+  offerUndo('Mission cleared',old,()=>{window._peek=null;renderMission();});
 }
 function renderMission(){
   const m=Store.get('mission',null);
@@ -4605,8 +4677,6 @@ function renderMission(){
   const obj=OBJECTIVES[m.objIdx];
   const feats=m.featIds.map(id=>FEATURES.find(f=>f.id===id)).filter(Boolean);
   const nf=feats.length;
-  const t1=TAROT[m.t1Idx];
-  const t2=TAROT[m.t2Idx];
   const cb=document.getElementById('mission-clear-btn');if(cb)cb.style.display='inline-block';
   document.getElementById('mission-result').innerHTML=`
     <div class="m-head">Mission Generated</div>
@@ -4619,13 +4689,13 @@ function renderMission(){
       <div class="m-detail"><span class="m-dlbl"><svg class="gi gi-inl" aria-hidden="true"><use href="#gi-features"/></svg> Features (${nf})</span>${feats.map(f=>`<div style="font-size:.72rem;color:var(--parchment-dark);margin-top:.18rem">• <strong style="color:var(--brass-light)" translate="no">${f.id}. ${f.n}</strong>: ${f.sum}</div>`).join('')}<div style="margin-top:.4rem"><a href="#" onclick="navTo('features');setTimeout(()=>{[${feats.map(f=>f.id).join(',')}].forEach(id=>{const el=document.getElementById('feat-'+id);if(el&&!el.classList.contains('expanded'))el.classList.add('expanded')});const first=document.getElementById('feat-${feats[0]?.id}');if(first)first.scrollIntoView({behavior:'smooth',block:'start'})},150);return false" style="font-size:.72rem;color:var(--brass);font-family:'Josefin Sans',sans-serif">View full rules on <svg class="gi gi-inl" aria-hidden="true"><use href="#gi-features"/></svg> Features tab →</a></div></div>
     </div>
     <div style="margin-top:1rem">
-      <div style="font-family:'Josefin Sans',sans-serif;font-size:.78rem;letter-spacing:.08em;color:var(--brass);text-transform:uppercase;margin-bottom:.5rem"><svg class="gi gi-inl" aria-hidden="true"><use href="#gi-tarot"/></svg> Tarot of Taxing Tasks (Secret Objectives)</div>
-      <div class="m-obj">Player A: <strong style="color:var(--brass-light)" translate="no">${t1.n}</strong><div style="font-size:.75rem;color:var(--parchment-dark);margin-top:.2rem">${t1.d}</div></div>
-      <div class="m-obj">Player B: <strong style="color:var(--brass-light)" translate="no">${t2.n}</strong><div style="font-size:.75rem;color:var(--parchment-dark);margin-top:.2rem">${t2.d}</div></div>
+      <div style="font-family:'Josefin Sans',sans-serif;font-size:.78rem;letter-spacing:.08em;color:var(--brass);text-transform:uppercase;margin-bottom:.5rem"><svg class="gi gi-inl" aria-hidden="true"><use href="#gi-tarot"/></svg> Tarot of Taxing Tasks: 2 secret Tasks each</div>
+      <div id="mission-tasks"></div>
     </div>
     <div style="margin-top:.9rem;padding-top:.9rem;border-top:1px solid rgba(212,184,74,.13);font-family:'Josefin Sans',sans-serif;font-size:.75rem;color:var(--parchment-dark)">
       <strong style="color:var(--brass-light)">Always active:</strong> Wound enemy = 1VP · OOA enemy = 2VP
     </div>`;
+  renderTasks();
 }
 
 // ── CAMPAIGN ──────────────────────────────────────────────
@@ -5296,8 +5366,7 @@ ${tabs.map((k,i)=>`<div class="lore-panel${i===0?' active':''}" id="lp-${k}">${l
 // ── EYE OF THE ENGINE ────────────────────────────────────
 reg('eye',function(){
   if(document.getElementById('panel-eye').innerHTML.trim())return;
-  window._eyeDeck=EYE_CARDS.flatMap(c=>Array(c.copies||1).fill(c));shuffle(window._eyeDeck);
-  window._eyeDiscard=[];
+  const eyeWas=eyeLoad();
   document.getElementById('panel-eye').innerHTML=`
 <div class="section-header"><h2 class="section-title">Eye of The Engine</h2><p class="section-subtitle">Virtual card deck for solo or convenient play</p></div>
 <div class="tut-wrap">
@@ -5324,6 +5393,7 @@ reg('eye',function(){
     <button class="draw-btn" onclick="drawTemptFate()" style="background:linear-gradient(135deg,rgba(180,60,20,.25),rgba(120,20,10,.2));border-color:rgba(220,56,56,.5);color:#FF9070"><svg class="gi gi-inl" aria-hidden="true"><use href="#gi-dice"/></svg> Tempt Fate</button>
   </div>
   <button onclick="resetEye()" style="margin-top:.65rem;background:transparent;border:1px solid rgba(212,184,74,.18);color:var(--brass-dark);font-family:'Josefin Sans',sans-serif;font-size:.72rem;padding:.28rem .55rem;border-radius:3px;cursor:pointer"><svg class="gi gi-inl" aria-hidden="true"><use href="#gi-card-random"/></svg> Shuffle & Reset</button>
+  <button type="button" class="newgame-btn" onclick="newGame()">New game</button>
 </div>
 <div id="eye-drawn"></div>
 <div class="card" style="margin-top:1.25rem">
@@ -5344,13 +5414,24 @@ reg('eye',function(){
     </div>`).join('')}
   </div>
 </div>`;
+  if(eyeWas){document.getElementById('eye-count').textContent=eyeCountText(window._eyeDeck.length);if(eyeWas.shown)(eyeWas.shown.fate?showFate(eyeWas.shown.cards[0]):showEye(eyeWas.shown.cards));}
   setTimeout(()=>initTutorial('eye'),50);
 });
 
 // Deck counter (walkthrough 2026-10-03): shows the deck size, so it reads true beside the unique-card list
+function newEyeDeck(){window._eyeDeck=EYE_CARDS.flatMap(c=>Array(c.copies||1).fill(c));shuffle(window._eyeDeck);window._eyeDiscard=[];}
+function eyeSave(shown){hideUndo();window._eyeShown=shown;tableSet('eye',{deck:window._eyeDeck.map(c=>c.name),out:window._eyeDiscard.map(c=>c.name),shown:shown&&{fate:!!shown.fate,cards:shown.cards.map(c=>c.name)}});}
+function eyeLoad(){
+  try{const t=tableGet().eye,by={};EYE_CARDS.forEach(c=>{by[c.name]=c;});
+    if(t&&samePack(t.deck.concat(t.out),EYE_CARDS.flatMap(c=>Array(c.copies||1).fill(c.name)))){
+      window._eyeDeck=t.deck.map(n=>by[n]);window._eyeDiscard=t.out.map(n=>by[n]);
+      const c=t.shown&&t.shown.cards.map(n=>by[n]);return {shown:c&&c.length&&c.every(Boolean)?{fate:!!t.shown.fate,cards:c}:null};
+    }}catch{}
+  newEyeDeck();return null;
+}
 function eyeCountText(n){const t=EYE_CARDS.reduce((a,c)=>a+(c.copies||1),0);return n+' of '+t+' cards left in the deck';}
 function drawEye(n){
-  if(window._eyeDeck.length===0){window._eyeDeck=EYE_CARDS.flatMap(c=>Array(c.copies||1).fill(c));window._eyeDiscard=[];shuffle(window._eyeDeck);showToast('Deck reshuffled!');}
+  if(window._eyeDeck.length===0){newEyeDeck();showToast('Deck reshuffled!');}
   const drawn=[];
   for(let i=0;i<n&&window._eyeDeck.length>0;i++){
     const card=window._eyeDeck.pop();
@@ -5358,6 +5439,10 @@ function drawEye(n){
     drawn.push(card);
   }
   document.getElementById('eye-count').textContent=eyeCountText(window._eyeDeck.length);
+  eyeSave({cards:drawn});showEye(drawn);
+}
+function showEye(drawn){
+  const n=drawn.length;
   const typeColour={positive:'rgba(61,170,133,.15)',neutral:'rgba(212,184,74,.1)',negative:'rgba(220,56,56,.12)'};
   const typeBorder={positive:'rgba(61,170,133,.4)',neutral:'rgba(212,184,74,.35)',negative:'rgba(220,56,56,.35)'};
   document.getElementById('eye-drawn').innerHTML=drawn.map((c,i)=>`
@@ -5376,16 +5461,13 @@ function drawEye(n){
 function drawTemptFate(){
   // Tempt Fate: draw one card from deck. Red-type cards = lose Favour.
   // Negative cards are the "red Eyecon" — Engine's punishment.
-  if(window._eyeDeck.length===0){
-    window._eyeDeck=EYE_CARDS.flatMap(c=>Array(c.copies||1).fill(c));
-    window._eyeDiscard=[];
-    shuffle(window._eyeDeck);
-    showToast('Deck reshuffled!');
-  }
-  const card=window._eyeDeck.pop();
-  if(card) window._eyeDiscard.push(card);
+  // The book: the card goes back into the deck at once and the deck is shuffled.
+  if(window._eyeDeck.length===0){newEyeDeck();showToast('Deck reshuffled!');}
+  const card=window._eyeDeck[window._eyeDeck.length-1];shuffle(window._eyeDeck);
   document.getElementById('eye-count').textContent=eyeCountText(window._eyeDeck.length);
-
+  eyeSave({fate:true,cards:[card]});showFate(card);
+}
+function showFate(card){
   const isRed=card&&(card.eye?card.eye==='red':card.type==='negative');   // the colour printed on the card
   const bgCol=isRed?'rgba(220,56,56,.18)':'rgba(61,170,133,.12)';
   const borderCol=isRed?'rgba(220,56,56,.65)':'rgba(61,170,133,.45)';
@@ -5574,7 +5656,7 @@ function toggleDelight(name,pts){
     showToast(`${name} removed`);
   } else {
     const b=getDelightsBudget();
-    if(b.remaining<pts){showToast('Would exceed 200pt Company limit');return;}
+    if(b.remaining<pts){showToast('That would take your Company over 200 points. Remove something first.',3500);return;}
     roster.push({n:name,pts:pts});
     Store.set('delights_roster',roster);
     showToast(`${name} added (${pts}pt)`);
@@ -5704,10 +5786,16 @@ reg('company',function(){
   renderBuilder();
 });
 
+// Characters with NO Engine Eyecon on the printed card: they may be taken more than once (Core Rulebook page 55). Read from all cards, two people.
+const MULTI=new Set(['Urkin Shooter','Urkin Slasher','Urkin Dragoon','Blacksmith','Highwaywoman','Lancer','Flower Seller','Teacher','Gamekeeper','Sailor','Miner','Guardian Dervish','Guardian Hunter','Hound of Set','Rotten Mummy','Scarab Mummy']);
+function countIn(name){return(window._roster||[]).filter(r=>r.name===name).length;}
+function lessCompany(name){   // take the last copy off
+  const i=(window._roster||[]).map(r=>r.name).lastIndexOf(name);if(i>=0)removeFromRoster(i);
+}
 function isInCompany(name){return(window._roster||[]).some(r=>r.name===name);}
 function toggleCompany(name,pts,btn){
   const roster=window._roster||[];
-  const idx=roster.findIndex(r=>r.name===name);
+  const idx=MULTI.has(name)?-1:roster.findIndex(r=>r.name===name);
   if(idx>=0){
     roster.splice(idx,1);
     Store.set('roster',roster);
@@ -5715,12 +5803,12 @@ function toggleCompany(name,pts,btn){
   } else {
     const total=roster.reduce((s,r)=>s+(parseInt(r.pts)||0),0)+(window._delightsRoster||[]).reduce((s,d)=>s+(parseInt(d.pts)||0),0);
     const ptsNum=parseInt(pts)||0;
-    if(total+ptsNum>200){showToast('Would exceed 200pt limit');return;}
+    if(total+ptsNum>200){showToast('That would take your Company over 200 points. Remove something first.',3500);return;}
     const c=Object.values(CHARS).flat().find(x=>x.name===name);
     if(!c)return;
     roster.push({name:c.name,role:c.role,pts:c.pts,faction:getFaction(name)});
     Store.set('roster',roster);
-    showToast(`${name} added`+(isNaN(pts)?'':` (${pts}pts)`));
+    showToast((countIn(name)>1?`${countIn(name)} × `:'')+`${name} `+(countIn(name)>1?'in your Company':'added')+(isNaN(pts)?'':` (${pts}pts)`));
   }
   // Update ALL visible company buttons for this character
   refreshMarks();
@@ -5782,7 +5870,7 @@ function renderBuilder(){
     <div style="padding:.65rem .85rem;font-size:.82rem;line-height:1.65;color:var(--parchment)">
       This is your Company roster, the Characters you\u2019ll field in a game of \u201cTwisted.\u201d A standard Company uses a <strong><span class="nw">200-point</span> budget</strong> shared between Characters and Delights.
       <div style="margin-top:.65rem;padding:.55rem .75rem;background:rgba(212,184,74,.06);border-radius:5px;border-left:2px solid var(--brass-dark)">
-        <strong style="color:var(--brass-light)">Adding Characters:</strong> Go to the <span style="color:var(--brass-light)"><svg class="gi gi-inl" aria-hidden="true"><use href="#gi-characters"/></svg> Characters</span> tab, browse any faction, and tap the <span style="color:#6BCFA8;font-weight:700">\u2295</span> button on a card. The Character and their point cost appear here automatically. Characters marked with <svg class="gi gi-inl" aria-hidden="true"><use href="#gi-star-formation"/></svg> (Engine Eyecon) are unique: only one copy may be taken.
+        <strong style="color:var(--brass-light)">Adding Characters:</strong> Go to the <span style="color:var(--brass-light)"><svg class="gi gi-inl" aria-hidden="true"><use href="#gi-characters"/></svg> Characters</span> tab, browse any faction, and tap the <span style="color:#6BCFA8;font-weight:700">\u2295</span> button on a card. The Character and their point cost appear here automatically. Characters marked <strong>Unique</strong> have the Engine Eyecon on their card and may only be taken once in a Company. The others may be taken more than once: tap \u2295 again to add one, and \u2212 to take one away.
       </div>
       <div style="margin-top:.55rem;padding:.55rem .75rem;background:rgba(212,184,74,.06);border-radius:5px;border-left:2px solid var(--brass-dark)">
         <strong style="color:var(--brass-light)">Spending Leftover Points:</strong> Any points not spent on Characters can be used on the <span style="color:var(--brass-light)"><svg class="gi gi-inl" aria-hidden="true"><use href="#gi-delights"/></svg> Delights</span> tab for equipment items. Delights added there count against the same 200pt budget and appear in a separate section below your Characters.
@@ -5862,7 +5950,7 @@ function filterBuilder(v){
   document.querySelectorAll('.builder-char').forEach(el=>el.style.display=el.dataset.search.includes(lv)?'':'none');
 }
 
-function resetEye(){window._eyeDeck=EYE_CARDS.flatMap(c=>Array(c.copies||1).fill(c));shuffle(window._eyeDeck);window._eyeDiscard=[];document.getElementById('eye-count').textContent=eyeCountText(window._eyeDeck.length);document.getElementById('eye-drawn').innerHTML='';showToast('Eye deck reshuffled');}
+function resetEye(){newEyeDeck();eyeSave(null);document.getElementById('eye-count').textContent=eyeCountText(window._eyeDeck.length);document.getElementById('eye-drawn').innerHTML='';showToast('Eye deck reshuffled');}
 
 function showLore(k,btn){
   document.querySelectorAll('.lore-panel').forEach(p=>p.classList.remove('active'));
@@ -7031,6 +7119,20 @@ if('serviceWorker' in navigator){
   };
   window.addEventListener('load',swStart);setTimeout(swStart,6000);
 }
+// "What's new": one card on Home after an update, once per version, on this phone only. A brand-new customer never sees it.
+const WHATS_NEW=['Two secret Tasks for each player, hidden until you tap.','Lock your phone mid-game: your cards and your spirit are still there.','Take two of the same Character where the book allows it.','Rules, cards and help corrected against the books.','Undo after Clear All and other one-tap wipes.'];
+function showWhatsNew(){
+  try{
+    const K='twseen.v1',was=localStorage.getItem(K);if(was===APP_VERSION)return;
+    let old=!!was;if(!was)for(let i=0;i<localStorage.length;i++)if(/^twisted_(roster$|fav_|camp_|mission$|ct_(?!version$)|ess_)/.test(localStorage.key(i)||'')){old=true;break;}
+    if(!old||!WHATS_NEW.length){localStorage.setItem(K,APP_VERSION);return;}
+    const home=document.getElementById('panel-welcome');if(!home||document.getElementById('whats-new'))return;
+    const c=document.createElement('section');c.id='whats-new';c.innerHTML='<h2>What\u2019s new</h2><ul>'+WHATS_NEW.map(t=>'<li>'+t+'</li>').join('')+'</ul><p>Your saved Companies are safe.</p>';
+    const b=document.createElement('button');b.type='button';b.textContent='Got it';b.onclick=()=>{try{localStorage.setItem(K,APP_VERSION);}catch{}c.remove();};c.appendChild(b);
+    home.insertBefore(c,home.firstChild);
+  }catch(e){}
+}
+document.addEventListener('DOMContentLoaded',()=>setTimeout(showWhatsNew,300));
 // Dismissible "new version available" bar. Web/Android/iOS all load the live site, so this
 // covers every content/feature/fix update automatically; tapping Refresh loads the new version.
 function showUpdateBar(){
@@ -7761,7 +7863,21 @@ else document.addEventListener('DOMContentLoaded',xlRestore);
 
   // Header icon + first-run tip make sync discoverable upfront (independent of Firebase load).
   window.openSync=function(){try{renderCopies();var m=document.getElementById('mobile-menu');if(m&&!m.classList.contains('open'))toggleMobileMenu();var s=document.getElementById('sync-section');if(s&&s.scrollIntoView)s.scrollIntoView({block:'nearest'});}catch(e){}};
-  function showSyncTip(){try{if(localStorage.getItem('twisted_sync_tip_seen'))return;var bar=document.createElement('div');bar.id='sync-tip';bar.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:99998;max-width:92%;width:420px;display:flex;align-items:center;gap:.55rem;background:linear-gradient(135deg,#241a0e,#1a140a);border:1px solid var(--brass,#d4b84a);border-radius:10px;padding:.6rem .7rem;box-shadow:0 8px 28px rgba(0,0,0,.45);font-family:\'Josefin Sans\',sans-serif;';bar.innerHTML='<span style="flex:1;font-size:.78rem;line-height:1.35;color:#e8d8a0;">New: sign in to <b>sync your saved selections across devices</b>. Optional, anytime.</span>';var go=document.createElement('button');go.textContent='Set up';go.style.cssText='flex:none;min-height:36px;padding:.35rem .7rem;font-family:inherit;font-size:.78rem;font-weight:600;color:#1a140a;background:var(--brass,#d4b84a);border:none;border-radius:7px;cursor:pointer;';var x=document.createElement('button');x.setAttribute('aria-label','Dismiss');x.textContent='\u2715';x.style.cssText='flex:none;min-width:36px;min-height:36px;background:transparent;border:none;color:#9a8f7a;font-size:1rem;cursor:pointer;';function dismiss(){try{localStorage.setItem('twisted_sync_tip_seen','1');}catch(e){}if(bar.parentNode)bar.parentNode.removeChild(bar);}go.onclick=function(){dismiss();window.openSync();};x.onclick=dismiss;bar.appendChild(go);bar.appendChild(x);document.body.appendChild(bar);try{document.body.style.setProperty('--tw-tip-h',bar.offsetHeight+'px');}catch(e){}}catch(e){}}
+  /* Offered in the page, never on top of it: low on Home, and on My Company once a Company has someone in it. Gone once signed in. */
+  window.__syncOffer=function(){
+    try{
+      var signed=!!signedUid||(!window.__authKnown&&!!baseUid()),seen=!!localStorage.getItem('twisted_sync_tip_seen'),off=navigator.onLine===false;
+      ['panel-welcome','panel-company'].forEach(function(id){
+        var pn=document.getElementById(id),el=pn&&pn.querySelector('.sync-offer'),on=!signed&&!off&&!!pn&&!!pn.innerHTML.trim()&&(id==='panel-welcome'||(!seen&&(window._roster||[]).length>0));
+        if(!on){if(el)el.remove();return;}if(el)return;
+        el=document.createElement('aside');el.className='sync-offer';el.innerHTML='<span>Want your Companies on your other phone or tablet too? Signing in is free and optional.</span>';
+        var go=document.createElement('button');go.type='button';go.textContent='Sign in';go.onclick=function(){window.openSync();};el.appendChild(go);
+        if(id==='panel-company'){var x=document.createElement('button');x.type='button';x.className='no';x.textContent='No thanks';x.onclick=function(){try{localStorage.setItem('twisted_sync_tip_seen','1');}catch(e){}el.remove();};el.appendChild(x);}
+        pn.appendChild(el);
+      });
+    }catch(e){}
+  };
+  function showSyncTip(){[1500,6000].forEach(function(t){setTimeout(window.__syncOffer,t);});addEventListener('online',window.__syncOffer);addEventListener('offline',window.__syncOffer);}
   function showNote(){try{var n=localStorage.getItem('twistedsync.v1.note');if(!n)return;localStorage.removeItem('twistedsync.v1.note');setTimeout(function(){showToast(n,9000);},2600);}catch(e){}}
   if(document.readyState!=='loading')showNote();else document.addEventListener('DOMContentLoaded',showNote);
   if(document.readyState!=='loading')showSyncTip();else document.addEventListener('DOMContentLoaded',showSyncTip);
@@ -7787,7 +7903,7 @@ else document.addEventListener('DOMContentLoaded',xlRestore);
     function clearPendingDelete(){pendingDeleteUid=null;if(pendingDeleteTimer){clearTimeout(pendingDeleteTimer);pendingDeleteTimer=null;}}
     function armPendingDelete(uid){pendingDeleteUid=uid;if(pendingDeleteTimer)clearTimeout(pendingDeleteTimer);pendingDeleteTimer=setTimeout(function(){pendingDeleteUid=null;pendingDeleteTimer=null;},180000);}
     function delFail(e){return e&&e.half?'Your account could not be removed yet. Please tap Delete account again.':'Nothing was deleted. Check your internet, then try again.';}
-    function finishDelete(uid){deleting=true;return running.catch(function(){}).then(function(){return fsMod.runTransaction(db,function(tx){return tx.get(docRef(uid)).then(function(d){if(d.exists())tx.delete(docRef(uid));});});}).then(function(){return auth.currentUser.delete().catch(function(e){e=e||{};try{e.half=true;}catch(x){}throw e;});}).then(function(){deleting=false;try{localStorage.removeItem(SYNC_SENT);}catch(e){}if(baseUid())markOwner('?');setStatus('Your account and synced data were deleted.');},function(e){deleting=false;setTimeout(syncNow,12000);throw e;});}
+    function finishDelete(uid){deleting=true;return running.catch(function(){}).then(function(){return fsMod.runTransaction(db,function(tx){return tx.get(docRef(uid)).then(function(d){if(d.exists())tx.delete(docRef(uid));});});}).then(function(){return auth.currentUser.delete().catch(function(e){e=e||{};try{e.half=true;}catch(x){}throw e;});}).then(function(){deleting=false;try{localStorage.removeItem(SYNC_SENT);}catch(e){}if(baseUid())markOwner('?');setStatus('Your account and everything saved online were deleted. The Companies on this phone are still here.');},function(e){deleting=false;setTimeout(syncNow,12000);throw e;});}
     function reauthThenDelete(uid,isApple){
       setStatus('Please confirm it’s you to finish deleting…');
       if(isApple&&appleNative){try{armPendingDelete(uid);window.webkit.messageHandlers.startAppleSignIn.postMessage({});return;}catch(e){clearPendingDelete();}}
@@ -7797,10 +7913,10 @@ else document.addEventListener('DOMContentLoaded',xlRestore);
     }
     var appleNative=/PWAShell/.test(navigator.userAgent)&&!!(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.startAppleSignIn);
     window.__onNativeAppleCredential=function(a,b){try{var cred=appleProvider.credential({idToken:a,rawNonce:b});if(pendingDeleteUid){var _u=pendingDeleteUid;clearPendingDelete();setStatus('Deleting your account…');authMod.signInWithCredential(auth,cred).then(function(){if(!auth.currentUser||auth.currentUser.uid!==_u){setStatus('Signed in.');return;}return finishDelete(_u);}).catch(function(e){setStatus(delFail(e));});return;}setStatus('Signing in…');authMod.signInWithCredential(auth,cred).catch(function(e){setStatus('Sign-in didn’t complete. Tap the button to try again');});}catch(e){clearPendingDelete();setStatus('Sign-in didn’t complete. Tap the button to try again');}};
-    window.__onNativeAppleError=function(reason){if(pendingDeleteUid){clearPendingDelete();setStatus(reason==='canceled'?'Deletion canceled. Your account was not deleted.':'Could not delete. Please try again.');return;}setStatus(reason==='canceled'?'Cloud sync (off)':'Sign-in didn’t complete. Tap the button to try again');};
+    window.__onNativeAppleError=function(reason){if(pendingDeleteUid){clearPendingDelete();setStatus(reason==='canceled'?'Deletion canceled. Your account was not deleted.':'Could not delete. Please try again.');return;}setStatus(reason==='canceled'?'Not signed in':'Sign-in didn’t complete. Tap the button to try again');};
     var googleNative=/PWAShell/.test(navigator.userAgent)&&!!(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.startGoogleSignIn);
     window.__onNativeGoogleCredential=function(a,b){try{var cred=authMod.GoogleAuthProvider.credential(a,b||null);if(pendingDeleteUid){var _u=pendingDeleteUid;clearPendingDelete();setStatus('Deleting your account…');authMod.signInWithCredential(auth,cred).then(function(){if(!auth.currentUser||auth.currentUser.uid!==_u){setStatus('Signed in.');return;}return finishDelete(_u);}).catch(function(e){setStatus(delFail(e));});return;}setStatus('Signing in…');authMod.signInWithCredential(auth,cred).catch(function(e){setStatus('Sign-in didn’t complete. Tap the button to try again');});}catch(e){clearPendingDelete();setStatus('Sign-in didn’t complete. Tap the button to try again');}};
-    window.__onNativeGoogleError=function(reason){if(pendingDeleteUid){clearPendingDelete();setStatus(reason==='canceled'?'Deletion canceled. Your account was not deleted.':'Could not delete. Please try again.');return;}setStatus(reason==='canceled'?'Cloud sync (off)':'Sign-in didn’t complete. Tap the button to try again');};
+    window.__onNativeGoogleError=function(reason){if(pendingDeleteUid){clearPendingDelete();setStatus(reason==='canceled'?'Deletion canceled. Your account was not deleted.':'Could not delete. Please try again.');return;}setStatus(reason==='canceled'?'Not signed in':'Sign-in didn’t complete. Tap the button to try again');};
     var pushTimer=null,currentUser=null,unsub=null;
     function docRef(uid){return fsMod.doc(db,'users',uid);}
     /* One sync at a time. Reads the cloud, merges, and writes back in a single step, so two phones cannot write over each other. */
@@ -7896,10 +8012,10 @@ else document.addEventListener('DOMContentLoaded',xlRestore);
     var ab=document.getElementById('apple-signin-btn');
     if(ab){ab.onclick=function(){clearPendingDelete();setStatus('Opening Apple sign-in…');if(appleNative){try{window.webkit.messageHandlers.startAppleSignIn.postMessage({});return;}catch(e){}}authMod.signInWithPopup(auth,appleProvider,RESOLVER).catch(function(e){setStatus('Sign-in didn’t complete. Tap the button to try again');});};}
     var delBtn=document.getElementById('delete-account-btn');
-    if(delBtn){delBtn.onclick=function(){if(!currentUser){setStatus('Sign in first to manage your account.');return;}if(!window.confirm('Permanently delete your synced cloud data and your account? This cannot be undone.'))return;var uid=currentUser.uid;var isApple=!!(currentUser.providerData[0]&&currentUser.providerData[0].providerId==='apple.com');setStatus('Deleting your account…');currentUser.getIdTokenResult().then(function(r){var t=(r&&r.authTime)?new Date(r.authTime).getTime():0;if(t&&(Date.now()-t)<4*60*1000){return finishDelete(uid);}return reauthThenDelete(uid,isApple);}).catch(function(e){if(e&&e.code==='auth/requires-recent-login'){return reauthThenDelete(uid,isApple);}setStatus(delFail(e));});};}
+    if(delBtn){delBtn.onclick=function(){if(!currentUser){setStatus('Sign in first to manage your account.');return;}if(!window.confirm('Delete your account and everything saved online? This cannot be undone. The Companies on this phone stay here.'))return;var uid=currentUser.uid;var isApple=!!(currentUser.providerData[0]&&currentUser.providerData[0].providerId==='apple.com');setStatus('Deleting your account…');currentUser.getIdTokenResult().then(function(r){var t=(r&&r.authTime)?new Date(r.authTime).getTime():0;if(t&&(Date.now()-t)<4*60*1000){return finishDelete(uid);}return reauthThenDelete(uid,isApple);}).catch(function(e){if(e&&e.code==='auth/requires-recent-login'){return reauthThenDelete(uid,isApple);}setStatus(delFail(e));});};}
     /* popup keeps auth in-window; no redirect result to process */
     authMod.onAuthStateChanged(auth,function(user){
-      currentUser=user;signedUid=user?user.uid:null;answer=null;if(unsub){unsub();unsub=null;}
+      currentUser=user;signedUid=user?user.uid:null;window.__authKnown=true;setTimeout(window.__syncOffer,50);answer=null;if(unsub){unsub();unsub=null;}
       var _gb=document.getElementById('google-signin-btn');if(_gb)_gb.style.display=user?'none':'flex';
       var _ab=document.getElementById('apple-signin-btn');if(_ab)_ab.style.display=user?'none':'flex';
       var _del=document.getElementById('delete-account-btn');if(_del)_del.style.display=user?'block':'none';
@@ -7915,9 +8031,9 @@ else document.addEventListener('DOMContentLoaded',xlRestore);
             syncNow();
           },function(){});
         });
-      }else{setStatus('Cloud sync (off)');setBtn('Sign in to sync',false);}
+      }else{setStatus('Not signed in');setBtn('Sign in to sync',false);}
     });
-  }).catch(function(){setStatus('Cloud sync unavailable offline');setBtn('Sign in to sync',false);});
+  }).catch(function(){setStatus('Sign-in could not load. Check your connection, then open the app again.');setBtn('Sign in to sync',false);});
 })();
 
 </script>
@@ -7983,7 +8099,7 @@ else document.addEventListener('DOMContentLoaded',xlRestore);
       if(nameInput && !nameInput._compHooked){ nameInput._compHooked=true; nameInput.addEventListener('change',function(){snapshotActive();setTimeout(injectPills,350);}); }
     }catch(e){}
   }
-  if(typeof renderBuilder==='function'){ var _orb=renderBuilder; window.renderBuilder=function(){ var r=_orb.apply(this,arguments); injectPills(); return r; }; }
+  if(typeof renderBuilder==='function'){ var _orb=renderBuilder; window.renderBuilder=function(){ var r=_orb.apply(this,arguments); injectPills(); if(window.__syncOffer)window.__syncOffer(); return r; }; }
   getCompanies();
   if(document.getElementById('roster-name'))injectPills();
 })();
@@ -8068,7 +8184,7 @@ else document.addEventListener('DOMContentLoaded',xlRestore);
   function offline(text){
     var n = document.createElement('div'); n.className = 'pk-offline'; n.setAttribute('role','status');
     n.textContent = text; document.body.appendChild(n);
-    function upd(){ n.classList.toggle('on', navigator.onLine === false); }
+    function upd(){ n.classList.toggle('on', navigator.onLine === false); clearTimeout(n.__t); n.__t = setTimeout(function(){ n.classList.remove('on'); }, 4000); }   /* says it once, then gets out of the way */
     addEventListener('online', upd); addEventListener('offline', upd); upd();
   }
 
@@ -8142,7 +8258,7 @@ else document.addEventListener('DOMContentLoaded',xlRestore);
   var HERO_FILE = {welcome:'home'};
   var ORDER = HERO.slice();
 
-  PK.init({grain:true, haptics:false, offlineText:'Offline. Everything still works.', splashMaxMs:900,
+  PK.init({grain:true, haptics:false, offlineText:'Offline. Rules, cards, dice and your Companies all still work.', splashMaxMs:900,
     pressSelector:'.nav-btn,.welcome-card,.char-card,.glo-entry,.filter-pill,.faction-tab,.tut-btn,.draw-btn,.gen-btn,.d-btn,.score-btn,.header-icon-btn,.mobile-nav-item,.rules-nav-item,.bldr-add-btn,.bldr-action-btn,.ct-die-btn,.fav-btn,.company-btn'});
 
   function banner(id){
