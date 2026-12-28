@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <style>:root{--fb-accent:#d4b84a;--fb-accent-ink:#1a140a}</style>
-<script>window.DIGIRUNE_FEEDBACK={app:'Twisted Companion',version:'1.1.11',endpoint:'https://digirune-feedback.will-6d6.workers.dev/report',siteKey:'0x4AAAAAAFW88K0K9FyRmEzA',fallbackEmail:'will@digirunestudios.com'};</script>
+<script>window.DIGIRUNE_FEEDBACK={app:'Twisted Companion',version:'1.1.12',endpoint:'https://digirune-feedback.will-6d6.workers.dev/report',siteKey:'0x4AAAAAAFW88K0K9FyRmEzA',fallbackEmail:'will@digirunestudios.com'};</script>
 <script src="digirune-feedback.js"></script>
 
 <script>
@@ -1168,6 +1168,19 @@ main{padding:.75rem .65rem;}
 body.game-mode .nav-btn.game-hidden{display:none;}
 body.game-mode nav{justify-content:center;}
 
+/* Rename, Copy, Limit under the Company's name */
+.co-tools{display:flex;gap:.5rem;margin-top:.9rem}
+.co-tools button,.co-chips button,.co-line button{flex:1 1 0;min-height:44px;padding:.3rem .5rem;border-radius:8px;border:1px solid rgba(212,184,74,.5);background:rgba(212,184,74,.08);color:#f0e2b0;font:600 1rem 'Josefin Sans',sans-serif;cursor:pointer;white-space:nowrap}
+.co-tools button[aria-expanded=true],.co-chips button.on{background:#d4b84a;color:#1a140a}
+.co-tools button{flex:1 1 auto;padding:.3rem .35rem}
+.co-over{margin-top:.6rem;color:#f0a08c;font:600 1rem 'Josefin Sans',sans-serif}
+.co-panel{margin-top:.8rem;padding-top:.8rem;border-top:1px solid rgba(212,184,74,.25)}
+.co-lbl{color:#f0e2b0;font:600 1rem 'Josefin Sans',sans-serif;margin-bottom:.5rem}
+.co-chips,.co-line{display:flex;gap:.5rem;margin-bottom:.6rem}
+.co-line input{flex:1 1 0;min-width:0;min-height:44px;box-sizing:border-box;padding:.3rem .7rem;border-radius:8px;border:1px solid rgba(212,184,74,.5);background:rgba(10,8,5,.6);color:#f2ead6;font:400 1.05rem 'Josefin Sans',sans-serif}
+.co-line button{flex:0 0 auto;padding:.3rem 1rem;background:#d4b84a;color:#1a140a;border:0}
+.co-panel p{margin:0;color:#e2d6b4;font:400 1rem/1.4 'Josefin Sans',sans-serif}
+
 /* ── BUILDER EXTRACTED CLASSES (#6) ──────────────────────── */
 .bldr-summary{background:linear-gradient(135deg,rgba(26,18,8,.95),rgba(30,28,40,.95));border:2px solid rgba(212,184,74,.3);border-radius:10px;padding:1.25rem;margin-bottom:1.35rem;}
 .bldr-summary.over-budget{border-color:rgba(220,56,56,.5);}
@@ -2273,7 +2286,7 @@ const Store={
 };
 
 // ── APP VERSION (diagnostic) ─────────────────────────────
-const APP_VERSION='1.1.11';   // bump together with CACHE in sw.js (twisted-v1032 = 1.1.11)
+const APP_VERSION='1.1.12';   // bump together with CACHE in sw.js (twisted-v1034 = 1.1.12)
 
 // ── HTML ESCAPE HELPER (XSS guard for user-injected strings) ──
 function escapeHTML(s){
@@ -5706,10 +5719,21 @@ function rollFullSetup(){
   const cb=document.getElementById('feat-clear-btn');if(cb)cb.style.display='';
 }
 
+// Each Company keeps its own points limit, beside its name and roster. None set means 200, the size the Core Rulebook suggests (page 55).
+const LIMIT_MIN=10,LIMIT_MAX=5000;
+function okLimit(v){const n=Math.round(Number(v));return isFinite(n)&&n>=LIMIT_MIN&&n<=LIMIT_MAX?n:0;}
+function companyLimit(){
+  const c=Store.get('companies',null),a=Store.get('active_company',0),x=Array.isArray(c)&&(c[a]||c[0]);
+  return x&&typeof x==='object'&&okLimit(x.limit)||200;
+}
+function overNote(added){   // going over is allowed, and always said
+  const b=getDelightsBudget(),over=-b.remaining;
+  return over>0?`${added}. Your Company is now ${over} point${over===1?'':'s'} over its limit of ${companyLimit()}.`:'';
+}
 function getDelightsBudget(){
   const charPts=(window._roster||[]).reduce((s,c)=>s+(parseInt(c.pts)||0),0);
   const delPts=(window._delightsRoster||[]).reduce((s,d)=>s+(parseInt(d.pts)||0),0);
-  return{charPts,delPts,total:charPts+delPts,remaining:200-charPts-delPts};
+  return{charPts,delPts,total:charPts+delPts,remaining:companyLimit()-charPts-delPts};
 }
 
 function isDelightSelected(name){return(window._delightsRoster||[]).some(d=>d.n===name);}
@@ -5724,11 +5748,9 @@ function toggleDelight(name,pts){
     Store.set('delights_roster',roster);
     showToast(`${name} removed`);
   } else {
-    const b=getDelightsBudget();
-    if(b.remaining<pts){showToast('That would take your Company over 200 points. Remove something first.',3500);return;}
     roster.push({n:name,pts:pts});
     Store.set('delights_roster',roster);
-    showToast(`${name} added (${pts}pt)`);
+    const o=overNote(name+' added');showToast(o||`${name} added (${pts}pt)`,o?4500:2200);
   }
   renderDelights();
   if(document.getElementById('panel-company').innerHTML.trim())renderBuilder();
@@ -5767,7 +5789,7 @@ function renderDelights(filterTier=window._delightsTier||'all',searchVal=(docume
   <div class="tut-body" id="tut-body-delights">
   <div class="card" style="margin-top:.75rem;border-color:rgba(212,184,74,.2);text-align:left">
     <div style="padding:.65rem .85rem;font-size:.85rem;line-height:1.55">
-      <span style="color:var(--parchment)">When building a Company (200pts), you pick Characters on the <svg class="gi gi-inl" aria-hidden="true"><use href="#gi-characters"/></svg> Characters tab and manage your full roster on the <svg class="gi gi-inl" aria-hidden="true"><use href="#gi-company"/></svg> My Company tab. Any leftover points can be spent here on equipment items. Tap <span style="color:#6BCFA8;font-weight:700">+</span> to add a Delight. Its cost counts against your shared 200pt budget. Each Character may hold only one Delight at a time. Items can be swapped between Characters during a game using a Handing Off Action.</span>
+      <span style="color:var(--parchment)">When building a Company, you pick Characters on the <svg class="gi gi-inl" aria-hidden="true"><use href="#gi-characters"/></svg> Characters tab and manage your full roster on the <svg class="gi gi-inl" aria-hidden="true"><use href="#gi-company"/></svg> My Company tab. Any leftover points can be spent here on equipment items. Tap <span style="color:#6BCFA8;font-weight:700">+</span> to add a Delight. Its cost counts towards your Company\u2019s points limit. Each Character may hold only one Delight at a time. Items can be swapped between Characters during a game using a Handing Off Action.</span>
       <div style="margin-top:.55rem">
         <a href="#" onclick="const d=this.nextElementSibling;d.style.display=d.style.display==='none'?'block':'none';this.textContent=d.style.display==='none'?'▸ Show Detailed Usage Rules':'▾ Hide Detailed Usage Rules';const tb=this.closest('.tut-body');if(tb&&tb.classList.contains('open'))setTimeout(()=>{tb.style.maxHeight=tb.scrollHeight+'px'},10);return false" style="font-family:'Josefin Sans',sans-serif;font-size:.72rem;letter-spacing:.06em;color:var(--brass);text-decoration:none">▸ Show Detailed Usage Rules</a>
         <div style="display:none;margin-top:.55rem;padding:.65rem .75rem;background:rgba(212,184,74,.04);border-radius:5px;border:1px solid rgba(212,184,74,.1);font-size:.8rem;line-height:1.7;color:var(--parchment)">
@@ -5850,6 +5872,7 @@ function filterDelights(searchVal){
 }
 
 reg('company',function(){
+  window._coPanel=null;
   window._roster=Store.get('roster',[]);
   window._delightsRoster=Store.get('delights_roster',[]);
   renderBuilder();
@@ -5870,14 +5893,12 @@ function toggleCompany(name,pts,btn){
     Store.set('roster',roster);
     showToast(`${name} removed from Company`);
   } else {
-    const total=roster.reduce((s,r)=>s+(parseInt(r.pts)||0),0)+(window._delightsRoster||[]).reduce((s,d)=>s+(parseInt(d.pts)||0),0);
-    const ptsNum=parseInt(pts)||0;
-    if(total+ptsNum>200){showToast('That would take your Company over 200 points. Remove something first.',3500);return;}
     const c=Object.values(CHARS).flat().find(x=>x.name===name);
     if(!c)return;
     roster.push({name:c.name,role:c.role,pts:c.pts,faction:getFaction(name)});
     Store.set('roster',roster);
-    showToast((countIn(name)>1?`${countIn(name)} × `:'')+`${name} `+(countIn(name)>1?'in your Company':'added')+(isNaN(pts)?'':` (${pts}pts)`));
+    const said=(countIn(name)>1?`${countIn(name)} × `:'')+`${name} `+(countIn(name)>1?'in your Company':'added'),o=parseInt(pts)>0?overNote(said):'';
+    showToast(o||said+(isNaN(pts)?'':` (${pts}pts)`),o?4500:2200);
   }
   // Update ALL visible company buttons for this character
   refreshMarks();
@@ -5888,7 +5909,7 @@ function toggleCompany(name,pts,btn){
 }
 
 // B-4: read-only running Company-budget summary shown on the Characters tab.
-// Mirrors the Company tab's totals (shared 200pt budget across Characters +
+// Mirrors the Company tab's totals (one points limit shared by Characters +
 // Delights) so you can see your spend while browsing. Summary only — no roster
 // editing here; tapping it jumps to the Company tab to manage the roster.
 function renderCharSummary(){
@@ -5900,7 +5921,7 @@ function renderCharSummary(){
   const charTotal=roster.reduce((s,c)=>s+(parseInt(c.pts)||0),0);
   const delTotal=delRoster.reduce((s,d)=>s+(parseInt(d.pts)||0),0);
   const total=charTotal+delTotal;
-  const limit=200;
+  const limit=companyLimit();
   const over=total>limit;
   const meta=`${roster.length} character${roster.length!==1?'s':''}${delRoster.length>0?' \u00b7 '+delRoster.length+' delight'+(delRoster.length!==1?'s':''):''}`;
   const status=over?`<span style="color:var(--rust-light)">${total-limit}pts over</span>`:`${limit-total}pts left`;
@@ -5919,6 +5940,41 @@ function renderCharSummary(){
   </div>`;
 }
 
+// ── RENAME, COPY, LIMIT (1.1.12) ──
+const FULL='All 3 places are in use, so there is no room for a copy.';
+window._copyText=null;   // what was typed as the copy's name, kept if the page is drawn again
+window._coPanel=null;   // which small panel is open under the Company's name: 'copy', 'limit' or none
+function coPanel(which){
+  if(which==='copy'&&window._coPanel!=='copy'&&!companyRoom()){showToast(FULL,4000);return;}
+  window._copyText=null;window._coPanel=window._coPanel===which?null:which;renderBuilder();
+}
+function coPanelHTML(limit){
+  if(window._coPanel==='limit')return `<div class="co-panel"><div class="co-lbl">Points limit for this Company</div>
+    <div class="co-chips">${[100,150,200,300].map(n=>`<button type="button" aria-pressed="${n===limit}" class="${n===limit?'on':''}" onclick="setLimit(${n})">${n}</button>`).join('')}</div>
+    <div class="co-line"><input id="co-limit" type="number" inputmode="numeric" min="${LIMIT_MIN}" max="${LIMIT_MAX}" aria-label="Your own number" placeholder="Your own number" value="${[100,150,200,300].includes(limit)?'':limit}" onkeydown="if(event.key==='Enter')setLimit(this.value)"><button type="button" onclick="setLimit(document.getElementById('co-limit').value)">Set</button></div>
+    <p>Agree the limit with the other player before the game.</p></div>`;
+  if(window._coPanel==='copy')return `<div class="co-panel"><div class="co-lbl">Name for the copy</div>
+    <div class="co-line"><input id="co-copy" maxlength="40" autocomplete="off" aria-label="Name for the copy" value="${escapeHTML(window._copyText===null?copyName():window._copyText)}" oninput="window._copyText=this.value" onkeydown="if(event.key==='Enter')companyCopy(this.value)"><button type="button" onclick="companyCopy(document.getElementById('co-copy').value)">Make the copy</button></div>
+    <p>The Company you have now stays as it is.</p></div>`;
+  return '';
+}
+function setLimit(v){
+  const n=okLimit(v);if(!n){showToast(`Choose a number from ${LIMIT_MIN} to ${LIMIT_MAX}.`,3500);return;}
+  if(!companySetLimit(n))return;
+  window._coPanel=null;refreshCompany();showToast(`Limit set to ${n} points`);
+}
+function renameStart(){const e=document.getElementById('roster-name');if(!e)return;e.focus();try{e.select();}catch{}}
+function renameCompany(e){
+  const v=e.value.trim(),was=Store.get('roster_name','My Company');
+  if(!v){e.value=was;showToast('A Company needs a name, so the old one was kept.',3500);return;}
+  e.value=v;if(v!==was)Store.set('roster_name',v);
+}
+function copyName(){   // Alpha, then Alpha 2, Alpha 3: the first one not taken
+  const base=String(Store.get('roster_name','My Company')).replace(/ \d{1,2}$/,'').slice(0,36)||'My Company',c=Store.get('companies',[]),
+    names=(Array.isArray(c)?c:[]).map(x=>x&&x.name).concat(Store.get('roster_name','My Company'));
+  let n=2;while(names.includes(base+' '+n))n++;return base+' '+n;
+}
+
 function renderBuilder(){
   window._roster=Store.get('roster',[]);
   window._delightsRoster=Store.get('delights_roster',[]);
@@ -5927,7 +5983,7 @@ function renderBuilder(){
   const charTotal=roster.reduce((s,c)=>s+(parseInt(c.pts)||0),0);
   const delTotal=delRoster.reduce((s,d)=>s+(parseInt(d.pts)||0),0);
   const total=charTotal+delTotal;
-  const limit=200;
+  const limit=companyLimit();
   const over=total>limit;
   document.getElementById('panel-company').innerHTML=`
 <div class="section-header"><h2 class="section-title">My Company</h2><p class="section-subtitle">Tap \u2295 on any character card to add \u00b7 ${limit}pt limit</p></div>
@@ -5937,15 +5993,15 @@ function renderBuilder(){
   <div class="card" style="margin-top:.75rem;border-color:rgba(212,184,74,.3);background:rgba(212,184,74,.06);"><p style="margin:0;font-size:.9rem;"><strong style="color:var(--brass-light)">Save up to 3 companies.</strong> Use the numbered tabs (1 · 2 · 3) at the top of this page to keep up to three separate companies, each with its own name and roster. Tap a number to switch between them; tap “+ New” to start another. The company shown here is your active one.</p></div>
   <div class="card" style="margin-top:.75rem;border-color:rgba(212,184,74,.2);background:linear-gradient(135deg,rgba(212,184,74,.06),rgba(30,28,40,.9));text-align:left">
     <div style="padding:.65rem .85rem;font-size:.82rem;line-height:1.65;color:var(--parchment)">
-      This is your Company roster, the Characters you\u2019ll field in a game of \u201cTwisted.\u201d A standard Company uses a <strong><span class="nw">200-point</span> budget</strong> shared between Characters and Delights.
+      This is your Company roster, the Characters you\u2019ll field in a game of \u201cTwisted.\u201d A standard Company uses about <strong><span class="nw">200 points</span></strong>, shared between Characters and Delights. For a larger or smaller game, tap <strong>Limit</strong> and choose your own. The app lets you go over the limit, and tells you by how much.
       <div style="margin-top:.65rem;padding:.55rem .75rem;background:rgba(212,184,74,.06);border-radius:5px;border-left:2px solid var(--brass-dark)">
         <strong style="color:var(--brass-light)">Adding Characters:</strong> Go to the <span style="color:var(--brass-light)"><svg class="gi gi-inl" aria-hidden="true"><use href="#gi-characters"/></svg> Characters</span> tab, browse any faction, and tap the <span style="color:#6BCFA8;font-weight:700">\u2295</span> button on a card. The Character and their point cost appear here automatically. Characters marked <strong>Unique</strong> have the Engine Eyecon on their card and may only be taken once in a Company. The others may be taken more than once: tap \u2295 again to add one, and \u2212 to take one away.
       </div>
       <div style="margin-top:.55rem;padding:.55rem .75rem;background:rgba(212,184,74,.06);border-radius:5px;border-left:2px solid var(--brass-dark)">
-        <strong style="color:var(--brass-light)">Spending Leftover Points:</strong> Any points not spent on Characters can be used on the <span style="color:var(--brass-light)"><svg class="gi gi-inl" aria-hidden="true"><use href="#gi-delights"/></svg> Delights</span> tab for equipment items. Delights added there count against the same 200pt budget and appear in a separate section below your Characters.
+        <strong style="color:var(--brass-light)">Spending Leftover Points:</strong> Any points not spent on Characters can be used on the <span style="color:var(--brass-light)"><svg class="gi gi-inl" aria-hidden="true"><use href="#gi-delights"/></svg> Delights</span> tab for equipment items. Delights added there count towards the same points limit and appear in a separate section below your Characters.
       </div>
       <div style="margin-top:.55rem;padding:.55rem .75rem;background:rgba(212,184,74,.06);border-radius:5px;border-left:2px solid var(--brass-dark)">
-        <strong style="color:var(--brass-light)">Managing Your Roster:</strong> Tap any Character\u2019s name to view their full card. Tap <span style="color:#cc6a5a">\u2715</span> to remove an entry. Use the <strong>name field</strong> at the top to give your Company a custom name. The progress bar tracks your budget at a glance. Your roster is saved automatically and persists between sessions.
+        <strong style="color:var(--brass-light)">Managing Your Roster:</strong> Tap any Character\u2019s name to view their full card. Tap <span style="color:#cc6a5a">\u2715</span> to remove an entry. Tap <strong>Rename</strong> to give your Company its own name, or <strong>Copy</strong> to make a second one and try a variant. The progress bar tracks your budget at a glance. Your roster is saved automatically and persists between sessions.
       </div>
     </div>
   </div>
@@ -5956,7 +6012,7 @@ function renderBuilder(){
   <div class="bldr-summary${over?' over-budget':''}">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.65rem">
       <div>
-        <input id="roster-name" value="${escapeHTML(Store.get('roster_name','My Company'))}" onchange="Store.set('roster_name',this.value)" placeholder="Company name\u2026" class="bldr-name-input">
+        <input id="roster-name" value="${escapeHTML(Store.get('roster_name','My Company'))}" aria-label="Company name" maxlength="40" autocomplete="off" onchange="renameCompany(this)" onkeydown="if(event.key==='Enter')this.blur()" placeholder="Company name\u2026" class="bldr-name-input">
         <div class="bldr-meta" style="margin-top:.3rem">${roster.length} character${roster.length!==1?'s':''}${delRoster.length>0?' \u00b7 '+delRoster.length+' delight'+(delRoster.length!==1?'s':''):''}</div>
       </div>
       <div style="text-align:right">
@@ -5965,6 +6021,9 @@ function renderBuilder(){
       </div>
     </div>
     <div class="bldr-bar"><div class="bldr-bar-fill ${over?'over':'ok'}" style="width:${Math.min(total/limit*100,100)}%"></div></div>
+    ${over?`<div class="co-over" role="status">${total-limit} point${total-limit===1?'':'s'} over your limit</div>`:''}
+    <div class="co-tools"><button type="button" onclick="renameStart()">Rename</button><button type="button" aria-expanded="${window._coPanel==='copy'}" onclick="coPanel('copy')">Copy</button><button type="button" aria-expanded="${window._coPanel==='limit'}" onclick="coPanel('limit')">Limit: ${limit}</button></div>
+    ${coPanelHTML(limit)}
   </div>
   ${roster.length===0?`<div class="bldr-empty">No characters yet. Go to Characters tab and tap \u2295 to add</div>`:
   roster.map((c,i)=>{
@@ -6313,7 +6372,7 @@ function globalSearch(q){
     {keys:['wound','stun','prone','bleed','bleeding','entangled','pinned','condition','knocked down','out of action','ooa','incapacitated','on fire','burning','poisoned','poison','venom','dominated','dominance','stunned','status'],page:'states',label:'Conditions & States',preview:'Wounded, Stunned, Prone, Bleed, Entangled, Pinned, On Fire, Poisoned, Dominated, Incapacitated, Out of Action.'},
     {keys:['terrain','building','cover','difficult','obstacle','elevated','roof','wall','door','window','ladder'],page:'terrain',label:'Terrain',preview:'Buildings, cover, difficult terrain, obstacles, elevated positions, and line of sight.'},
     {keys:['grenade','blast','template','cone','scatter','area','explosion'],page:'grenades',label:'Templates & Grenades',preview:'Blast templates, cone templates, grenades, scatter, and area effects.'},
-    {keys:['company','build','points','guild','ally','roster','200','budget','list'],page:'company',label:'Company Building',preview:'Building a 200pt company, faction allies, Guild of Harmony rules, and roster construction.'},
+    {keys:['company','build','points','guild','ally','roster','200','budget','list'],page:'company',label:'Company Building',preview:'Building a Company, faction allies, Guild of Harmony rules, and roster construction.'},
     {keys:['canopic','jar','spirit','dominance','access','scions','sands','overcome','subdue','disconnect'],page:'canopic',label:'Canopic Jars',preview:'Accessing, Dominance, Disconnecting, Being Overcome, and Subduing spirits.'},
     {keys:['d20','dice','roll','opposed','natural 1','natural 20','nat 1','nat 20','stat','characteristic','str','fin','spd','alc','life','cc att','cc def','rng att','rng def','arm','pre-measure','premeasure','victory','victory point','vp','scoring','winner','insignificant'],page:'basics',label:'Core Basics',preview:'The D20 system, opposed rolls, characteristics, natural 1 & 20, pre-measuring, and Victory Points.'},
   ];
@@ -7186,8 +7245,8 @@ if('serviceWorker' in navigator){
   window.addEventListener('load',swStart);setTimeout(swStart,6000);
 }
 // "What's new": one card on Home after an update, once per version, on this phone only. A brand-new customer never sees it.
-const WHATS_NEW_FOR='1.1.9';   // change this, and the list, only when customers should see the card again
-const WHATS_NEW=['The phone\u2019s Back button closes the open card or menu first.','Two secret Tasks for each player, hidden until you tap.','Lock your phone mid-game: your cards and your spirit are still there.','Take two of the same Character where the book allows it.','Rules, cards and help corrected against the books.','Undo after Clear All and other one-tap wipes.'];
+const WHATS_NEW_FOR='1.1.12';   // change this, and the list, only when customers should see the card again
+const WHATS_NEW=['Set your own points limit for each Company: 100, 150, 200, 300 or your own number.','Copy a Company in two taps to try a variant.','Going over your limit is allowed now. The app tells you by how much.','The app opens faster, and changes from your other phone arrive without a restart.','The phone\u2019s Back button closes the open card or menu first.'];
 function showWhatsNew(){
   try{
     const K='twseen.v1',was=localStorage.getItem(K);if(was===WHATS_NEW_FOR)return;
@@ -7816,6 +7875,11 @@ else document.addEventListener('DOMContentLoaded',xlRestore);
       if(!l&&!c)continue;
       if(!l){out[i]=c;continue;}
       if(!c){out[i]=l;continue;}
+      /* A points limit is a setting, not a rival version: settle it on its own, so it never splits a Company in two. */
+      if(b&&l.name===c.name&&l.name===b.name&&l.limit!==c.limit){
+        var lim=c.limit===undefined||(l.limit!==undefined&&l.limit!==b.limit)?l.limit:c.limit,put=function(x){var o={},k;for(k in x)if(k!=='limit')o[k]=x[k];o.limit=lim;return o;};
+        l=put(l);c=put(c);b=put(b);
+      }
       if(same(l,c)){out[i]=c;continue;}
       if(b&&same(l,b)){out[i]=c;continue;}
       if(b&&same(c,b)){out[i]=l;continue;}
@@ -7825,6 +7889,10 @@ else document.addEventListener('DOMContentLoaded',xlRestore);
       if(!B&&l.name===c.name&&within(c,l)){out[i]=l;lost.C=true;continue;}
       if(!B&&l.name===c.name&&within(l,c)){out[i]=c;lost.L=true;continue;}
       out[i]=c;extra.push(l);
+    }
+    for(i=0;i<n;i++)if(out[i]&&out[i].limit===undefined){
+      var had=[L[i],C[i],B&&B[i]].filter(function(x){return x&&x.limit!==undefined&&!empty(x)&&(x.name===out[i].name||sameTeam(x,out[i]));})[0];
+      if(had){var w={},q;for(q in out[i])w[q]=out[i][q];w.limit=had.limit;out[i]=w;}
     }
     out=out.filter(function(x){return !!x;});
     extra.forEach(function(l){
@@ -8124,7 +8192,7 @@ else document.addEventListener('DOMContentLoaded',xlRestore);
     window.addEventListener('online',function(){failed=0;syncNow();});
     document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'&&pushTimer){clearTimeout(pushTimer);pushTimer=null;syncNow();}});
     window.__syncSoon=schedulePush;
-    try{var _set=Store.set.bind(Store),_del=Store.del.bind(Store);Store.set=function(k,v){_set(k,v);schedulePush();};Store.del=function(k){_del(k);schedulePush();};}catch(e){}
+    try{var _set=Store.set.bind(Store),_del=Store.del.bind(Store);Store.set=function(k,v){var ok=_set(k,v);schedulePush();return ok;};Store.del=function(k){_del(k);schedulePush();};}catch(e){}
     var b=btnEl();
     if(b){b.onclick=function(){clearPendingDelete();if(currentUser){signOutSafely();}else{setStatus('Opening Google sign-in…');authMod.signInWithPopup(auth,provider,RESOLVER).catch(function(e){setStatus('Sign-in didn\u2019t complete. Tap the button to try again');});}};}
     var gb=document.getElementById('google-signin-btn');
@@ -8176,18 +8244,50 @@ else document.addEventListener('DOMContentLoaded',xlRestore);
     return c;
   }
   function activeIdx(){var i=Store.get('active_company',0);var c=getCompanies();if(typeof i!=='number'||i<0||i>=c.length)i=0;return i;}
-  function snapshotActive(){var c=getCompanies();var i=activeIdx();c[i]={name:Store.get('roster_name','My Company'),roster:Store.get('roster',[]),delights:Store.get('delights_roster',[])};Store.set('companies',c);return c;}
-  function loadSlot(i){var c=getCompanies();var s=c[i]||{name:'My Company',roster:[],delights:[]};Store.set('roster_name',s.name||'My Company');Store.set('roster',Array.isArray(s.roster)?s.roster:[]);Store.set('delights_roster',Array.isArray(s.delights)?s.delights:[]);}
+  /* The open Company goes back into its place. Anything else kept with it (its points limit) stays. False: the phone is full. */
+  function snapshotActive(){
+    var c=getCompanies(),i=activeIdx(),o={},k,x=c[i]&&typeof c[i]==='object'?c[i]:{};
+    o.name=Store.get('roster_name','My Company');o.roster=Store.get('roster',[]);o.delights=Store.get('delights_roster',[]);for(k in x)if(!(k in o))o[k]=x[k];
+    c[i]=o;return Store.set('companies',c)===false?null:c;
+  }
+  function loadSlot(i){var c=getCompanies(),s=c[i]||{name:'My Company',roster:[],delights:[]};
+    return Store.set('roster_name',s.name||'My Company')!==false&&Store.set('roster',Array.isArray(s.roster)?s.roster:[])!==false&&Store.set('delights_roster',Array.isArray(s.delights)?s.delights:[])!==false;}
+  /* All of it or none of it: if the phone is full halfway, every Company is put back as it was. */
+  function whole(fn){
+    var old=rawSaves(['companies','active_company','roster','roster_name','delights_roster']),ok=false;
+    try{ok=fn()!==false;}catch(e){}
+    if(!ok){
+      var ch=Object.keys(old).filter(function(k){return localStorage.getItem(k)!==old[k];});
+      ch.forEach(function(k){localStorage.removeItem(k);});ch.forEach(function(k){try{if(old[k]!==null)localStorage.setItem(k,old[k]);}catch(e){}});
+      refreshMirrors();
+    }
+    return ok;
+  }
+  function blankSlot(x){return !!x&&!(x.roster||[]).length&&!(x.delights||[]).length&&x.limit===undefined&&/^(My Company|Company \d+)$/.test(x.name||'');}
+  function roomAt(){var c=getCompanies(),a=activeIdx();if(c.length<MAX)return c.length;for(var i=0;i<c.length;i++)if(i!==a&&blankSlot(c[i]))return i;return -1;}   // a new place, or an untouched empty Company
+  window.companyRoom=function(){return roomAt()>=0;};
+  window.companySetLimit=function(n){return whole(function(){var c=snapshotActive();if(!c)return false;c[activeIdx()].limit=n;return Store.set('companies',c);});};
+  window.companyCopy=function(name){
+    var at=roomAt(),nm=String(name||'').trim();if(at<0){window._coPanel=null;renderBuilder();showToast(FULL,4000);return;}if(!nm){showToast('Give the copy a name first.');return;}
+    if(!whole(function(){
+      var c=snapshotActive();if(!c)return false;
+      var o=JSON.parse(JSON.stringify(c[activeIdx()]));o.name=nm;c[at]=o;
+      return Store.set('companies',c)!==false&&Store.set('active_company',at)!==false&&loadSlot(at);
+    }))return;
+    window._coPanel=null;hideUndo();refreshCompany();showToast('Copied. You are now in '+nm+'.',3500);
+  };
   function refreshMirrors(){window._roster=Store.get('roster',[]);window._delightsRoster=Store.get('delights_roster',[]);}
 
   window.companySwitch=function(i){
     if(i===activeIdx())return;
-    var c=snapshotActive();
-    if(i>=c.length){ if(c.length>=MAX)return; while(c.length<=i){c.push({name:'Company '+(c.length+1),roster:[],delights:[]});} Store.set('companies',c); }
-    Store.set('active_company',i);
-    loadSlot(i); refreshCompany();
+    if(!whole(function(){
+      var c=snapshotActive();if(!c)return false;
+      if(i>=c.length){ if(c.length>=MAX)return false; while(c.length<=i){c.push({name:'Company '+(c.length+1),roster:[],delights:[]});} if(Store.set('companies',c)===false)return false; }
+      return Store.set('active_company',i)!==false&&loadSlot(i);
+    }))return;
+    window._coPanel=null;hideUndo();refreshCompany();
   };
-  window.companyAdd=function(){var c=snapshotActive();if(c.length>=MAX)return;var ni=c.length;c.push({name:'Company '+(ni+1),roster:[],delights:[]});Store.set('companies',c);window.companySwitch(ni);};
+  window.companyAdd=function(){var n=getCompanies().length;if(n<MAX)window.companySwitch(n);};
 
   function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
   function pillsHTML(){
