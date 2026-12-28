@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <style>:root{--fb-accent:#d4b84a;--fb-accent-ink:#1a140a}</style>
-<script>window.DIGIRUNE_FEEDBACK={app:'Twisted Companion',version:'1.1.5',endpoint:'https://digirune-feedback.will-6d6.workers.dev/report',siteKey:'0x4AAAAAAFW88K0K9FyRmEzA',fallbackEmail:'will@digirunestudios.com'};</script>
+<script>window.DIGIRUNE_FEEDBACK={app:'Twisted Companion',version:'1.1.6',endpoint:'https://digirune-feedback.will-6d6.workers.dev/report',siteKey:'0x4AAAAAAFW88K0K9FyRmEzA',fallbackEmail:'will@digirunestudios.com'};</script>
 <script src="digirune-feedback.js"></script>
 
 <script>
@@ -1970,6 +1970,7 @@ body:has(#sync-tip) #back-top{bottom:calc(var(--tw-tip-h,96px) + 24px + env(safe
     <div id="sync-note" style="font-size:.7rem;line-height:1.4;color:#9a8f7a;margin-top:.6rem;">Optional. Signing in saves your selections to your Google or Apple account (via Firebase) so they sync across your devices. The app works fully without it. <a href="https://www.digirunestudios.com" target="_blank" rel="noopener" style="color:var(--brass,#d4b84a);">Privacy Policy</a>.</div>
     <button id="delete-account-btn" type="button" style="display:none;width:100%;min-height:44px;margin-top:.75rem;border-radius:8px;border:1px solid #a33;background:transparent;color:#e08a8a;font-family:'Josefin Sans',sans-serif;font-size:.82rem;cursor:pointer;">Delete account &amp; synced data</button>
     <p id="delete-account-note" style="display:none;font-size:.7rem;color:#9a8f7a;margin:.35rem 0 0;">Permanently deletes your synced cloud data and your sign-in account. Your on-device data stays unless you remove the app. This cannot be undone.</p>
+    <div id="sync-copies" style="display:none;margin-top:.85rem;font-family:'Josefin Sans',sans-serif;color:var(--brass-light,#e8d8a0);"></div>
     <a href="#" data-feedback style="display:block;margin-top:.85rem;min-height:44px;line-height:44px;font-family:'Josefin Sans',sans-serif;font-size:.8rem;color:var(--brass,#d4b84a);text-decoration:underline;">Report a problem or suggest an idea</a>
   </div>
 </div>
@@ -2049,7 +2050,7 @@ document.getElementById('main-nav').addEventListener('click',e=>{
 function toggleMobileMenu(){
   const menu=document.getElementById('mobile-menu');
   const isOpen=menu.classList.contains('open');
-  if(!isOpen)buildMobileMenu();
+  if(!isOpen){buildMobileMenu();if(window.renderSyncCopies)renderSyncCopies();}
   menu.classList.toggle('open');
   document.body.style.overflow=isOpen?'':'hidden';
 }
@@ -2127,7 +2128,7 @@ const Store={
 };
 
 // ── APP VERSION (diagnostic) ─────────────────────────────
-const APP_VERSION='1.1.5';   // bump together with CACHE in sw.js (twisted-v1025 = 1.1.5)
+const APP_VERSION='1.1.6';   // bump together with CACHE in sw.js (twisted-v1026 = 1.1.6)
 
 // ── HTML ESCAPE HELPER (XSS guard for user-injected strings) ──
 function escapeHTML(s){
@@ -7459,17 +7460,174 @@ else document.addEventListener('DOMContentLoaded',xlRestore);
   function setStatus(t){var e=statusEl();if(e)e.textContent=t;}
   function setBtn(label,show){var b=btnEl();if(!b)return;b.textContent=label;b.style.display=show?'block':'none';}
   function deviceId(){var d=null;try{d=localStorage.getItem('twisted_sync_device');}catch(e){}if(!d){d='dev_'+Math.random().toString(36).slice(2)+Date.now().toString(36);try{localStorage.setItem('twisted_sync_device',d);}catch(e){}}return d;}
-  function gatherLocal(){var out={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('twisted_')===0&&k!=='twisted_sync_device')out[k]=localStorage.getItem(k);}}catch(e){}return out;}
-  function applyCloud(map){var before=JSON.stringify(gatherLocal());try{Object.keys(map).forEach(function(k){if(k.indexOf('twisted_')===0)localStorage.setItem(k,map[k]);});}catch(e){}return before!==JSON.stringify(gatherLocal());}
-  function cloudKeyCount(d){try{return (d&&d.blob)?Object.keys(JSON.parse(d.blob)).length:0;}catch(e){return 0;}}
-  function localHasData(){var m=gatherLocal();try{var r=m['twisted_roster'];if(r&&JSON.parse(r).length)return true;var dl=m['twisted_delights_roster'];if(dl&&JSON.parse(dl).length)return true;var c=m['twisted_companies'];if(c){var a=JSON.parse(c);for(var i=0;i<a.length;i++){var x=a[i]||{};if((x.roster&&x.roster.length)||(x.delights&&x.delights.length))return true;}}}catch(e){}var ig={twisted_sync_tip_seen:1,twisted_ct_version:1,twisted_active_company:1,twisted_companies:1,twisted_roster:1,twisted_delights_roster:1,twisted_sync_device:1};for(var k in m){if(!ig[k])return true;}return false;}
-  function mergeMaps(c,l){var o={},k;for(k in c)o[k]=c[k];for(k in l)o[k]=l[k];return o;}
-  function decideSync(ck,hl){if(ck===0)return hl?'push':'noop';return hl?'merge':'pull';}
-  if(typeof window!=='undefined'){window.__twistedSync={decideSync:decideSync,mergeMaps:mergeMaps};}
+  /* ── SAFE SYNC (1.1.6, 2026-12-27) ─────────────────────────────────────────
+     Rule: nobody loses a saved Company. Each phone remembers what it last agreed with the cloud (the "base"),
+     so it can tell which side changed. Only one side changed: that side is used. Both changed: Companies are
+     kept side by side, lists are joined, and anything replaced goes into a dated safety copy on this phone.
+     The cloud document keeps the 1.1.5 shape {blob,updatedAt,device}, plus v:2, so older copies can read it.
+     SYNC_BASE and SYNC_COPIES do not start with twisted_ on purpose: they are never uploaded. */
+  var SYNC_BASE='twistedsync.v1.base',SYNC_COPIES='twistedsync.v1.copies',SYNC_SENT='twistedsync.v1.sent',P='twisted_';
+  var OWN={twisted_sync_device:1,twisted_sync_tip_seen:1,twisted_migrated_from_ghpages:1,twisted_ct_version:1};   // belongs to this phone only
+  var ACTIVE={twisted_companies:1,twisted_active_company:1,twisted_roster:1,twisted_roster_name:1,twisted_delights_roster:1};
+  function pj(s,d){try{var v=JSON.parse(s);return v===null||v===undefined?d:v;}catch(e){return d;}}
+  function same(a,b){return JSON.stringify(a)===JSON.stringify(b);}
+  function gatherLocal(){var out={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(P)===0&&k!=='twisted_sync_device')out[k]=localStorage.getItem(k);}}catch(e){}return out;}
+  /* The open Company lives in roster / roster_name / delights_roster; its slot can be out of date. */
+  function companiesOf(m){
+    var c=pj(m.twisted_companies,[]);if(!Array.isArray(c))c=[];
+    c=c.map(function(x){return x&&typeof x==='object'?x:{};});
+    var a=pj(m.twisted_active_company,0);if(typeof a!=='number'||a<0||a>=c.length)a=0;
+    if(m.twisted_roster!==undefined||m.twisted_roster_name!==undefined||m.twisted_delights_roster!==undefined||!c.length){
+      var s=c[a]||{},o={},k;for(k in s)o[k]=s[k];
+      o.name=pj(m.twisted_roster_name,s.name||'My Company');
+      var r=pj(m.twisted_roster,s.roster),d=pj(m.twisted_delights_roster,s.delights);
+      o.roster=Array.isArray(r)?r:(Array.isArray(s.roster)?s.roster:[]);o.delights=Array.isArray(d)?d:(Array.isArray(s.delights)?s.delights:[]);c[a]=o;
+    }
+    c=c.map(function(x,i){var o={},k;o.name=String(x.name||('Company '+(i+1)));o.roster=Array.isArray(x.roster)?x.roster:[];o.delights=Array.isArray(x.delights)?x.delights:[];for(k in x)if(!(k in o))o[k]=x[k];return o;});
+    return {list:c,active:a};
+  }
+  function damaged(m){
+    for(var k in m){
+      if(OWN[k])continue;var v;try{v=JSON.parse(m[k]);}catch(e){return true;}
+      if((k==='twisted_companies'||k==='twisted_roster'||k==='twisted_delights_roster')&&!Array.isArray(v))return true;
+      if(k==='twisted_companies'&&v.some(function(c){return !c||typeof c!=='object'||!Array.isArray(c.roster)||(c.delights!==undefined&&!Array.isArray(c.delights));}))return true;
+    }
+    return false;
+  }
+  /* Runs before the Company tabs start, because they rewrite a list they cannot read. */
+  var startDamaged=(function(){var m=gatherLocal();if(!damaged(m))return false;try{if(!localStorage.getItem('twistedsync.v1.damaged'))localStorage.setItem('twistedsync.v1.damaged',JSON.stringify({at:Date.now(),map:m}));}catch(e){}return true;})();
+  function empty(c){return !c||(!c.roster.length&&!c.delights.length);}
+  function blank(c){return empty(c)&&(!c||/^(My Company|Company \d+)$/.test(c.name));}
+  function names(c){return c.roster.map(function(x){return x&&x.name;}).concat(c.delights.map(function(x){return x&&x.n;})).sort();}
+  function sameTeam(a,b){return same(names(a),names(b));}
+  function within(a,b){var n=names(b).slice();return names(a).every(function(x){var i=n.indexOf(x);if(i<0)return false;n.splice(i,1);return true;});}
+  function rest(m){var o={};Object.keys(m).sort().forEach(function(k){if(k.indexOf(P)===0&&!OWN[k]&&!ACTIVE[k])o[k]=m[k];});return o;}
+  function union(a,b){var o=(a||[]).slice();(b||[]).forEach(function(x){if(o.indexOf(x)<0)o.push(x);});return o;}
+  function bare(n){return n.replace(/ \(copy( \d+)?\)$/,'');}
+  function mergeCompanies(B,L,C){
+    var made=[],out=[],extra=[],lost={L:false,C:false},n=Math.max(L.length,C.length,B?B.length:0),i;
+    for(i=0;i<n;i++){
+      var l=L[i],c=C[i],b=B?B[i]:undefined;
+      if(!l&&!c)continue;
+      if(!l){out[i]=c;continue;}
+      if(!c){out[i]=l;continue;}
+      if(same(l,c)){out[i]=c;continue;}
+      if(b&&same(l,b)){out[i]=c;continue;}
+      if(b&&same(c,b)){out[i]=l;continue;}
+      if(blank(l)||(empty(l)&&!empty(c))){out[i]=c;continue;}
+      if(blank(c)||(empty(c)&&!empty(l))){out[i]=l;continue;}
+      if(sameTeam(l,c)){out[i]=c;if(l.name!==c.name)lost.L=true;continue;}
+      if(!B&&l.name===c.name&&within(c,l)){out[i]=l;lost.C=true;continue;}
+      if(!B&&l.name===c.name&&within(l,c)){out[i]=c;lost.L=true;continue;}
+      out[i]=c;extra.push(l);
+    }
+    out=out.filter(function(x){return !!x;});
+    extra.forEach(function(l){
+      if(out.some(function(o){return sameTeam(o,l)&&bare(o.name)===bare(l.name);}))return;
+      if(!B&&out.some(function(o){return o.name===l.name&&within(l,o);})){lost.L=true;return;}   // an older, smaller copy of the same Company
+      var o={},k;for(k in l)o[k]=l[k];
+      var nm=l.name.replace(/ \(copy( \d+)?\)$/,''),t=nm+' (copy)',j=2;
+      while(out.some(function(x){return x.name===t;}))t=nm+' (copy '+(j++)+')';
+      o.name=t;out.push(o);made.push(nm);
+    });
+    return {list:out,lost:lost,made:made};
+  }
+  /* B = what both sides last agreed on (or null), L = this phone, C = cloud. opt.cloudDeletes: a key missing in the cloud was really removed. */
+  function mergeSaves(B,L,C,opt){
+    opt=opt||{};
+    var lc=companiesOf(L),cc=companiesOf(C),bc=B?companiesOf(B):null;
+    var m;
+    if(opt.oldWriter){m=mergeCompanies(null,cc.list,lc.list);m.lost={L:m.lost.C,C:m.lost.L};}   // this phone's list first, theirs added beside it
+    else m=mergeCompanies(bc&&bc.list,lc.list,cc.list);
+    var lost=m.lost,out={};
+    var l=rest(L),c=rest(C),b=B?rest(B):{},keys={},k;
+    for(k in l)keys[k]=1;for(k in c)keys[k]=1;
+    Object.keys(keys).sort().forEach(function(k){
+      var x=l[k],y=c[k],z=b[k];
+      if(x===y){out[k]=x;return;}
+      if(B&&x===z){ if(y===undefined&&!opt.cloudDeletes)out[k]=x; else if(y!==undefined)out[k]=y; return; }
+      if(B&&y===z){ if(x!==undefined)out[k]=x; return; }
+      if(x===undefined){out[k]=y;return;}
+      if(y===undefined){out[k]=x;return;}
+      var p=pj(x,null),q=pj(y,null);
+      if(k.indexOf('twisted_fav_')===0){out[k]=JSON.stringify(!!(p||q));return;}
+      if(k.indexOf('twisted_tut_')===0||k==='twisted_game_mode'){out[k]=x;return;}
+      if(p===null&&q!==null){out[k]=y;return;}
+      if(q===null&&p!==null){out[k]=x;return;}
+      if(k==='twisted_camp_done'&&Array.isArray(p)&&Array.isArray(q)){out[k]=JSON.stringify(union(q,p));return;}
+      if(k==='twisted_archive_state_v2'&&p&&q&&typeof p==='object'&&typeof q==='object'){var o={},kk;for(kk in p)o[kk]=p[kk];for(kk in q)o[kk]=q[kk];o.found=union(q.found,p.found);o.sessions=Math.max(p.sessions||0,q.sessions||0);o.everActivated=!!(p.everActivated||q.everActivated);o.everCompleted=!!(p.everCompleted||q.everCompleted);out[k]=JSON.stringify(o);return;}
+      if(k==='twisted_camp_scores'&&same(p,{a:0,b:0})){out[k]=y;return;}
+      if(k==='twisted_camp_scores'&&same(q,{a:0,b:0})){out[k]=x;return;}
+      if(B||opt.preferLocal){out[k]=x;lost.C=true;}else{out[k]=y;lost.L=true;}
+    });
+    var act=lc.active,onlyBlank=lc.list.every(blank);
+    if(onlyBlank)act=cc.active;
+    if(act>=m.list.length)act=0;
+    var s=m.list[act]||{name:'My Company',roster:[],delights:[]};
+    out.twisted_companies=JSON.stringify(m.list);out.twisted_active_company=JSON.stringify(act);
+    out.twisted_roster_name=JSON.stringify(s.name);out.twisted_roster=JSON.stringify(s.roster);out.twisted_delights_roster=JSON.stringify(s.delights);
+    return {map:out,lost:lost,made:m.made};
+  }
+  function meaning(m){return JSON.stringify([companiesOf(m).list,rest(m)]);}   // what matters, without which Company happens to be open
+  function hasSaves(m){return !companiesOf(m).list.every(blank)||Object.keys(rest(m)).length>0;}
+  function readBase(uid){try{var b=JSON.parse(localStorage.getItem(SYNC_BASE)||'null');return b&&b.uid===uid&&b.map?b.map:null;}catch(e){return null;}}
+  /* Whose saves are on this phone: the last account that synced here. '?' = not known (account deleted, or an untagged copy brought back). */
+  function baseUid(){try{return (JSON.parse(localStorage.getItem(SYNC_BASE)||'null')||{}).uid||null;}catch(e){return null;}}
+  function markOwner(uid){try{localStorage.setItem(SYNC_BASE,JSON.stringify({uid:uid}));}catch(e){}}
+  function othersSaves(uid){var b=baseUid();return !!b&&b!==uid;}
+  function baseLine(){try{return (JSON.parse(localStorage.getItem(SYNC_BASE)||'null')||{}).line||null;}catch(e){return null;}}
+  function rid(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
+  function writeBase(uid,map,line){try{localStorage.setItem(SYNC_BASE,JSON.stringify({uid:uid,map:map,line:line||null}));localStorage.removeItem(SYNC_SENT);}catch(e){try{localStorage.removeItem(SYNC_BASE);localStorage.removeItem(SYNC_SENT);}catch(e2){}markOwner(uid);}}
+  var signedUid=null;
+  function mine(x){return !x.uid||!signedUid||x.uid===signedUid;}
+  function readCopies(){var a=null;try{a=JSON.parse(localStorage.getItem(SYNC_COPIES)||'[]');}catch(e){}return Array.isArray(a)?a:[];}
+  function keepCopy(map,from,uid){
+    if(!hasSaves(map))return true;
+    var a=readCopies();if(a.some(function(x){return meaning(x.map)===meaning(map);}))return true;
+    a.unshift({at:Date.now(),from:from,map:map,uid:uid===undefined?signedUid:(uid==='?'?null:uid)});a=a.slice(0,8);
+    while(a.length){try{localStorage.setItem(SYNC_COPIES,JSON.stringify(a));return true;}catch(e){if(a.length===1)return false;a.pop();}}
+    return false;
+  }
+  /* Write a merged set to this phone. All or nothing: if the phone is full, everything goes back as it was. */
+  function applyLocal(map,before,keepOthers){
+    var done=[],k;
+    try{
+      for(k in map)if(!OWN[k]&&localStorage.getItem(k)!==map[k]){done.push(k);localStorage.setItem(k,map[k]);}
+      if(!keepOthers)for(k in before)if(!OWN[k]&&map[k]===undefined){done.push(k);localStorage.removeItem(k);}
+      return true;
+    }catch(e){
+      done.reverse().forEach(function(k){try{if(before[k]===undefined)localStorage.removeItem(k);else localStorage.setItem(k,before[k]);}catch(e2){}});
+      return false;
+    }
+  }
+  if(typeof window!=='undefined'){window.__twistedSync={mergeSaves:mergeSaves,companiesOf:companiesOf,meaning:meaning,copies:readCopies};}
+  window.renderSyncCopies=renderCopies;
+  function renderCopies(){
+    var box=document.getElementById('sync-copies');if(!box)return;var a=readCopies().filter(mine);
+    box.style.display=a.length?'block':'none';box.innerHTML='';if(!a.length)return;
+    var h=document.createElement('div');h.textContent='Safety copies on this phone';h.style.cssText='font-weight:600;font-size:.85rem;margin-bottom:.2rem;';box.appendChild(h);
+    var n=document.createElement('div');n.textContent='The app keeps one of these before it replaces anything. Tap one to bring it back.';n.style.cssText='font-size:.78rem;line-height:1.4;margin-bottom:.4rem;';box.appendChild(n);
+    a.forEach(function(x){
+      var c=companiesOf(x.map).list.filter(function(y){return !blank(y);}).map(function(y){return y.name;}).join(', ')||'no Companies';
+      var b=document.createElement('button');b.type='button';
+      b.textContent='Bring back: '+new Date(x.at).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' ('+c+')';
+      b.style.cssText='display:block;width:100%;min-height:44px;margin-top:.4rem;padding:.5rem .7rem;text-align:left;border-radius:8px;border:1px solid rgba(212,184,74,.5);background:transparent;color:inherit;font-family:inherit;font-size:.82rem;cursor:pointer;';
+      b.onclick=function(){
+        if(!window.confirm('Bring back this copy? What you have now is saved as a safety copy first, so you can switch back.'))return;
+        var now=gatherLocal();
+        if(!keepCopy(now,'before bringing back',signedUid||baseUid())||!applyLocal(x.map,now,true)){setStatus('Your phone is out of space, so nothing was changed.');return;}
+        if(!signedUid&&baseUid()&&x.uid!==baseUid())markOwner(x.uid||'?');   // not the last account's saves: never sync them into it
+        location.reload();
+      };
+      box.appendChild(b);
+    });
+  }
 
   // Header icon + first-run tip make sync discoverable upfront (independent of Firebase load).
-  window.openSync=function(){try{var m=document.getElementById('mobile-menu');if(m&&!m.classList.contains('open'))toggleMobileMenu();var s=document.getElementById('sync-section');if(s&&s.scrollIntoView)s.scrollIntoView({block:'nearest'});}catch(e){}};
+  window.openSync=function(){try{renderCopies();var m=document.getElementById('mobile-menu');if(m&&!m.classList.contains('open'))toggleMobileMenu();var s=document.getElementById('sync-section');if(s&&s.scrollIntoView)s.scrollIntoView({block:'nearest'});}catch(e){}};
   function showSyncTip(){try{if(localStorage.getItem('twisted_sync_tip_seen'))return;var bar=document.createElement('div');bar.id='sync-tip';bar.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:99998;max-width:92%;width:420px;display:flex;align-items:center;gap:.55rem;background:linear-gradient(135deg,#241a0e,#1a140a);border:1px solid var(--brass,#d4b84a);border-radius:10px;padding:.6rem .7rem;box-shadow:0 8px 28px rgba(0,0,0,.45);font-family:\'Josefin Sans\',sans-serif;';bar.innerHTML='<span style="flex:1;font-size:.78rem;line-height:1.35;color:#e8d8a0;">New: sign in to <b>sync your saved selections across devices</b>. Optional, anytime.</span>';var go=document.createElement('button');go.textContent='Set up';go.style.cssText='flex:none;min-height:36px;padding:.35rem .7rem;font-family:inherit;font-size:.78rem;font-weight:600;color:#1a140a;background:var(--brass,#d4b84a);border:none;border-radius:7px;cursor:pointer;';var x=document.createElement('button');x.setAttribute('aria-label','Dismiss');x.textContent='\u2715';x.style.cssText='flex:none;min-width:36px;min-height:36px;background:transparent;border:none;color:#9a8f7a;font-size:1rem;cursor:pointer;';function dismiss(){try{localStorage.setItem('twisted_sync_tip_seen','1');}catch(e){}if(bar.parentNode)bar.parentNode.removeChild(bar);}go.onclick=function(){dismiss();window.openSync();};x.onclick=dismiss;bar.appendChild(go);bar.appendChild(x);document.body.appendChild(bar);try{document.body.style.setProperty('--tw-tip-h',bar.offsetHeight+'px');}catch(e){}}catch(e){}}
+  function showNote(){try{var n=localStorage.getItem('twistedsync.v1.note');if(!n)return;localStorage.removeItem('twistedsync.v1.note');setTimeout(function(){showToast(n,9000);},2600);}catch(e){}}
+  if(document.readyState!=='loading')showNote();else document.addEventListener('DOMContentLoaded',showNote);
   if(document.readyState!=='loading')showSyncTip();else document.addEventListener('DOMContentLoaded',showSyncTip);
   Promise.all([import(FB+"firebase-app.js"),import(FB+"firebase-auth.js"),import(FB+"firebase-firestore.js")]).then(function(mods){
     var appMod=mods[0],authMod=mods[1],fsMod=mods[2];
@@ -7492,51 +7650,134 @@ else document.addEventListener('DOMContentLoaded',xlRestore);
        account deletion. So: it self-expires (3 min), any explicit sign-in clears it, and we re-check the uid. */
     function clearPendingDelete(){pendingDeleteUid=null;if(pendingDeleteTimer){clearTimeout(pendingDeleteTimer);pendingDeleteTimer=null;}}
     function armPendingDelete(uid){pendingDeleteUid=uid;if(pendingDeleteTimer)clearTimeout(pendingDeleteTimer);pendingDeleteTimer=setTimeout(function(){pendingDeleteUid=null;pendingDeleteTimer=null;},180000);}
-    function finishDelete(uid){return fsMod.deleteDoc(fsMod.doc(db,'users',uid)).catch(function(){}).then(function(){return auth.currentUser.delete();}).then(function(){setStatus('Your account and synced data were deleted.');});}
+    function delFail(e){return e&&e.half?'Your account could not be removed yet. Please tap Delete account again.':'Nothing was deleted. Check your internet, then try again.';}
+    function finishDelete(uid){deleting=true;return running.catch(function(){}).then(function(){return fsMod.runTransaction(db,function(tx){return tx.get(docRef(uid)).then(function(d){if(d.exists())tx.delete(docRef(uid));});});}).then(function(){return auth.currentUser.delete().catch(function(e){e=e||{};try{e.half=true;}catch(x){}throw e;});}).then(function(){deleting=false;try{localStorage.removeItem(SYNC_SENT);}catch(e){}if(baseUid())markOwner('?');setStatus('Your account and synced data were deleted.');},function(e){deleting=false;setTimeout(syncNow,12000);throw e;});}
     function reauthThenDelete(uid,isApple){
       setStatus('Please confirm it’s you to finish deleting…');
       if(isApple&&appleNative){try{armPendingDelete(uid);window.webkit.messageHandlers.startAppleSignIn.postMessage({});return;}catch(e){clearPendingDelete();}}
       if(!isApple&&googleNative){try{armPendingDelete(uid);window.webkit.messageHandlers.startGoogleSignIn.postMessage({});return;}catch(e){clearPendingDelete();}}
       var p=isApple?appleProvider:provider;
-      authMod.signInWithPopup(auth,p,RESOLVER).then(function(){return finishDelete(uid);}).catch(function(){setStatus('Could not delete. Please try again.');});
+      authMod.signInWithPopup(auth,p,RESOLVER).then(function(){if(!auth.currentUser||auth.currentUser.uid!==uid){setStatus('That was a different account, so nothing was deleted.');return;}return finishDelete(uid);}).catch(function(e){setStatus(delFail(e));});
     }
     var appleNative=/PWAShell/.test(navigator.userAgent)&&!!(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.startAppleSignIn);
-    window.__onNativeAppleCredential=function(a,b){try{var cred=appleProvider.credential({idToken:a,rawNonce:b});if(pendingDeleteUid){var _u=pendingDeleteUid;clearPendingDelete();setStatus('Deleting your account…');authMod.signInWithCredential(auth,cred).then(function(){if(!auth.currentUser||auth.currentUser.uid!==_u){setStatus('Signed in.');return;}return finishDelete(_u);}).catch(function(){setStatus('Could not delete. Please try again.');});return;}setStatus('Signing in…');authMod.signInWithCredential(auth,cred).catch(function(e){setStatus('Sign-in didn’t complete. Tap the button to try again');});}catch(e){clearPendingDelete();setStatus('Sign-in didn’t complete. Tap the button to try again');}};
+    window.__onNativeAppleCredential=function(a,b){try{var cred=appleProvider.credential({idToken:a,rawNonce:b});if(pendingDeleteUid){var _u=pendingDeleteUid;clearPendingDelete();setStatus('Deleting your account…');authMod.signInWithCredential(auth,cred).then(function(){if(!auth.currentUser||auth.currentUser.uid!==_u){setStatus('Signed in.');return;}return finishDelete(_u);}).catch(function(e){setStatus(delFail(e));});return;}setStatus('Signing in…');authMod.signInWithCredential(auth,cred).catch(function(e){setStatus('Sign-in didn’t complete. Tap the button to try again');});}catch(e){clearPendingDelete();setStatus('Sign-in didn’t complete. Tap the button to try again');}};
     window.__onNativeAppleError=function(reason){if(pendingDeleteUid){clearPendingDelete();setStatus(reason==='canceled'?'Deletion canceled. Your account was not deleted.':'Could not delete. Please try again.');return;}setStatus(reason==='canceled'?'Cloud sync (off)':'Sign-in didn’t complete. Tap the button to try again');};
     var googleNative=/PWAShell/.test(navigator.userAgent)&&!!(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.startGoogleSignIn);
-    window.__onNativeGoogleCredential=function(a,b){try{var cred=authMod.GoogleAuthProvider.credential(a,b||null);if(pendingDeleteUid){var _u=pendingDeleteUid;clearPendingDelete();setStatus('Deleting your account…');authMod.signInWithCredential(auth,cred).then(function(){if(!auth.currentUser||auth.currentUser.uid!==_u){setStatus('Signed in.');return;}return finishDelete(_u);}).catch(function(){setStatus('Could not delete. Please try again.');});return;}setStatus('Signing in…');authMod.signInWithCredential(auth,cred).catch(function(e){setStatus('Sign-in didn’t complete. Tap the button to try again');});}catch(e){clearPendingDelete();setStatus('Sign-in didn’t complete. Tap the button to try again');}};
+    window.__onNativeGoogleCredential=function(a,b){try{var cred=authMod.GoogleAuthProvider.credential(a,b||null);if(pendingDeleteUid){var _u=pendingDeleteUid;clearPendingDelete();setStatus('Deleting your account…');authMod.signInWithCredential(auth,cred).then(function(){if(!auth.currentUser||auth.currentUser.uid!==_u){setStatus('Signed in.');return;}return finishDelete(_u);}).catch(function(e){setStatus(delFail(e));});return;}setStatus('Signing in…');authMod.signInWithCredential(auth,cred).catch(function(e){setStatus('Sign-in didn’t complete. Tap the button to try again');});}catch(e){clearPendingDelete();setStatus('Sign-in didn’t complete. Tap the button to try again');}};
     window.__onNativeGoogleError=function(reason){if(pendingDeleteUid){clearPendingDelete();setStatus(reason==='canceled'?'Deletion canceled. Your account was not deleted.':'Could not delete. Please try again.');return;}setStatus(reason==='canceled'?'Cloud sync (off)':'Sign-in didn’t complete. Tap the button to try again');};
     var pushTimer=null,currentUser=null,unsub=null;
     function docRef(uid){return fsMod.doc(db,'users',uid);}
-    function pushMap(map){if(!currentUser)return;fsMod.setDoc(docRef(currentUser.uid),{blob:JSON.stringify(map),updatedAt:Date.now(),device:deviceId()}).catch(function(){});}
-    function pushNow(){pushMap(gatherLocal());}
-    function schedulePush(){if(!currentUser)return;if(pushTimer)clearTimeout(pushTimer);pushTimer=setTimeout(pushNow,1500);}
+    /* One sync at a time. Reads the cloud, merges, and writes back in a single step, so two phones cannot write over each other. */
+    var answer=null,syncing=false,again=false,failed=0,deleting=false,running=Promise.resolve();
+    function goodStatus(){if(currentUser)setStatus('Synced as '+(currentUser.email||currentUser.displayName||'your account'));}
+    function typing(){var e=document.activeElement;return !!e&&(e.tagName==='TEXTAREA'||(e.tagName==='INPUT'&&!/^(button|checkbox|radio|range|submit)$/.test(e.type)));}
+    function syncNow(){
+      if(!currentUser||deleting)return Promise.resolve();
+      if(syncing){again=true;return Promise.resolve();}
+      syncing=true;again=false;
+      var uid=currentUser.uid,L=null,res=null,cloud=null,line=null,other=false;
+      function owner(){if(!other)return uid;var b=baseUid(),m=b&&readBase(b);return m&&meaning(m)===meaning(L)?b:null;}   // null: whose they are is not certain, so everyone on this phone can find the copy
+      return running=fsMod.runTransaction(db,function(tx){
+        if(!currentUser||currentUser.uid!==uid)return Promise.reject({code:'signed-out'});   // a retry must never read the next person's saves
+        return tx.get(docRef(uid)).then(function(snap){
+          var d=snap.exists()?snap.data():null;cloud=null;
+          if(d&&d.blob){try{cloud=JSON.parse(d.blob);}catch(e){}if(!cloud||typeof cloud!=='object')throw {code:'bad-cloud-copy'};}
+          L=gatherLocal();line=d&&d.v===2&&d.line?d.line:null;other=false;
+          if(!cloud||!Object.keys(cloud).length){
+            cloud=null;
+            /* A brand-new account on a phone that holds another account's saves: ask, never assume. */
+            if(othersSaves(uid)&&hasSaves(L)){
+              if(!answer||answer.uid!==uid)throw {code:'ask-first'};
+              if(!answer.add){other=true;res=mergeSaves(null,{},{});res.lost.L=true;return;}
+            }
+            res={map:L,lost:{}};if(!hasSaves(L)&&d)return;
+          }
+          else{
+            other=hasSaves(cloud)&&othersSaves(uid);var base=readBase(uid),bl=baseLine(),sent=pj(localStorage.getItem(SYNC_SENT),null);
+            if(sent&&sent.uid===uid&&sent.id&&d.w===sent.id){base=sent.map;bl=line;other=false;}
+            if(startDamaged||damaged(L))base=null;
+            /* Written by version 1.1.5 or older, which can put old saves over new ones: take nothing away, keep both. */
+            var oldWriter=!other&&!!base&&(d.v!==2||line!==bl)&&meaning(cloud)!==meaning(base);
+            res=mergeSaves(other?L:(oldWriter?null:base),L,cloud,{cloudDeletes:other||d.v===2,preferLocal:oldWriter||d.device===deviceId(),oldWriter:oldWriter});
+            if(other){res=mergeSaves(null,{},cloud);res.lost.L=true;}   // another person's phone saves: show only this account's, keep a copy of the rest
+            if(meaning(res.map)===meaning(cloud))return;
+          }
+          /* Keep what the cloud is about to lose BEFORE writing over it. */
+          if((res.lost.C&&!keepCopy(cloud,'cloud'))||(res.lost.L&&!keepCopy(L,'this phone',owner())))throw {code:'phone-full'};
+          line=line||rid();var wid=rid();try{localStorage.setItem(SYNC_SENT,JSON.stringify({uid:uid,id:wid,map:L}));}catch(e){try{localStorage.removeItem(SYNC_SENT);}catch(e2){}}
+          var up={},k;for(k in res.map)up[k]=res.map[k];for(k in OWN)if(L[k]!==undefined)up[k]=L[k];
+          tx.set(docRef(uid),{blob:JSON.stringify(up),updatedAt:Date.now(),device:deviceId(),v:2,line:line,w:wid});
+        });
+      }).then(function(){
+        syncing=false;failed=0;
+        if(!currentUser||currentUser.uid!==uid)return currentUser?syncNow():undefined;
+        var now=gatherLocal();
+        if(meaning(now)!==meaning(L)||now.twisted_active_company!==L.twisted_active_company){again=false;if(other)return syncNow();if(res.lost.L&&!keepCopy(L,'this phone',owner())){setStatus('Your phone is out of space. Free some up, then open the app again to sync.');return;}writeBase(uid,L,line);return syncNow();}   // changed while we were syncing: go round again before touching this phone
+        var differs=meaning(res.map)!==meaning(L)||(damaged(L)&&!damaged(res.map));
+        if(differs&&typing()){document.addEventListener('focusout',function(){setTimeout(syncNow,400);},{once:true});goodStatus();return;}
+        if(differs){
+          if(res.lost.L&&!keepCopy(L,'this phone',owner())){setStatus('Your phone is out of space. Free some up, then open the app again to sync.');return;}
+          if(!applyLocal(res.map,L)){setStatus('Your phone is out of space. Free some up, then open the app again to sync.');return;}
+        }
+        var stray=other&&differs&&!owner();writeBase(uid,res.map,line);
+        if(differs){try{if(res.made&&res.made.length)localStorage.setItem('twistedsync.v1.note','Two of your devices had different versions of '+res.made[0]+'. We kept both. The second one ends in (copy).');else if(stray)localStorage.setItem('twistedsync.v1.note','This phone had other saves on it. They are kept in Menu, Sync, under Safety copies.');}catch(e){}location.reload();return;}
+        goodStatus();if(again)return syncNow();
+      }).catch(function(e){
+        syncing=false;if(!currentUser||currentUser.uid!==uid){failed=0;return currentUser?syncNow():undefined;}
+        if(e&&e.code==='ask-first'){
+          answer={uid:uid,add:window.confirm('This phone has Companies from another account. Copy them into this account too?\n\nOK: copy them.\nCancel: start fresh. The other Companies stay safe on this phone.')};
+          return syncNow();
+        }
+        failed++;
+        if(e&&e.code==='bad-cloud-copy')setStatus('Your online copy could not be read, so syncing is paused. Your saves on this phone are safe. Tap Report a problem below and we will help.');
+        else if(e&&e.code==='phone-full')setStatus('Your phone is out of space. Free some up, then open the app again to sync.');
+        else{setStatus('Saved on this phone. It will sync when you have internet.');if(failed<4)setTimeout(syncNow,failed*15000);}
+      });
+    }
+    /* Finish the last save before signing out, so it reaches this account and not the next person's. */
+    function signOutSafely(){
+      if(pushTimer){clearTimeout(pushTimer);pushTimer=null;}
+      var uid=currentUser.uid,over=false;setStatus('Saving first\u2026');
+      function saved(){var b=readBase(uid);return !!b&&meaning(b)===meaning(gatherLocal());}
+      function finish(){
+        if(over)return;over=true;if(!currentUser||currentUser.uid!==uid)return;
+        if(saved()||!hasSaves(gatherLocal())||window.confirm('Your latest changes are not saved online yet. They are safe on this phone. Sign out anyway?'))authMod.signOut(auth);
+        else{setStatus('Still signed in. Your changes will sync when you have internet.');syncNow();}
+      }
+      setTimeout(finish,8000);
+      if(saved()&&!syncing){finish();return;}
+      running.catch(function(){}).then(function(){return saved()?null:syncNow();}).catch(function(){}).then(finish);
+    }
+    function schedulePush(){if(!currentUser)return;if(pushTimer)clearTimeout(pushTimer);pushTimer=setTimeout(syncNow,1500);}
+    window.addEventListener('online',function(){failed=0;syncNow();});
+    document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'&&pushTimer){clearTimeout(pushTimer);pushTimer=null;syncNow();}});
     try{var _set=Store.set.bind(Store),_del=Store.del.bind(Store);Store.set=function(k,v){_set(k,v);schedulePush();};Store.del=function(k){_del(k);schedulePush();};}catch(e){}
     var b=btnEl();
-    if(b){b.onclick=function(){clearPendingDelete();if(currentUser){authMod.signOut(auth);}else{setStatus('Opening Google sign-in…');authMod.signInWithPopup(auth,provider,RESOLVER).catch(function(e){setStatus('Sign-in didn\u2019t complete. Tap the button to try again');});}};}
+    if(b){b.onclick=function(){clearPendingDelete();if(currentUser){signOutSafely();}else{setStatus('Opening Google sign-in…');authMod.signInWithPopup(auth,provider,RESOLVER).catch(function(e){setStatus('Sign-in didn\u2019t complete. Tap the button to try again');});}};}
     var gb=document.getElementById('google-signin-btn');
     if(gb){gb.onclick=function(){clearPendingDelete();setStatus('Opening Google sign-in…');if(googleNative){try{window.webkit.messageHandlers.startGoogleSignIn.postMessage({});return;}catch(e){}}authMod.signInWithPopup(auth,provider,RESOLVER).catch(function(e){setStatus('Sign-in didn’t complete. Tap the button to try again');});};}
     var ab=document.getElementById('apple-signin-btn');
     if(ab){ab.onclick=function(){clearPendingDelete();setStatus('Opening Apple sign-in…');if(appleNative){try{window.webkit.messageHandlers.startAppleSignIn.postMessage({});return;}catch(e){}}authMod.signInWithPopup(auth,appleProvider,RESOLVER).catch(function(e){setStatus('Sign-in didn’t complete. Tap the button to try again');});};}
     var delBtn=document.getElementById('delete-account-btn');
-    if(delBtn){delBtn.onclick=function(){if(!currentUser){setStatus('Sign in first to manage your account.');return;}if(!window.confirm('Permanently delete your synced cloud data and your account? This cannot be undone.'))return;var uid=currentUser.uid;var isApple=!!(currentUser.providerData[0]&&currentUser.providerData[0].providerId==='apple.com');setStatus('Deleting your account…');currentUser.getIdTokenResult().then(function(r){var t=(r&&r.authTime)?new Date(r.authTime).getTime():0;if(t&&(Date.now()-t)<4*60*1000){return finishDelete(uid);}return reauthThenDelete(uid,isApple);}).catch(function(e){if(e&&e.code==='auth/requires-recent-login'){return reauthThenDelete(uid,isApple);}setStatus('Could not delete. Please try again.');});};}
+    if(delBtn){delBtn.onclick=function(){if(!currentUser){setStatus('Sign in first to manage your account.');return;}if(!window.confirm('Permanently delete your synced cloud data and your account? This cannot be undone.'))return;var uid=currentUser.uid;var isApple=!!(currentUser.providerData[0]&&currentUser.providerData[0].providerId==='apple.com');setStatus('Deleting your account…');currentUser.getIdTokenResult().then(function(r){var t=(r&&r.authTime)?new Date(r.authTime).getTime():0;if(t&&(Date.now()-t)<4*60*1000){return finishDelete(uid);}return reauthThenDelete(uid,isApple);}).catch(function(e){if(e&&e.code==='auth/requires-recent-login'){return reauthThenDelete(uid,isApple);}setStatus(delFail(e));});};}
     /* popup keeps auth in-window; no redirect result to process */
     authMod.onAuthStateChanged(auth,function(user){
-      currentUser=user;if(unsub){unsub();unsub=null;}
+      currentUser=user;signedUid=user?user.uid:null;answer=null;if(unsub){unsub();unsub=null;}
       var _gb=document.getElementById('google-signin-btn');if(_gb)_gb.style.display=user?'none':'flex';
       var _ab=document.getElementById('apple-signin-btn');if(_ab)_ab.style.display=user?'none':'flex';
       var _del=document.getElementById('delete-account-btn');if(_del)_del.style.display=user?'block':'none';
       var _dn=document.getElementById('delete-account-note');if(_dn)_dn.style.display=user?'block':'none';
       if(user){
-        setStatus('Synced as '+(user.email||user.displayName||'your account'));setBtn('Sign out',true);
-        fsMod.getDoc(docRef(user.uid)).then(function(snap){
-          var data=snap.exists()?snap.data():null;
-          var _d=decideSync(cloudKeyCount(data),localHasData());
-          if(_d==='push'||_d==='noop'){pushNow();}
-          else if(_d==='pull'){var changed=false;try{changed=applyCloud(JSON.parse(data.blob));}catch(e){}if(changed){location.reload();return;}}
-          else{var _cm={};try{_cm=JSON.parse(data.blob);}catch(e){}var _mg=mergeMaps(_cm,gatherLocal());var _ch=applyCloud(_mg);if(JSON.stringify(_mg)!==JSON.stringify(_cm))pushMap(_mg);if(_ch){location.reload();return;}}
-          unsub=fsMod.onSnapshot(docRef(user.uid),function(s){if(!s.exists())return;var d=s.data();if(!d||!d.blob)return;if(d.device===deviceId())return;var ch=false;try{ch=applyCloud(JSON.parse(d.blob));}catch(e){}if(ch)location.reload();});
-        }).catch(function(){setStatus('Sync error. Will retry next change');});
+        setStatus('Signed in. Getting your saves\u2026');setBtn('Sign out',true);
+        syncNow().then(function(){
+          if(!currentUser||currentUser.uid!==user.uid||unsub)return;
+          unsub=fsMod.onSnapshot(docRef(user.uid),function(s){
+            if(!s.exists())return;var d=s.data();if(!d||!d.blob)return;
+            var b=readBase(user.uid),m=null;try{m=JSON.parse(d.blob);}catch(e){return;}
+            if(b&&m&&meaning(m)===meaning(b))return;   // nothing new
+            syncNow();
+          },function(){});
+        });
       }else{setStatus('Cloud sync (off)');setBtn('Sign in to sync',false);}
     });
   }).catch(function(){setStatus('Cloud sync unavailable offline');setBtn('Sign in to sync',false);});

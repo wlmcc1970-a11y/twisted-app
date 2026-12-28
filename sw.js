@@ -4,7 +4,7 @@
 // shell only when offline. Static assets/fonts/Firebase SDK stay cache-first for speed + offline.
 // Bump CACHE when deploying updates (keep it in lockstep with the on-screen version stamp).
 
-const CACHE='twisted-v1025';   // 1.1.5 (report-a-problem form + screen stays awake 2026-10-14); bump together with APP_VERSION in index.html
+const CACHE='twisted-v1026';   // 1.1.6 (safe sync 2026-12-27); bump together with APP_VERSION in index.html
 const FONT_CACHE='twisted-fonts-v1';
 const LIB_CACHE='twisted-libs-v1';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./digirune-feedback.js','./digirune-keepawake.js','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./icons/apple-touch-icon-180.png','./icons/twisted-logo.png','./fonts/tw-lining-digits.woff2','./fonts/tw-lining-digits-italic.woff2'];
