@@ -1,16 +1,17 @@
 // Twisted Companion — Service Worker
 // Caches the app shell for offline use, plus Google Fonts and the Firebase SDK so they survive network loss.
-// NETWORK-FIRST for app navigations: always fetch the latest code online, fall back to the cached
-// shell only when offline. Static assets/fonts/Firebase SDK stay cache-first for speed + offline.
+// OPENS AT ONCE (1.1.8, the rule proven in Shivershield): the newest page if it arrives whole within NAV_WAIT, otherwise the
+// saved page, while the fresh one is fetched behind it and shows on the next open. Never a half page or an error page.
 // Bump CACHE when deploying updates (keep it in lockstep with the on-screen version stamp).
 
-const CACHE='twisted-v1027';   // 1.1.7 (saved names cannot run as code, safe first open 2026-12-28); bump together with APP_VERSION in index.html
+const CACHE='twisted-v1028';   // 1.1.8 (opens at once on weak signal); bump together with APP_VERSION in index.html
+const NAV_WAIT=250;
 const FONT_CACHE='twisted-fonts-v1';
 const LIB_CACHE='twisted-libs-v1';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./digirune-feedback.js','./digirune-keepawake.js','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./icons/apple-touch-icon-180.png','./icons/twisted-logo.png','./fonts/tw-lining-digits.woff2','./fonts/tw-lining-digits-italic.woff2'];
 
 self.addEventListener('install',e=>e.waitUntil(
-  caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())
+  caches.open(CACHE).then(c=>c.addAll(ASSETS.map(u=>new Request(u,{cache:'no-cache'})))).then(()=>self.skipWaiting())
 ));
 
 self.addEventListener('activate',e=>e.waitUntil(
@@ -26,20 +27,27 @@ self.addEventListener('fetch',e=>{
 
   const url=new URL(e.request.url);
 
-  // App navigations (the HTML shell): NETWORK-FIRST so users always get the latest deployed code.
-  // Cache the fresh copy for offline, and fall back to the cached shell when the network is unavailable.
-  const isNav = e.request.mode==='navigate' ||
-                (e.request.headers.get('accept')||'').indexOf('text/html')!==-1;
-  if(isNav){
-    e.respondWith(
-      fetch(e.request).then(res=>{
-        if(res&&res.status===200&&res.type==='basic'){
-          const clone=res.clone();
-          caches.open(CACHE).then(c=>c.put('./index.html',clone));
-        }
-        return res;
-      }).catch(()=>caches.match('./index.html').then(r=>r||caches.match('./')))
-    );
+  // App navigations (the HTML shell)
+  if(e.request.mode==='navigate'&&url.origin===self.location.origin){
+    const shell=/\/(index\.html)?$/.test(url.pathname);
+    const saved=()=>caches.open(CACHE).then(c=>c.match('./index.html')).then(r=>r||caches.match('./index.html'));
+    // The whole page, or nothing: a dropped connection or a strange answer never replaces the saved copy.
+    const whole=fetch(e.request).then(r=>{
+      if(!shell||!r.ok||r.type!=='basic')return {page:r,good:!shell};
+      return r.arrayBuffer().then(b=>{
+        const good=b.byteLength>500000,make=()=>new Response(b.slice(0),{status:200,headers:{'Content-Type':'text/html; charset=utf-8'}});
+        return good?caches.open(CACHE).then(c=>c.put('./index.html',make())).catch(()=>{}).then(()=>({page:make(),good:true})):{page:make(),good:false};
+      });
+    });
+    whole.catch(()=>{});
+    e.respondWith(saved().then(copy=>{
+      if(!copy||!shell)return whole.then(w=>w.page).catch(()=>copy||Response.error());   // first open: the network
+      return new Promise(done=>{
+        const t=setTimeout(()=>done(copy),NAV_WAIT);
+        whole.then(w=>{clearTimeout(t);done(w.good?w.page:copy);},()=>{clearTimeout(t);done(copy);});
+      });
+    }));
+    e.waitUntil(whole.then(()=>{},()=>{}));
     return;
   }
 
@@ -106,7 +114,7 @@ self.addEventListener('install', function(e){
   /* one file at a time, never addAll (MERCS release rule, 2026-09-28): a single missing or slow art file can never
      block this update from installing; a file that misses here is fetched and cached the first time it is shown. */
   e.waitUntil(caches.open(ART_CACHE).then(function(c){
-    return Promise.allSettled(ART_FILES.map(function(u){ return c.add(new Request(u, {cache:'reload'})); }));
+    return Promise.allSettled(ART_FILES.map(function(u){ return c.match(u).then(function(have){ return have || c.add(new Request(u, {cache:'reload'})); }); }));   /* already saved under this same art version: not downloaded again */
   }));
 });
 

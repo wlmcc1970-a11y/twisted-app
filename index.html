@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <style>:root{--fb-accent:#d4b84a;--fb-accent-ink:#1a140a}</style>
-<script>window.DIGIRUNE_FEEDBACK={app:'Twisted Companion',version:'1.1.7',endpoint:'https://digirune-feedback.will-6d6.workers.dev/report',siteKey:'0x4AAAAAAFW88K0K9FyRmEzA',fallbackEmail:'will@digirunestudios.com'};</script>
+<script>window.DIGIRUNE_FEEDBACK={app:'Twisted Companion',version:'1.1.8',endpoint:'https://digirune-feedback.will-6d6.workers.dev/report',siteKey:'0x4AAAAAAFW88K0K9FyRmEzA',fallbackEmail:'will@digirunestudios.com'};</script>
 <script src="digirune-feedback.js"></script>
 
 <script>
@@ -238,7 +238,7 @@ body:has(.pk-offline.on) .pk-toast-lift{translate:0 -52px} /* adds to the toast'
 <link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" href="icons/favicon-64.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=IM+Fell+English:ital@0;1&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=IM+Fell+English:ital@0;1&family=Josefin+Sans:wght@300;400;600&display=swap" crossorigin="anonymous" media="print" onload="this.media='all'">   <!-- never holds up the page (1.1.8); crossorigin lets the helper file keep it for offline use -->
 <style>
 :root {
   --brass:#D4B84A;--brass-light:#F5DC7A;--brass-dark:#7D7406;
@@ -1928,8 +1928,11 @@ body:has(#sync-tip) #back-top{bottom:calc(var(--tw-tip-h,96px) + 24px + env(safe
 <div id="splash-screen" style="position:fixed;inset:0;z-index:9999;background:#1F2620;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .8s ease">
   <img src="icons/twisted-logo.png" alt="Twisted" translate="no" style="width:min(74vw,360px);height:auto;margin-bottom:.25rem;filter:drop-shadow(0 3px 16px rgba(0,0,0,.55))">
   <div style="font-family:'Josefin Sans',sans-serif;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:#BFAE48">Loading Companion...</div>
+  <div id="splash-slow" hidden role="alert" style="margin-top:1.6rem;padding:0 1.5rem;text-align:center;color:#f2ead6;font:400 1.1rem/1.45 'Josefin Sans',sans-serif">The app is taking a long time to load.<br>Check your connection, then try again.<br>
+    <button type="button" onclick="location.reload()" style="margin-top:1rem;min-height:48px;min-width:160px;border:0;border-radius:8px;background:#d4b84a;color:#1a140a;font:700 1.1rem 'Josefin Sans',sans-serif">Try again</button></div>
   <div style="width:200px;height:3px;background:rgba(212,184,74,.12);border-radius:2px;margin-top:2rem;overflow:hidden"><div style="width:35%;height:100%;background:linear-gradient(90deg,#7D7406,#F5DC7A);border-radius:2px;animation:splashBar 1.2s ease-in-out infinite"></div></div>
 </div>
+<script>setTimeout(function(){if(!window.__twReady){var e=document.getElementById('splash-slow');if(e)e.hidden=false;}},Math.max(500,10000-performance.now()));</script>   <!-- ten seconds from the tap, not from here -->
 <style>
 @keyframes splashSpin{to{transform:rotate(360deg)}}
 @keyframes splashBar{0%{transform:translateX(-100%)}100%{transform:translateX(380%)}}
@@ -2214,7 +2217,7 @@ const Store={
 };
 
 // ── APP VERSION (diagnostic) ─────────────────────────────
-const APP_VERSION='1.1.7';   // bump together with CACHE in sw.js (twisted-v1027 = 1.1.7)
+const APP_VERSION='1.1.8';   // bump together with CACHE in sw.js (twisted-v1028 = 1.1.8)
 
 // ── HTML ESCAPE HELPER (XSS guard for user-injected strings) ──
 function escapeHTML(s){
@@ -7006,22 +7009,27 @@ document.addEventListener('click',()=>setTimeout(makeStatPillsClickable,200));
 // Registers ./sw.js from the same origin so the worker has a proper scope.
 // Waits for load to avoid competing with initial render for bandwidth.
 if('serviceWorker' in navigator){
-  window.addEventListener('load',()=>{
+  // Offer the refresh only when the newest saved copy really is a different version from the page on screen.
+  function offerNew(){
+    if(!navigator.serviceWorker.controller)return;
+    caches.keys().then(function(ks){
+      var k=ks.filter(function(x){return /^twisted-v\d+$/.test(x);}).sort(function(a,b){return a.slice(9)-b.slice(9);}).pop();
+      return k?caches.open(k).then(function(c){return c.match('./index.html');}).then(function(r){return r?r.text():'';}):'';
+    }).then(function(t){var m=t.match(/const APP_VERSION='([^']+)'/);if(m&&m[1]!==APP_VERSION)showUpdateBar();}).catch(function(){});
+  }
+  navigator.serviceWorker.addEventListener('controllerchange',offerNew);   // a newer helper file took over
+  [3000,8000,20000].forEach(function(t){setTimeout(offerNew,t);});
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(offerNew,4000);});
+  let swDone=false;const swStart=()=>{if(swDone)return;swDone=true;
     navigator.serviceWorker.register('sw.js').then(function(reg){
       // Re-check for a newer version whenever the app is reopened / brought to the front.
       document.addEventListener('visibilitychange',function(){
         if(document.visibilityState==='visible'){ try{ reg.update(); }catch(e){} }
       });
-      // A newer service worker finished installing while an old one is still in control
-      // → a fresh version is ready. Offer the user a gentle, dismissible refresh.
-      reg.addEventListener('updatefound',function(){
-        var nw=reg.installing; if(!nw) return;
-        nw.addEventListener('statechange',function(){
-          if(nw.state==='installed' && navigator.serviceWorker.controller){ showUpdateBar(); }
-        });
-      });
+      try{ reg.update(); }catch(e){}
     }).catch(function(){});
-  });
+  };
+  window.addEventListener('load',swStart);setTimeout(swStart,6000);
 }
 // Dismissible "new version available" bar. Web/Android/iOS all load the live site, so this
 // covers every content/feature/fix update automatically; tapping Refresh loads the new version.
@@ -7143,7 +7151,8 @@ function navTo(id,pushHistory){
 })();
 
 // ── SPLASH SCREEN DISMISSAL ──────────────────────────────
-window.addEventListener('load',function(){
+document.addEventListener('DOMContentLoaded',function(){
+  window.__twReady=true;
   // Restore last active tab on refresh
   const lastPanel=sessionStorage.getItem('last_panel')||'welcome';
   if(lastPanel&&lastPanel!=='welcome'){
