@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <style>:root{--fb-accent:#d4b84a;--fb-accent-ink:#1a140a}</style>
-<script>window.DIGIRUNE_FEEDBACK={app:'Twisted Companion',version:'1.1.17',endpoint:'https://digirune-feedback.will-6d6.workers.dev/report',siteKey:'0x4AAAAAAFW88K0K9FyRmEzA',fallbackEmail:'will@digirunestudios.com'};</script>
+<script>window.DIGIRUNE_FEEDBACK={app:'Twisted Companion',version:'1.1.18',endpoint:'https://digirune-feedback.will-6d6.workers.dev/report',siteKey:'0x4AAAAAAFW88K0K9FyRmEzA',fallbackEmail:'will@digirunestudios.com'};</script>
 <script src="digirune-feedback.js"></script>
 
 <script>
@@ -2299,7 +2299,7 @@ const Store={
 };
 
 // ── APP VERSION (diagnostic) ─────────────────────────────
-const APP_VERSION='1.1.17';   // bump together with CACHE in sw.js (twisted-v1044 = 1.1.17)
+const APP_VERSION='1.1.18';   // bump together with CACHE in sw.js (twisted-v1046 = 1.1.18)
 
 // ── HTML ESCAPE HELPER (XSS guard for user-injected strings) ──
 function escapeHTML(s){
@@ -4269,8 +4269,7 @@ function clearConds(charKey){
 }
 
 // Red Life boxes on each printed Character Card. A Character is Wounded when the first red box is marked off; 0 = no Wounded state.
-// Not in the list: the card has not been seen yet (Vinnie).
-const RED_BOXES={"Bill Psyches":5,"Nancy":4,"Feygin":4,"Dodger":5,"Ollyver":5,"Sowerberry":0,"Bullseye":4,"Urkin Shooter":4,"Urkin Slasher":4,"Urkin Alchemancer":5,"Bloodrage Urkin":5,"Ratcatcha":5,"Urkin Dragoon":5,"Shrike":5,"Rozzer":5,"Dawg & Flea":5,"Nouveau":3,"M'Dusa":5,"Launcelot":5,"Nightingale":4,"Tesla":6,"Gretel & Hansel":5,"Blacksmith":3,"Highwaywoman":5,"Lancer":4,"Flower Seller":5,"Teacher":4,"Gamekeeper":5,"Sailor":5,"Miner":7,"Carter":5,"Agatha":4,"Hercule":3,"Indigo Ford":4,"Horace De Havilland":5,"Avatar of Set":0,"Guardian Dervish":5,"Guardian Hunter":5,"Hound of Set":5,"Overseer of Hounds":5,"Rotten Mummy":0,"Scarab Mummy":0,"Bastion":4,"Young Dorothy":5,"Long Ma":6,"Pascal Du Lyon":5,"Haystack the Crow Scared":3,"Toto the Dogged":4,"Maria Poppets":4,"Alice":4,"Senior Agent":5,"Arielle":0,"Tzandi":5,"Tricia Harker":4,"Tinker Belle":4,"Albert":5,"Dorothy":5,"Aykroyd":5,"Zara Craft":5,"White Rabbit":3,"Donna Monvoisin":5,"Pigsty":5,"Count Duviel":5,"Lackheart the Rusted":0,"Monkey":5};
+const RED_BOXES={"Vinnie":5,"Bill Psyches":5,"Nancy":4,"Feygin":4,"Dodger":5,"Ollyver":5,"Sowerberry":0,"Bullseye":4,"Urkin Shooter":4,"Urkin Slasher":4,"Urkin Alchemancer":5,"Bloodrage Urkin":5,"Ratcatcha":5,"Urkin Dragoon":5,"Shrike":5,"Rozzer":5,"Dawg & Flea":5,"Nouveau":3,"M'Dusa":5,"Launcelot":5,"Nightingale":4,"Tesla":6,"Gretel & Hansel":5,"Blacksmith":3,"Highwaywoman":5,"Lancer":4,"Flower Seller":5,"Teacher":4,"Gamekeeper":5,"Sailor":5,"Miner":7,"Carter":5,"Agatha":4,"Hercule":3,"Indigo Ford":4,"Horace De Havilland":5,"Avatar of Set":0,"Guardian Dervish":5,"Guardian Hunter":5,"Hound of Set":5,"Overseer of Hounds":5,"Rotten Mummy":0,"Scarab Mummy":0,"Bastion":4,"Young Dorothy":5,"Long Ma":6,"Pascal Du Lyon":5,"Haystack the Crow Scared":3,"Toto the Dogged":4,"Maria Poppets":4,"Alice":4,"Senior Agent":5,"Arielle":0,"Tzandi":5,"Tricia Harker":4,"Tinker Belle":4,"Albert":5,"Dorothy":5,"Aykroyd":5,"Zara Craft":5,"White Rabbit":3,"Donna Monvoisin":5,"Pigsty":5,"Count Duviel":5,"Lackheart the Rusted":0,"Monkey":5};
 function abilityDesc(name){
   const a=ABILITIES.find(x=>x.n===name)||ABILITIES.filter(x=>name.startsWith(x.n)).sort((x,y)=>y.n.length-x.n.length)[0];
   return a?a.d:'Tap to see description. Check the Abilities tab for full details.';

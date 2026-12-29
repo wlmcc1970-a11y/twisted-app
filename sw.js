@@ -4,7 +4,7 @@
 // saved page, while the fresh one is fetched behind it and shows on the next open. Never a half page or an error page.
 // Bump CACHE when deploying updates (keep it in lockstep with the on-screen version stamp).
 
-const CACHE='twisted-v1044';   // 1.1.17 (the new look is inside, switched off); bump together with APP_VERSION in index.html
+const CACHE='twisted-v1046';   // 1.1.18 (the new look is inside, switched off); bump together with APP_VERSION in index.html
 const LOOK_CACHE='twisted-look-6b514218e1';   // the new look's own files: only on phones where it is switched on
 const NAV_WAIT=250;
 const FONT_CACHE='twisted-fonts-v1';
