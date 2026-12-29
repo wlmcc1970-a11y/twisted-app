@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <style>:root{--fb-accent:#d4b84a;--fb-accent-ink:#1a140a}</style>
-<script>window.DIGIRUNE_FEEDBACK={app:'Twisted Companion',version:'1.1.14',endpoint:'https://digirune-feedback.will-6d6.workers.dev/report',siteKey:'0x4AAAAAAFW88K0K9FyRmEzA',fallbackEmail:'will@digirunestudios.com'};</script>
+<script>window.DIGIRUNE_FEEDBACK={app:'Twisted Companion',version:'1.1.15',endpoint:'https://digirune-feedback.will-6d6.workers.dev/report',siteKey:'0x4AAAAAAFW88K0K9FyRmEzA',fallbackEmail:'will@digirunestudios.com'};</script>
 <script src="digirune-feedback.js"></script>
 
 <script>
@@ -596,6 +596,9 @@ main{position:relative;z-index:1;max-width:1400px;margin:0 auto;padding:1.35rem 
 .pip-water{border-color:rgba(80,130,200,.45);}
 .pip-water.full{background:rgba(80,130,200,.65);box-shadow:0 0 7px rgba(80,130,200,.4);}
 
+/* THE BOOKS' OWN WORDS (1.1.15) */
+.bk{margin-top:.8rem;border-top:1px solid rgba(212,184,74,.25)}.bk>summary{min-height:44px;display:flex;align-items:center;gap:.5rem;cursor:pointer;list-style:none;font-weight:600;color:var(--brass-light)}.bk>summary::-webkit-details-marker{display:none}.bk>summary::before{content:'+';font-size:1.2em;width:1em;text-align:center}.bk[open]>summary::before{content:'\2212'}
+.bk-b p,.bk-new p{margin:0 0 .7em}.bk-f,.bk-x{font-style:italic}.bk-x{border-left:3px solid rgba(212,184,74,.45);padding-left:.8em}.glo-entry:not(.expanded) .bk,.ability-entry:not(.expanded) .bk{display:none}.bk-src{font-size:.85rem;opacity:.85}.bk-t{border-collapse:collapse;width:100%;margin:0 0 .8em;table-layout:auto}.bk-t td{border-bottom:1px solid rgba(212,184,74,.25);padding:.4em .6em .4em 0;vertical-align:top;text-align:left}
 /* ABILITIES GLOSSARY */
 .glo-search{background:rgba(26,18,8,.8);border:1px solid rgba(212,184,74,.28);color:var(--parchment);font-family:'IM Fell English',serif;font-size:.88rem;padding:.68rem 1.1rem;border-radius:6px;width:100%;margin-bottom:.9rem;transition:border-color .2s;}
 .glo-search:focus{outline:none;border-color:var(--brass);}
@@ -2286,7 +2289,7 @@ const Store={
 };
 
 // ── APP VERSION (diagnostic) ─────────────────────────────
-const APP_VERSION='1.1.14';   // bump together with CACHE in sw.js (twisted-v1038 = 1.1.14)
+const APP_VERSION='1.1.15';   // bump together with CACHE in sw.js (twisted-v1040 = 1.1.15)
 
 // ── HTML ESCAPE HELPER (XSS guard for user-injected strings) ──
 function escapeHTML(s){
@@ -2791,7 +2794,7 @@ reg('rules',function(){
 <div class="rules-page" id="rp-movement">
   <div class="rule-block"><h3><svg class="gi gi-h3" aria-hidden="true"><use href="#gi-footsteps"/></svg> Movement Basics</h3>
     <p>All movement in Twisted is measured in Inches. A model with a Speed value of 4 may move 4" in a single Move Action.</p>
-    <p>The Miniatures in Twisted have a line of sight that is 180 degrees from the front of the Miniature. During a Move Action a model may change its facing freely. At any other time you must take a Move Action to turn around.</p>
+    <p>The Miniatures in Twisted have a line of sight that is 180 degrees from the front of the Miniature. During a Move Action a model may change its facing freely. At any other time with the exception of Close Combat you must take a Move Action to turn around.</p>
   </div>
   <div class="rule-block"><h3><svg class="gi gi-h3" aria-hidden="true"><use href="#gi-sprint"/></svg> Running</h3>
     <p>You may use two move actions one after the other in order to move more quickly. Any Character who does this is considered to be running. You may not run and engage in Close Combat. You must Charge instead.</p>
@@ -2804,7 +2807,7 @@ reg('rules',function(){
   </div>
   <div class="rule-block"><h3><svg class="gi gi-h3" aria-hidden="true"><use href="#gi-mountain-climbing"/></svg> Climbing</h3>
     <p>Characters may climb walls or other terrain elements. Climbing is considered a Move Action. A Character climbs at half the rate at which they move. You may not end your move halfway up a wall or terrain element.</p>
-    <p>Simply measure the height and make a Finesse or Strength check versus a Difficulty of 12. If you make the check you succeed and the Character is placed atop the surface climbed. If you fail the check by up to 5 you simply make no progress. If you fail by more than 5 you fall.</p>
+    <p>Simply measure the height and make a Finesse or Strength check versus a Difficulty of 12. If you make the check you succeed and the Character is placed atop the surface climbed. If you fail the check by up to 5 you simply make no progress. If you fail by more than 5 you fall. The height of your fall is equal to half the height you attempted to climb.</p>
     <p>You may use a double Move to Climb a tall object, making a single Climb Check that covers both Actions. If a climb requires only a single Action (e.g. less than 3" for a Speed-6 Character) and you fail without falling, you may use your remaining Action to attempt the climb again.</p>
     <p>Ladders or similar modelled onto the terrain require no check - you may simply ascend them at half your Speed value.</p>
   </div>
@@ -2974,7 +2977,7 @@ reg('rules',function(){
 
 <div class="rules-page" id="rp-grenades">
   <div class="rule-block"><h3><svg class="gi gi-h3" aria-hidden="true"><use href="#gi-grenade"/></svg> Grenades & Scatter</h3>
-    <p>Grenades can be thrown at a foe or at a point on the table. If a foe is the target, all the usual ranged combat rules apply. If the target is a point on the table, the Difficulty for hitting the desired point is <strong style="color:var(--brass-light)">15</strong>. You may lob a grenade over tall obstructions. If you cannot draw line of sight to the end point, there is an additional −2 on the roll.</p>
+    <p>Grenades can be thrown at a foe or at a point on the table. If a foe is the target, all the usual ranged combat rules apply. If the target is a point on the table, the Difficulty for hitting the desired point is <strong style="color:var(--brass-light)">15</strong>. You may lob a grenade over tall obstructions such as walls. In this case the range is measured including any vertical distances. If you cannot draw line of sight to the end point, there is an additional −2 on the roll.</p>
     <p>If you miss the desired point or the target dodges, the grenade scatters. Place the Grenade Scatter Template over the target with the arrow pointing in the direction of the throw. Roll a D8 for direction and a D6 for the number of inches it scatters.</p>
   </div>
   <div class="rule-block"><h3><svg class="gi gi-h3" aria-hidden="true"><use href="#gi-water-splash"/></svg> Splash Damage</h3>
@@ -3033,6 +3036,7 @@ reg('rules',function(){
 </div><!-- rules-content -->
 
 </div><!-- rules-layout -->`;
+  if(window.bookRules)bookRules();
 });
 
 // ── CHARACTER DATA ────────────────────────────────────────
@@ -3808,6 +3812,7 @@ const ABILITIES=[
   {n:"Acrobatic",t:"Movement",d:"May re-roll any Fall Checks. May move through opposing Characters. May move through threatened areas with no Finesse Check."},
   {n:"Aid",t:"Action",d:"Aid allows the Character with this ability to assist allies in some manner. It is an Action to use the Aid ability and the card of the Character in question will give details of the exact effect the ability has. Examples include Overstuff: (B2B) +3 Armour for Haystack, reduces by 1 for each hit he suffers. Coffee: (B2B) May immediately Sober up Pascal or reduce level of Drunkenness by 1. Oil Can: (B2B) Increase Speed of Lackheart by +2, reduces by 1 each Maintenance Phase. Here Boy: (12\") Toto may make a free Immediate Move Action towards Dorothy."},
   {n:"Aim",t:"Ranged",d:"Any Character with this ability may claim a +2 bonus on Ranged attacks should they not move before the shot takes place. An Aimed shot may only be taken once a turn and may not be combined with the Dual Fire ability."},
+  {n:"Alchemantic Bombs",t:"Weapon",d:"A Character with Alchemantic Bombs may use them as a regular Grenade but with the exception that only one may be thrown each turn. They are far too precious to be tossed away lightly! The exact effects of the bombs will be detailed on the relevant Character's Card as well as any special conditions that may apply to their use."},
   {n:"Alchemantic Genius",t:"Special",d:"May freely select from all Invocations during game. Essences are counted as all Elements. May freely call in CC."},
   {n:"Alchemantic Proxy",t:"Ranged",d:"Characters with an Alchemantic Proxy can direct their Invocations through the nominated conduit. The relevant Character Card will specify any conditions that apply to this ability. Line of Sight and Range are calculated from the position of the Proxy."},
   {n:"Alchemantic Trap",t:"Active",d:"An Alchemantic Trap can be used to absorb the Essences used to power Invocations after they have been called. It is a free Action to do this but requires a successful Alchemancy Check with a Difficulty of 5 plus the Power of the Invocation plus the number of Essences to be absorbed. The target of the Invocation must be within line of sight of the holder of the Alchemantic Trap but the Alchemancer who calls the effect does not have to be. The use of the Alchemantic Trap is immediate upon the Invocation being successfully called and nullifies any effects the Invocation may have had if successful. The full number of Essences used to call the Invocation are added to the pool within the Trap and may be used as described on the relevant Character's card. An Invocation which fails to be called may not be absorbed in this manner. Any 'found' Essences may be fed into the Trap with no check required."},
@@ -3839,6 +3844,7 @@ const ABILITIES=[
   {n:"Clamber",t:"Movement",d:"+2 to Climb and Jump Checks, using whichever Characteristic is desired in the case of a Climb Check. May Climb at full Speed."},
   {n:"Cleave",t:"Weapon",d:"If the attack is 5 points or more higher than the Defence roll or a Critical Hit, roll a D4 and consult the table for additional effect: 1: -1 Strength, 2: -1 Finesse, 3: -1 Armour, 4: -1 Speed. Unmodified Life Check in the Maintenance Phase to clear all effects. A 1 on the D20 is always a failure of this check."},
   {n:"Commander",t:"Active",d:"May transfer Actions to allies within 12\". 1 Action only per ally. The Action is taken immediately it is transferred."},
+  {n:"Concussion",t:"Weapon",d:"Concussion is a weapon property that leaves the target Stunned if any damage is caused. Unlike other effects there is no check involved, the target is automatically Stunned but recovers in the Maintenance Phase as normal."},
   {n:"Confusion",t:"Weapon",d:"Any Character that takes Damage from this attack must make a Finesse check with a difficulty of 13 or be forced to move D4\" in a random direction immediately."},
   {n:"Consolidation",t:"Movement",d:"Characters with this ability may make a special move at the end of their activation. The distance and conditions are given on the Character's card. The Consolidating Character must end closer to an ally than when they began."},
   {n:"Cowl Form",t:"Passive",d:"If M'Dusa is reduced to Wounded state, all Characteristics change to bracketed values on her card. In this state she may not be healed except by Eye of The Engine Card. If in base contact with an opponent taken Out of Action, she regains 10 Life and can be healed normally."},
@@ -3948,6 +3954,7 @@ const ABILITIES=[
   {n:"Sicken",t:"Weapon",d:"Finesse or Strength Check with Difficulty of 10 plus final damage dealt to avoid. -1 to all Characteristics except Armour. Ends at affected Character's Activation in the following turn."},
   {n:"Slow",t:"Ranged",d:"Weapons with this property may only fire once a turn. No Action is required to reload them, it is assumed that they are reloaded each turn."},
   {n:"Smoke",t:"Action",d:"Some Characters can make smoke in one form or another. This might be an ability they have or it may be a property of a weapon they carry. When Smoke is an ability the Character's card will note whether or not an Action is required to generate it. Where it is the property of a weapon the usual rules for using weapons of that type should be followed. Smoke is normally a template of one kind or another and the relevant Character Card will give you the type of template to be used. Smoke blocks line of sight when in place and Ranged Attacks may not be made through it. Smoke is generally static and clears in the next Maintenance Phase unless specified otherwise."},
+  {n:"Smoke Launcher",t:"Weapon",d:"A Smoke Launcher allows a Character to create Smoke as per the ability but at range. The Character Card of the relevant Character will give details of range and the size of the template as well as any other effects or limitations."},
   {n:"Snap Shot",t:"Ranged",d:"Characters with this ability can fire their ranged weapons whilst engaged in Close Combat. They suffer a -2 penalty to the shot and may not fire upon any Character that is in base to base contact with them."},
   {n:"Sniper",t:"Ranged",d:"Cover cannot be claimed from other Characters between the target of the Ranged attack and the attacker when a Character with this ability fires his or her gun. Cover may still be claimed from other physical terrain elements however."},
   {n:"Spotter (Agatha)",t:"Ranged",d:"The Spotter ability allows the Character who possesses it to act as a proxy for line of sight for another Character when making ranged attacks. Line of sight, including cover, is drawn from the Character with Spotter however range is calculated from the position of the Character taking the shot. The card of the Character will specify which of their allies may benefit from the ability."},
@@ -3972,6 +3979,7 @@ const ABILITIES=[
   {n:"Thundering Charge",t:"Weapon",d:"If a Character with this ability Charges into Close Combat and hits an additional D4 damage is caused for the initial round of Close Combat only. In addition the defender must make a Finesse check at a difficulty of 5 plus final damage dealt or be knocked prone. Large Characters on a 40mm base may take a +4 bonus to this check."},
   {n:"Time Shift",t:"Active",d:"Four times a game. Allows a Character within 6\" to retake a single Action. The initial Action is cancelled immediately. The Action retaken may not be the same as the previous one."},
   {n:"Timestop",t:"Weapon",d:"Any target that takes any damage from Sowerberry's Eyebite attack must roll a Finesse check with a Difficulty of 10 plus the damage dealt or become Incapacitated until the next Maintenance Phase as their soul is temporarily pulled into the realm of death."},
+  {n:"Tornado",t:"Weapon",d:"A weapon with the Tornado property is capable of firing blasts of swirling air powerful enough to knock targets off their feet, sending them flying in all directions. This is usually a Blast attack, with the size and shape of the template indicated on the Character's card. All Characters under the template, whether fully or partially covered, must make a Difficulty 15 Finesse Check to avoid the effects of the attack. If a target is completely covered by the template and the check is failed then they take D4 damage, bypassing Armour and are moved D6\" in a random direction. At the end of this move they are also Prone. Use the grenade template to determine the direction of the movement. Should a target only be partially covered by the template failure of the Finesse Check sees them moved D4\", suffer no damage and are not prone at the end of the effect. In addition any Character who hits terrain during the random move suffers an additional D4 damage, bypassing armour as they slam into stone or steel."},
   {n:"Tough",t:"Passive",d:"Damage caused is reduced by D4 points for each attack against a Character with this ability. This can reduce damage to 0. Attacks that cause two separate lots of damage in a single attack such as Dual Fire lose a D4 damage from each of the damage rolls. Any other form of bonus damage is unaffected."},
   {n:"Transform",t:"Action",d:"As a single Action a Character with this ability may attempt to transform into an alternate form. The Difficulty of the check required and the Characteristic which affects the roll will be detailed on the relevant Character's card. There may also be other circumstances under which the Transformation may occur. These are also detailed on the card of the Character in question. When a Character Transforms replace the miniature of the Character with the alternate form."},
   {n:"Trapsetter",t:"Action",d:"As an Action a Character with this ability may lay a trap. Place a counter or marker of some kind on the table touching the base of the Character. Once set any Character, other than the one who placed the trap, moving within 1\" of the trap must make a Difficulty 17 Finesse check or trigger it. Whilst the Character who set the trap does not trigger it he or she may be affected if the trap is triggered and they are close enough to suffer its effects. The exact effect of the trap will depend on the specific ability of the Character who laid it. Consult their Character Card for details. Once a trap is triggered it is removed from play."},
@@ -3984,6 +3992,7 @@ const ABILITIES=[
   {n:"Voodoo",t:"Action",d:"It is a single Action for a Character with this ability to bring it into effect. The ability has a range of 10\" and no roll to hit is required. Make an opposed Finesse check. If the Character with Voodoo wins then the target is -1 to any one Characteristic as chosen by the Character bringing the effect into play. Any loss of ability lasts until the next Maintenance Phase."},
   {n:"Wallop",t:"Weapon",d:"Weapons that have the Wallop feature may be used to Stun foes rather than harm them. When a hit is scored with such a weapon then, before the damage is rolled, you must decide whether to try and cause actual harm or stun your target. If you choose to cause normal damage then the attack proceeds as usual. Should you choose to try and Stun the foe then roll damage, adding Strength as usual but no damage is caused. Instead your opponent must make either a Strength or Finesse check, whichever is better, against a Difficulty equal to the overall damage caused. Armour is not taken into account."},
   {n:"Wands",t:"Action",d:"At the start of a game of Twisted a Character with this ability may take a number of Alchemantic Invocations equal to the number of Wands indicated on his or her card. In some cases these are randomly generated and in some cases the Character may choose the Invocations much like an Alchemancer does. Once a Wand is used the Invocation that was associated with it is discarded and may not be used again. The Alchemancy Characteristic relevant to this ability will be noted on the Character's card. Using a Wand is an Action and all usual Alchemancy rules apply. No Elemental Essences are required to use a Wand."},
+  {n:"Weaken",t:"Weapon",d:"Weapons that Weaken your foes leave them as if in the Wounded State temporarily. If a weapon causes damage then at least one point of Life must be taken for the effect to kick in. Some weapons that Weaken do not cause damage - in this case the Weaken effect is automatic. A Character affected by the Weaken effect recovers in the Maintenance Phase following the attack taking place. Should a Character currently be Wounded when the Weaken effect is applied then he or she counts as Stunned until the effect ends."},
   {n:"Wheeled",t:"Movement",d:"A Character noted as being Wheeled may not climb but may use stairs or jump as normal. He or she may leap up a short distance given sufficient run up and an elevation of 3\" may be achieved if the jump is part of a run or charge."},
   {n:"Witch Hunter",t:"Combat",d:"Characters with this ability are at +2 on all attacks against opponents with an Alchemancy Characteristic of more than 0 and that have at least 1 Elemental Essence available to them in normal circumstances. In addition an Alchemancer loses Elemental Essences equal to half the final damage dealt after Armour is subtracted from any damage caused. This is rounded down so 5 damage translates into the loss of 2 Elemental Essences. The affected Alchemancer may choose which Essences are lost."},
   {n:"Wrench",t:"Weapon",d:"Use Str Characteristic in brackets when making a Str Check to open doors or interact with objects. Twice per game may use adjusted Str in Close Combat."}
@@ -3994,7 +4003,7 @@ reg('abilities',function(){
   const types=['All',...new Set(ABILITIES.map(a=>a.t))];
   const entries=ABILITIES.map(a=>`<div class="glo-entry" id="abil-${a.n.replace(/[^a-zA-Z0-9]/g,'_')}" data-name="${a.n.toLowerCase()}" data-type="${a.t}" onclick="this.classList.toggle('expanded')">
     <div class="glo-head"><span class="glo-name" translate="no">${a.n}</span><span class="glo-type" translate="no">${a.t}</span></div>
-    <div class="glo-desc">${a.d}</div>
+    <div class="glo-desc">${a.d}${window.bookAb?bookAb(a.n):''}</div>
   </div>`).join('');
   document.getElementById('panel-abilities').innerHTML=`
 <div class="section-header"><h2 class="section-title">Abilities Glossary</h2><p class="section-subtitle">Every special ability. Tap any entry to expand</p></div>
@@ -4072,7 +4081,7 @@ function openChar(name){
     <div class="modal-section"><div class="modal-section-title"><svg class="gi gi-inl" aria-hidden="true"><use href="#gi-abilities"/></svg>Abilities</div>
       ${c.abilities.map(a=>`<div class="ability-entry" onclick="this.classList.toggle('expanded')">
         <div class="ability-ename" translate="no">${a}</div>
-        <div class="ability-edesc">${abilityDesc(a)}</div>
+        <div class="ability-edesc">${abilityDesc(a)}${window.bookAb?bookAb(a):''}</div>
       </div>`).join('')}
     </div>
     ${c.ammo?`<div class="modal-section"><div class="modal-section-title"><svg class="gi gi-inl" aria-hidden="true"><use href="#gi-bullets"/></svg>Ammunition Types</div><div class="weapon-entry">${c.ammo.split(' · ').map(a=>`<div class="weapon-stats">${a.replace(/ (Range:)/,'<br>$1')}</div>`).join('<div style="border-top:1px solid rgba(212,184,74,.08);"></div>')}</div></div>`:''}
@@ -6220,7 +6229,7 @@ function searchNavRule(page,anchorId){
         if(!el&&pg&&q){
           const re=new RegExp('\\b'+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i');
           const blocks=[...pg.querySelectorAll('.rule-block')];
-          el=blocks.find(b=>{const h=b.querySelector('h3,h4');return h&&re.test(h.textContent);})||blocks.find(b=>re.test(b.textContent))||null;
+          el=blocks.find(b=>{const h=b.querySelector('h3,h4');return h&&re.test(h.textContent);})||blocks.filter(b=>!b.classList.contains('bk-new')).find(b=>{const c=b.cloneNode(true);c.querySelectorAll('.bk').forEach(x=>x.remove());return re.test(c.textContent);})||blocks.find(b=>re.test(b.textContent))||null;
         }
         if(!el){rulesScrollTo(pg);return;}
         rulesScrollTo(el);
@@ -6366,15 +6375,15 @@ function globalSearch(q){
     {keys:['move','speed','climb','jump','run','handing off','hand off','sprint','falling','fall','squeeze','squeezing','squeezing past','squeeze past','threatened area','threatened'],page:'movement',label:'Movement Rules',preview:'Speed, climbing, jumping, falling, sprinting, handing off, squeezing past friendly Characters, and threatened areas.'},
     {keys:['ranged','shoot','range','cover','damage','armour','penetrating','dual fire','ammo','line of sight','los'],page:'ranged',label:'Ranged Combat',preview:'Ranged attacks, cover, armour, penetrating fire, dual fire, and line of sight.'},
     {keys:['close combat','cc','charge','melee','critical','critical hit','outnumber','rear','disengage','disengaging','disengaged','pushed back'],page:'closecombat',label:'Close Combat',preview:'Charging, close combat attacks, criticals, outnumbering, rear attacks, and disengaging.',anchors:[{keys:['disengage','disengaging','disengaged'],id:'rule-disengage',title:'Disengaging',sub:'Close Combat \u00b7 Rules Reference',preview:'Breaking away from Close Combat: roll a Finesse Check vs Difficulty 10 + the foe\u2019s Close Combat Attack; fail and they get a free attack.'}]},
-    {keys:['alchemancy','invocation','essence','school','fire','earth','air','water','power','casting','cast'],page:'alcsystem',label:'Alchemancy System',preview:'Schools of Alchemancy, casting invocations, power levels, and elemental essences.'},
+    {keys:['alchemancy','invocation','essence','school','fire','earth','air','water','power','casting','cast','breaking','break an invocation'],page:'alcsystem',label:'Alchemancy System',preview:'Schools of Alchemancy, casting invocations, power levels, and elemental essences.'},
     {keys:['favour','eye','engine','tempt','re-roll','reroll','tempt fate','priority'],page:'favour',label:'Favour & Eye of The Engine',preview:'Favour of The Engine, Eye cards, tempting fate, re-rolls, and priority.'},
     {keys:['turn','activation','phase','sequence','maintenance','action','reaction','initiative','order'],page:'turn',label:'Turn Sequence',preview:'Turn phases, activation, actions, reactions, maintenance, and initiative.'},
     {keys:['wound','stun','prone','bleed','bleeding','entangled','pinned','condition','knocked down','out of action','ooa','incapacitated','on fire','burning','poisoned','poison','venom','dominated','dominance','stunned','status'],page:'states',label:'Conditions & States',preview:'Wounded, Stunned, Prone, Bleed, Entangled, Pinned, On Fire, Poisoned, Dominated, Incapacitated, Out of Action.'},
     {keys:['terrain','building','cover','difficult','obstacle','elevated','roof','wall','door','window','ladder'],page:'terrain',label:'Terrain',preview:'Buildings, cover, difficult terrain, obstacles, elevated positions, and line of sight.'},
     {keys:['grenade','blast','template','cone','scatter','area','explosion'],page:'grenades',label:'Templates & Grenades',preview:'Blast templates, cone templates, grenades, scatter, and area effects.'},
-    {keys:['company','build','points','guild','ally','roster','200','budget','list'],page:'company',label:'Company Building',preview:'Building a Company, faction allies, Guild of Harmony rules, and roster construction.'},
+    {keys:['company','build','points','guild','ally','roster','200','budget','list','shifting loyalties','double cross'],page:'company',label:'Company Building',preview:'Building a Company, faction allies, Guild of Harmony rules, and roster construction.'},
     {keys:['canopic','jar','spirit','dominance','access','scions','sands','overcome','subdue','disconnect'],page:'canopic',label:'Canopic Jars',preview:'Accessing, Dominance, Disconnecting, Being Overcome, and Subduing spirits.'},
-    {keys:['d20','dice','roll','opposed','natural 1','natural 20','nat 1','nat 20','stat','characteristic','str','fin','spd','alc','life','cc att','cc def','rng att','rng def','arm','pre-measure','premeasure','victory','victory point','vp','scoring','winner','insignificant'],page:'basics',label:'Core Basics',preview:'The D20 system, opposed rolls, characteristics, natural 1 & 20, pre-measuring, and Victory Points.'},
+    {keys:['d20','dice','roll','opposed','natural 1','natural 20','nat 1','nat 20','stat','characteristic','str','fin','spd','alc','life','cc att','cc def','rng att','rng def','arm','pre-measure','premeasure','victory','victory point','vp','scoring','winner','insignificant','sudden death'],page:'basics',label:'Core Basics',preview:'The D20 system, opposed rolls, characteristics, natural 1 & 20, pre-measuring, and Victory Points.'},
   ];
   ruleMap.forEach(r=>{
     // Grade the rule match by keyword strength so a direct keyword hit
@@ -8568,6 +8577,7 @@ else document.addEventListener('DOMContentLoaded',xlRestore);
 
 </script>
 <script src="digirune-keepawake.js" defer></script>
+<script src="book-rules.js" defer></script>
 <script>
 /* ── THE NEW LOOK, SWITCHED OFF (1.1.13) ──
    Nothing here runs for customers: the look's files are only fetched after seven taps on the version line at the foot of Home, and only on that phone.

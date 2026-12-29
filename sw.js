@@ -4,12 +4,12 @@
 // saved page, while the fresh one is fetched behind it and shows on the next open. Never a half page or an error page.
 // Bump CACHE when deploying updates (keep it in lockstep with the on-screen version stamp).
 
-const CACHE='twisted-v1038';   // 1.1.14 (the new look is inside, switched off); bump together with APP_VERSION in index.html
-const LOOK_CACHE='twisted-look-59a27e5f49';   // the new look's own files: only on phones where it is switched on
+const CACHE='twisted-v1040';   // 1.1.15 (the new look is inside, switched off); bump together with APP_VERSION in index.html
+const LOOK_CACHE='twisted-look-c7b3b117fd';   // the new look's own files: only on phones where it is switched on
 const NAV_WAIT=250;
 const FONT_CACHE='twisted-fonts-v1';
 const LIB_CACHE='twisted-libs-v1';
-const ASSETS=['./','./index.html','./manifest.webmanifest','./digirune-feedback.js','./digirune-keepawake.js','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./icons/apple-touch-icon-180.png','./icons/twisted-logo.png','./fonts/tw-lining-digits.woff2','./fonts/tw-lining-digits-italic.woff2'];
+const ASSETS=['./','./index.html','./manifest.webmanifest','./digirune-feedback.js','./digirune-keepawake.js','./book-rules.js','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./icons/apple-touch-icon-180.png','./icons/twisted-logo.png','./fonts/tw-lining-digits.woff2','./fonts/tw-lining-digits-italic.woff2'];
 
 self.addEventListener('install',e=>e.waitUntil(
   caches.open(CACHE).then(c=>c.addAll(ASSETS.map(u=>new Request(u,{cache:'no-cache'})))).then(()=>self.skipWaiting())
