@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <style>:root{--fb-accent:#d4b84a;--fb-accent-ink:#1a140a}</style>
-<script>window.DIGIRUNE_FEEDBACK={app:'Twisted Companion',version:'1.1.16',endpoint:'https://digirune-feedback.will-6d6.workers.dev/report',siteKey:'0x4AAAAAAFW88K0K9FyRmEzA',fallbackEmail:'will@digirunestudios.com'};</script>
+<script>window.DIGIRUNE_FEEDBACK={app:'Twisted Companion',version:'1.1.17',endpoint:'https://digirune-feedback.will-6d6.workers.dev/report',siteKey:'0x4AAAAAAFW88K0K9FyRmEzA',fallbackEmail:'will@digirunestudios.com'};</script>
 <script src="digirune-feedback.js"></script>
 
 <script>
@@ -596,6 +596,10 @@ main{position:relative;z-index:1;max-width:1400px;margin:0 auto;padding:1.35rem 
 .pip-water{border-color:rgba(80,130,200,.45);}
 .pip-water.full{background:rgba(80,130,200,.65);box-shadow:0 0 7px rgba(80,130,200,.4);}
 
+/* THE BACKS OF THE CARDS, AND WHOSE ESSENCES (1.1.17) */
+.cb{border-left:3px solid var(--brass,#d4b84a);background:rgba(212,184,74,.08);padding:.6rem .8rem .5rem;margin:0 0 .8rem}.cb-h{font-weight:600;color:var(--brass-light);margin-bottom:.3rem}.cb ul{margin:0;padding-left:1.1em}.cb li{margin:0 0 .3em}.cb-props{margin-top:.6rem}.cb-g{margin:0 0 .4rem;font-style:italic;font-size:.92em;opacity:.9}.cb-n{margin:.2rem 0 .3rem;font-style:italic}
+.pip-any{border-color:rgba(212,184,74,.5)}.pip-any.full{background:rgba(212,184,74,.75);box-shadow:0 0 7px rgba(212,184,74,.4)}
+.ess-who{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .8rem;margin:0 0 1rem;color:var(--parchment)}.ess-who select{flex:1 1 11rem;min-width:0;min-height:44px;font:600 1rem 'Josefin Sans',sans-serif;padding:.3rem .7rem;border-radius:8px;border:1px solid rgba(212,184,74,.5);background:#1a1420;color:#f0e2b0}.ess-note{margin:.5rem 0 0;font-size:.9rem;color:var(--parchment)}
 /* THE BOOKS' OWN WORDS (1.1.15) */
 .bk{margin-top:.8rem;border-top:1px solid rgba(212,184,74,.25)}.bk>summary{min-height:44px;display:flex;align-items:center;gap:.5rem;cursor:pointer;list-style:none;font-weight:600;color:var(--brass-light)}.bk>summary::-webkit-details-marker{display:none}.bk>summary::before{content:'+';font-size:1.2em;width:1em;text-align:center}.bk[open]>summary::before{content:'\2212'}
 .bk-b p,.bk-new p{margin:0 0 .7em}.bk-f,.bk-x{font-style:italic}.bk-x{border-left:3px solid rgba(212,184,74,.45);padding-left:.8em}.glo-entry:not(.expanded) .bk,.ability-entry:not(.expanded) .bk{display:none}.bk-src{font-size:.85rem;opacity:.85}.bk-t{border-collapse:collapse;width:100%;margin:0 0 .8em;table-layout:auto}.bk-t td{border-bottom:1px solid rgba(212,184,74,.25);padding:.4em .6em .4em 0;vertical-align:top;text-align:left}
@@ -2237,7 +2241,7 @@ function refreshCompany(){   // draw the open Company again everywhere it shows
   window._roster=Store.get('roster',[]);window._delightsRoster=Store.get('delights_roster',[]);
   if(document.getElementById('panel-company').innerHTML.trim())renderBuilder();
   if(document.getElementById('panel-delights').innerHTML.trim())renderDelights();
-  renderCharSummary();refreshMarks();
+  renderCharSummary();refreshMarks();showEss();
 }
 // The plus marks on character cards always follow the Company that is open. Names are matched exactly.
 function refreshMarks(){
@@ -2295,7 +2299,7 @@ const Store={
 };
 
 // ── APP VERSION (diagnostic) ─────────────────────────────
-const APP_VERSION='1.1.16';   // bump together with CACHE in sw.js (twisted-v1042 = 1.1.16)
+const APP_VERSION='1.1.17';   // bump together with CACHE in sw.js (twisted-v1044 = 1.1.17)
 
 // ── HTML ESCAPE HELPER (XSS guard for user-injected strings) ──
 function escapeHTML(s){
@@ -4082,12 +4086,12 @@ function openChar(name){
       </div>`;
     })()}
     ${c.lore?`<div class="highlight-box">${c.lore}</div>`:''}
-    ${c.schools?`<div class="modal-section"><div class="modal-section-title"><svg class="gi gi-inl" aria-hidden="true"><use href="#gi-alchemancy"/></svg>Schools</div><div>${c.schools.map(s=>`<span class="stat-pill" data-school="${s.toLowerCase()}" onclick="event.stopPropagation();goToSchool('${s}')" title="View ${s} invocations" translate="no">${s}</span>`).join('')}</div></div>`:''}
-    ${c.weapons?`<div class="modal-section"><div class="modal-section-title"><svg class="gi gi-inl" aria-hidden="true"><use href="#gi-crossed-swords"/></svg>Weapons</div><div class="weapon-entry">${c.weapons.split(' · ').map(w=>`<div class="weapon-stats">${w.replace(/ (Range:)/,'<br>$1')}</div>`).join('<div style="border-top:1px solid rgba(212,184,74,.08);"></div>')}</div></div>`:''}
-    <div class="modal-section"><div class="modal-section-title"><svg class="gi gi-inl" aria-hidden="true"><use href="#gi-abilities"/></svg>Abilities</div>
+    ${c.schools?`<div class="modal-section"><div class="modal-section-title"><svg class="gi gi-inl" aria-hidden="true"><use href="#gi-alchemancy"/></svg>Schools</div><div>${c.schools.map(s=>`<span class="stat-pill" data-school="${s.toLowerCase()}" onclick="event.stopPropagation();goToSchool('${s}')" title="View ${s} invocations" translate="no">${s}${window.ESSENCES&&ESSENCES[c.name]&&ESSENCES[c.name][s.toLowerCase()]?' '+ESSENCES[c.name][s.toLowerCase()]:''}</span>`).join('')}</div>${window.ESSENCES&&ESSENCES[c.name]?`<p class="ess-note">${ESSENCES[c.name].any?'Starts with '+ESSENCES[c.name].any+' Essences, counted as all Elements.':'The number is how many Essences of each kind the card starts with.'}</p>`:''}</div>`:''}
+    ${c.weapons?`<div class="modal-section"><div class="modal-section-title"><svg class="gi gi-inl" aria-hidden="true"><use href="#gi-crossed-swords"/></svg>Weapons</div><div class="weapon-entry">${c.weapons.split(' · ').map(w=>`<div class="weapon-stats">${w.replace(/ (Range:)/,'<br>$1')}</div>`).join('<div style="border-top:1px solid rgba(212,184,74,.08);"></div>')}</div>${window.cardProps?`<div class="cb-props">${cardProps(c)}</div>`:''}</div>`:''}
+    ${window.cardNote?cardNote(c.name):''}<div class="modal-section"><div class="modal-section-title"><svg class="gi gi-inl" aria-hidden="true"><use href="#gi-abilities"/></svg>Abilities</div>
       ${c.abilities.map(a=>`<div class="ability-entry" onclick="this.classList.toggle('expanded')">
         <div class="ability-ename" translate="no">${a}</div>
-        <div class="ability-edesc">${abilityDesc(a)}${window.bookAb?bookAb(a):''}</div>
+        <div class="ability-edesc">${window.cardBack?cardBack(c.name,a):''}${abilityDesc(a)}${window.bookAb?bookAb(a):''}</div>
       </div>`).join('')}
     </div>
     ${c.ammo?`<div class="modal-section"><div class="modal-section-title"><svg class="gi gi-inl" aria-hidden="true"><use href="#gi-bullets"/></svg>Ammunition Types</div><div class="weapon-entry">${c.ammo.split(' · ').map(a=>`<div class="weapon-stats">${a.replace(/ (Range:)/,'<br>$1')}</div>`).join('<div style="border-top:1px solid rgba(212,184,74,.08);"></div>')}</div></div>`:''}
@@ -4161,15 +4165,6 @@ reg('alchemancy',function(){
     {k:'air',icon:'<svg class="gi gi-inl" aria-hidden="true"><use href="#gi-whirlwind"/></svg>',name:'Air',theme:'Protection &\u00a0Movement',cls:'sc-air'},
     {k:'water',icon:'<svg class="gi gi-inl" aria-hidden="true"><use href="#gi-droplet"/></svg>',name:'Water',theme:'Healing &\u00a0Weakening',cls:'sc-water'},
   ];
-  // Essence tracker
-  const essRows=['fire','earth','air','water'].map((el,i)=>{
-    const icons=['<svg class="gi gi-inl" aria-hidden="true"><use href="#gi-fire"/></svg>','<svg class="gi gi-inl" aria-hidden="true"><use href="#gi-vine-leaf"/></svg>','<svg class="gi gi-inl" aria-hidden="true"><use href="#gi-whirlwind"/></svg>','<svg class="gi gi-inl" aria-hidden="true"><use href="#gi-droplet"/></svg>'],labels=['Fire','Earth','Air','Water'];
-    return`<div class="ess-row">
-      <span class="ess-lbl">${icons[i]} ${labels[i]}</span>
-      <div class="ess-pips" id="ep-${el}">${Array(6).fill(0).map((_,j)=>`<div class="pip pip-${el} full" onclick="togglePip('${el}',${j},this)"></div>`).join('')}</div>
-      <button onclick="refillEl('${el}')" style="background:transparent;border:1px solid rgba(212,184,74,.2);color:var(--brass-dark);font-size:.72rem;padding:.18rem .45rem;border-radius:3px;cursor:pointer;font-family:'Josefin Sans',sans-serif">Refill</button>
-    </div>`;
-  }).join('');
   const schoolTabs=schoolDefs.map((s,i)=>`<div class="school-card ${s.cls}${i===0?' active':''}" onclick="showSchool('${s.k}',this)">
     <span class="sc-icon">${s.icon}</span><div class="sc-name">${s.name}</div><div class="sc-theme">${s.theme}</div>
     <div style="font-family:'Josefin Sans',sans-serif;font-size:.68rem;color:var(--parchment-dark);opacity:.7;margin-top:.3rem">${INVOC[s.k].length} invocations</div>
@@ -4200,13 +4195,13 @@ reg('alchemancy',function(){
       Characters with an Alchemancy (ALC) stat greater than 0 can channel <strong style="color:var(--brass-light)">Invocations</strong>: powerful elemental effects drawn from four schools: <svg class="gi gi-inl" aria-hidden="true"><use href="#gi-fire"/></svg> Fire (destruction), <svg class="gi gi-inl" aria-hidden="true"><use href="#gi-vine-leaf"/></svg> Earth (life & death), <svg class="gi gi-inl" aria-hidden="true"><use href="#gi-whirlwind"/></svg> Air (protection & movement), and <svg class="gi gi-inl" aria-hidden="true"><use href="#gi-droplet"/></svg> Water (healing & weakening).
       <div style="margin-top:.65rem;padding:.55rem .75rem;background:rgba(212,184,74,.06);border-radius:5px;border-left:2px solid var(--brass-dark)">
         <strong style="color:var(--brass-light)">Calling an Invocation:</strong> Spend the required Elemental Essences (shown on the card), then roll D20 + ALC \u2265 Difficulty. It uses the number of Actions noted on the Invocation. If the check fails, half the Essences are lost (rounded down, minimum 1). If the D20 roll is a natural 1, a <strong style="color:var(--rust-light)">Backfire</strong> occurs: apply the Backfire effect listed for that Invocation, lose its full quota of Essences, and draw an Eye of The Engine card as if the Alchemancer had Tempted Fate. Invocations may be called in Close Combat at \u22122 to the check, unless the range is noted as 0 (cc).<br><br>
-        <strong style="color:var(--brass-light)">Essence Tracker:</strong> Use the pip tracker below to mark Essences spent during play. Tap a pip to spend it; tap Refill when all are recovered. Recovering is done during Activation: 1 Action recovers half of the Essences used (rounded up), 2 Actions recover all. Each Alchemancer\u2019s Character Card shows their starting Essence allocation.
+        <strong style="color:var(--brass-light)">Essence Tracker:</strong> Use the pip tracker below to mark Essences spent during play. Tap a pip to spend it; tap Refill when all are recovered. Recovering is done during Activation: 1 Action recovers half of the Essences used (rounded up), 2 Actions recover all. Pick your Alchemancer above the pips and the tracker shows the Essences printed on that Character Card. Each one keeps their own count.
       </div>
     </div>
   </div>
   </div>
 </div>
-<div class="ess-tracker"><div style="font-family:'Cinzel',serif;font-size:.88rem;color:var(--brass-light);margin-bottom:.9rem"><svg class="gi gi-inl" aria-hidden="true"><use href="#gi-alchemancy"/></svg> Essence Tracker: tap pips to spend, Refill to recover</div>${essRows}</div>
+<div class="ess-tracker"><div style="font-family:'Cinzel',serif;font-size:.88rem;color:var(--brass-light);margin-bottom:.9rem"><svg class="gi gi-inl" aria-hidden="true"><use href="#gi-alchemancy"/></svg> Essence Tracker: tap pips to spend, Refill to recover</div><div id="ess-box">${essHTML()}</div></div>
 <div class="schools-grid">${schoolTabs}</div>${lists}`;
   setTimeout(loadEssState,50);
   setTimeout(()=>initTutorial('alch'),60);
@@ -4231,27 +4226,32 @@ function goToSchool(name){
     }
   },300);
 }
+const ESS_LOOK={fire:['Fire','fire'],earth:['Earth','vine-leaf'],air:['Air','whirlwind'],water:['Water','droplet'],any:['Essences','alchemancy']};
+function essFull(saved,n){return Array(n).fill(0).map((_,i)=>Array.isArray(saved)&&saved.length?saved[i]!==false:true);}
+function essHTML(){   // one row for each kind on the card, as many pips as the card prints
+  if(window.essDraw)essDraw();
+  const plan=window.essPlan?essPlan():{fire:6,earth:6,air:6,water:6};
+  return (window.essChooser?essChooser():'')+Object.keys(plan).map(el=>{
+    const on=essFull(Store.get(window.essKey?essKey(el):'ess_'+el,null),plan[el]),l=ESS_LOOK[el];
+    return `<div class="ess-row${el==='any'?' ess-any':''}">
+      <span class="ess-lbl"><svg class="gi gi-inl" aria-hidden="true"><use href="#gi-${l[1]}"/></svg> ${l[0]}</span>
+      <div class="ess-pips" id="ep-${el}">${on.map((f,j)=>`<div class="pip pip-${el}${f?' full':''}" onclick="togglePip('${el}',${j},this)"></div>`).join('')}</div>
+      <button onclick="refillEl('${el}')" style="background:transparent;border:1px solid rgba(212,184,74,.2);color:var(--brass-dark);font-size:.72rem;padding:.18rem .45rem;border-radius:3px;cursor:pointer;font-family:'Josefin Sans',sans-serif">Refill</button>
+    </div>`;}).join('');
+}
 function togglePip(el,idx,pip){
   const pips=[...document.querySelectorAll(`#ep-${el} .pip`)];
   if(pip.classList.contains('full'))pips.forEach((p,i)=>{if(i>=idx)p.classList.remove('full');});
   else pips.forEach((p,i)=>{if(i<=idx)p.classList.add('full');});
-  const state=pips.map(p=>p.classList.contains('full'));
-  Store.set('ess_'+el,state);
+  hideUndo();Store.set(window.essKey?essKey(el):'ess_'+el,pips.map(p=>p.classList.contains('full')));
 }
 function refillEl(el){
-  const old=rawSaves(['ess_'+el]);
-  document.querySelectorAll(`#ep-${el} .pip`).forEach(p=>p.classList.add('full'));
-  Store.set('ess_'+el,[true,true,true,true,true,true]);
-  if(old['twisted_ess_'+el]&&/false/.test(old['twisted_ess_'+el]))offerUndo('Essence refilled',old,loadEssState);
+  const k=window.essKey?essKey(el):'ess_'+el,old=rawSaves([k]),pips=[...document.querySelectorAll(`#ep-${el} .pip`)];
+  pips.forEach(p=>p.classList.add('full'));
+  Store.set(k,pips.map(()=>true));
+  if(old['twisted_'+k]&&/false/.test(old['twisted_'+k]))offerUndo('Essence refilled',old,showEss);
 }
-function loadEssState(){
-  ['fire','earth','air','water'].forEach(el=>{
-    const saved=Store.get('ess_'+el,null);
-    if(!saved)return;
-    const pips=[...document.querySelectorAll(`#ep-${el} .pip`)];
-    pips.forEach((p,i)=>p.classList.toggle('full',saved[i]));
-  });
-}
+function loadEssState(){showEss();}
 
 function toggleCond(charKey,cond,el){
   const key='cond_'+charKey+'_'+cond;
@@ -4444,17 +4444,16 @@ function disconnectJar(){
 }
 // One button for the start of a game: both decks full and shuffled, every Essence back. Undo for 10 seconds.
 function newGame(){
-  const els=['fire','earth','air','water'],old=rawSaves(els.map(e=>'ess_'+e)),table=localStorage.getItem(TABLE_KEY);
-  tableSet('eye',null);tableSet('can',null);els.forEach(e=>Store.set('ess_'+e,[true,true,true,true,true,true]));showTable();
+  const els=['fire','earth','air','water'].map(e=>'ess_'+e);for(let i=0;i<localStorage.length;i++){const k=(localStorage.key(i)||'').slice(8);if(/^twisted_ess_/.test(localStorage.key(i)||'')&&!els.includes(k))els.push(k);}
+  const old=rawSaves(els),table=localStorage.getItem(TABLE_KEY);
+  tableSet('eye',null);tableSet('can',null);els.forEach(k=>{const v=Store.get(k,null);Store.set(k,Array(Array.isArray(v)&&v.length?v.length:6).fill(true));});showTable();
   offerUndo('New game: decks shuffled, Essences full',old,()=>{try{if(table===null)localStorage.removeItem(TABLE_KEY);else localStorage.setItem(TABLE_KEY,table);}catch{}showTable();});
 }
 function showTable(){   // draw the decks, the spirit and the Essences again from what is saved
   ['eye','canopic'].forEach(id=>{const el=document.getElementById('panel-'+id);if(el.innerHTML.trim()){el.innerHTML='';builders[id]();}});
   showEss();
 }
-function showEss(){
-  if(document.querySelector('#ep-fire .pip'))['fire','earth','air','water'].forEach(e=>{const v=Store.get('ess_'+e,null);document.querySelectorAll('#ep-'+e+' .pip').forEach((p,i)=>p.classList.toggle('full',v?!!v[i]:true));});
-}
+function showEss(){const b=document.getElementById('ess-box');if(b)b.innerHTML=essHTML();}
 function resetDeck(){
   window._canDeck=[...SPIRITS];shuffle(window._canDeck);window._drawn=null;window._domLevel=0;canSave();
   document.getElementById('can-count').textContent='20 spirits · tap to draw';
@@ -7326,6 +7325,7 @@ function navTo(id,pushHistory){
   const btn=document.querySelector(`.nav-btn[data-panel="${id}"]`);
   if(btn){btn.classList.add('active');btn.setAttribute('aria-selected','true');}
   builders[id]&&builders[id]();
+  if(id==='alchemancy')showEss();
   try{sessionStorage.setItem('last_panel',id);}catch{}
 }
 
@@ -8604,6 +8604,7 @@ else document.addEventListener('DOMContentLoaded',xlRestore);
 </script>
 <script src="digirune-keepawake.js" defer></script>
 <script src="book-rules.js" defer></script>
+<script src="book-cards.js" defer></script>
 <script>
 /* ── THE NEW LOOK, SWITCHED OFF (1.1.13) ──
    Nothing here runs for customers: the look's files are only fetched after seven taps on the version line at the foot of Home, and only on that phone.
