@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <style>:root{--fb-accent:#d4b84a;--fb-accent-ink:#1a140a}</style>
-<script>window.DIGIRUNE_FEEDBACK={app:'Twisted Companion',version:'1.1.19',endpoint:'https://digirune-feedback.will-6d6.workers.dev/report',siteKey:'0x4AAAAAAFW88K0K9FyRmEzA',fallbackEmail:'will@digirunestudios.com'};</script>
+<script>window.DIGIRUNE_FEEDBACK={app:'Twisted Companion',version:'1.1.20',endpoint:'https://digirune-feedback.will-6d6.workers.dev/report',siteKey:'0x4AAAAAAFW88K0K9FyRmEzA',fallbackEmail:'will@digirunestudios.com'};</script>
 <script src="digirune-feedback.js"></script>
 
 <script>
@@ -2318,7 +2318,7 @@ const Store={
 };
 
 // ── APP VERSION (diagnostic) ─────────────────────────────
-const APP_VERSION='1.1.19';   // bump together with CACHE in sw.js (twisted-v1048 = 1.1.19)
+const APP_VERSION='1.1.20';   // bump together with CACHE in sw.js (twisted-v1050 = 1.1.20)
 
 // ── HTML ESCAPE HELPER (XSS guard for user-injected strings) ──
 function escapeHTML(s){
@@ -8115,15 +8115,24 @@ else document.addEventListener('DOMContentLoaded',xlRestore);
     function armPendingDelete(uid){pendingDeleteUid=uid;if(pendingDeleteTimer)clearTimeout(pendingDeleteTimer);pendingDeleteTimer=setTimeout(function(){pendingDeleteUid=null;pendingDeleteTimer=null;},180000);}
     function delFail(e){return e&&e.half?'Your account could not be removed yet. Please tap Delete account again.':'Nothing was deleted. Check your internet, then try again.';}
     function finishDelete(uid){deleting=true;return running.catch(function(){}).then(function(){return fsMod.runTransaction(db,function(tx){return tx.get(docRef(uid)).then(function(d){if(d.exists())tx.delete(docRef(uid));});});}).then(function(){return auth.currentUser.delete().catch(function(e){e=e||{};try{e.half=true;}catch(x){}throw e;});}).then(function(){deleting=false;try{localStorage.removeItem(SYNC_SENT);}catch(e){}if(baseUid())markOwner('?');setStatus('Your account and everything saved online were deleted. The Companies on this phone are still here.');},function(e){deleting=false;setTimeout(syncNow,12000);throw e;});}
+    /* Apple asks that deleting an account also cancels Sign in with Apple for this app (App Review 5.1.1(v)). Done just before the delete, while
+       still signed in. In the iPhone app (1.0.2 and newer) the shell passes Apple's one-time code; in a pop-up Firebase gives a token.
+       Best effort, 8 seconds at most: a hiccup at Apple must never stop anyone deleting their account. */
+    function cancelApple(code,token){
+      var job;
+      try{job=code?auth.currentUser.getIdToken().then(function(t){return fetch('https://identitytoolkit.googleapis.com/v2/accounts:revokeToken?key='+encodeURIComponent(cfg.apiKey),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({providerId:'apple.com',tokenType:'CODE',token:code,idToken:t})});})
+        :token&&authMod.revokeAccessToken?authMod.revokeAccessToken(auth,token):null;}catch(e){}
+      return Promise.race([Promise.resolve(job).catch(function(){}),new Promise(function(a){setTimeout(a,8000);})]);
+    }
     function reauthThenDelete(uid,isApple){
       setStatus('Please confirm it’s you to finish deleting…');
       if(isApple&&appleNative){try{armPendingDelete(uid);window.webkit.messageHandlers.startAppleSignIn.postMessage({});return;}catch(e){clearPendingDelete();}}
       if(!isApple&&googleNative){try{armPendingDelete(uid);window.webkit.messageHandlers.startGoogleSignIn.postMessage({});return;}catch(e){clearPendingDelete();}}
       var p=isApple?appleProvider:provider;
-      authMod.signInWithPopup(auth,p,RESOLVER).then(function(){if(!auth.currentUser||auth.currentUser.uid!==uid){setStatus('That was a different account, so nothing was deleted.');return;}return finishDelete(uid);}).catch(function(e){setStatus(delFail(e));});
+      authMod.signInWithPopup(auth,p,RESOLVER).then(function(got){if(!auth.currentUser||auth.currentUser.uid!==uid){setStatus('That was a different account, so nothing was deleted.');return;}var k=null;if(isApple)try{k=authMod.OAuthProvider.credentialFromResult(got);}catch(e){}return cancelApple(null,k&&k.accessToken).then(function(){return finishDelete(uid);});}).catch(function(e){setStatus(delFail(e));});
     }
     var appleNative=/PWAShell/.test(navigator.userAgent)&&!!(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.startAppleSignIn);
-    window.__onNativeAppleCredential=function(a,b){try{var cred=appleProvider.credential({idToken:a,rawNonce:b});if(pendingDeleteUid){var _u=pendingDeleteUid;clearPendingDelete();setStatus('Deleting your account…');authMod.signInWithCredential(auth,cred).then(function(){if(!auth.currentUser||auth.currentUser.uid!==_u){setStatus('Signed in.');return;}return finishDelete(_u);}).catch(function(e){setStatus(delFail(e));});return;}setStatus('Signing in…');authMod.signInWithCredential(auth,cred).catch(function(e){setStatus('Sign-in didn’t complete. Tap the button to try again');});}catch(e){clearPendingDelete();setStatus('Sign-in didn’t complete. Tap the button to try again');}};
+    window.__onNativeAppleCredential=function(a,b,code){try{var cred=appleProvider.credential({idToken:a,rawNonce:b});if(pendingDeleteUid){var _u=pendingDeleteUid;clearPendingDelete();setStatus('Deleting your account…');authMod.signInWithCredential(auth,cred).then(function(){if(!auth.currentUser||auth.currentUser.uid!==_u){setStatus('Signed in.');return;}return cancelApple(code).then(function(){return finishDelete(_u);});}).catch(function(e){setStatus(delFail(e));});return;}setStatus('Signing in…');authMod.signInWithCredential(auth,cred).catch(function(e){setStatus('Sign-in didn’t complete. Tap the button to try again');});}catch(e){clearPendingDelete();setStatus('Sign-in didn’t complete. Tap the button to try again');}};
     window.__onNativeAppleError=function(reason){if(pendingDeleteUid){clearPendingDelete();setStatus(reason==='canceled'?'Deletion canceled. Your account was not deleted.':'Could not delete. Please try again.');return;}setStatus(reason==='canceled'?'Not signed in':'Sign-in didn’t complete. Tap the button to try again');};
     var googleNative=/PWAShell/.test(navigator.userAgent)&&!!(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.startGoogleSignIn);
     window.__onNativeGoogleCredential=function(a,b){try{var cred=authMod.GoogleAuthProvider.credential(a,b||null);if(pendingDeleteUid){var _u=pendingDeleteUid;clearPendingDelete();setStatus('Deleting your account…');authMod.signInWithCredential(auth,cred).then(function(){if(!auth.currentUser||auth.currentUser.uid!==_u){setStatus('Signed in.');return;}return finishDelete(_u);}).catch(function(e){setStatus(delFail(e));});return;}setStatus('Signing in…');authMod.signInWithCredential(auth,cred).catch(function(e){setStatus('Sign-in didn’t complete. Tap the button to try again');});}catch(e){clearPendingDelete();setStatus('Sign-in didn’t complete. Tap the button to try again');}};
@@ -8236,7 +8245,7 @@ else document.addEventListener('DOMContentLoaded',xlRestore);
     var ab=document.getElementById('apple-signin-btn');
     if(ab){ab.onclick=function(){clearPendingDelete();setStatus('Opening Apple sign-in…');if(appleNative){try{window.webkit.messageHandlers.startAppleSignIn.postMessage({});return;}catch(e){}}authMod.signInWithPopup(auth,appleProvider,RESOLVER).catch(function(e){setStatus('Sign-in didn’t complete. Tap the button to try again');});};}
     var delBtn=document.getElementById('delete-account-btn');
-    if(delBtn){delBtn.onclick=function(){if(!currentUser){setStatus('Sign in first to manage your account.');return;}if(!window.confirm('Delete your account and everything saved online? This cannot be undone. The Companies on this phone stay here.'))return;var uid=currentUser.uid;var isApple=!!(currentUser.providerData[0]&&currentUser.providerData[0].providerId==='apple.com');setStatus('Deleting your account…');currentUser.getIdTokenResult().then(function(r){var t=(r&&r.authTime)?new Date(r.authTime).getTime():0;if(t&&(Date.now()-t)<4*60*1000){return finishDelete(uid);}return reauthThenDelete(uid,isApple);}).catch(function(e){if(e&&e.code==='auth/requires-recent-login'){return reauthThenDelete(uid,isApple);}setStatus(delFail(e));});};}
+    if(delBtn){delBtn.onclick=function(){if(!currentUser){setStatus('Sign in first to manage your account.');return;}if(!window.confirm('Delete your account and everything saved online? This cannot be undone. The Companies on this phone stay here.'))return;var uid=currentUser.uid;var isApple=!!(currentUser.providerData[0]&&currentUser.providerData[0].providerId==='apple.com');setStatus('Deleting your account…');currentUser.getIdTokenResult().then(function(r){var t=(r&&r.authTime)?new Date(r.authTime).getTime():0;if(t&&(Date.now()-t)<4*60*1000&&!isApple){return finishDelete(uid);}return reauthThenDelete(uid,isApple);}).catch(function(e){if(e&&e.code==='auth/requires-recent-login'){return reauthThenDelete(uid,isApple);}setStatus(delFail(e));});};}
     /* popup keeps auth in-window; no redirect result to process */
     authMod.onAuthStateChanged(auth,function(user){
       currentUser=user;signedUid=user?user.uid:null;window.__authKnown=true;setTimeout(window.__syncOffer,50);answer=null;if(unsub){unsub();unsub=null;}
