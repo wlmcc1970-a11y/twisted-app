@@ -1028,3 +1028,5 @@ main .bk-b p,main .bk-new p,.bk-b p{font:400 18px/1.5 Zilla,serif;color:var(--in
 main .bk-new .bk-src{font-size:15px;font-style:italic}
 main .glo-entry .glo-desc{padding:0 16px!important}main .glo-entry.expanded .glo-desc{padding:12px 16px 6px!important}
 @media (max-width:350px){.bk-b{padding:10px 10px 4px}.bk-t td{overflow-wrap:anywhere}}
+
+main #co-del-yes{background:#8F2B12!important;border-color:#8F2B12!important;color:#fff!important}main .co-del{text-align:center;padding-bottom:6px}main .co-del .co-lbl{font-size:20px}

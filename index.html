@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <style>:root{--fb-accent:#d4b84a;--fb-accent-ink:#1a140a}</style>
-<script>window.DIGIRUNE_FEEDBACK={app:'Twisted Companion',version:'1.1.15',endpoint:'https://digirune-feedback.will-6d6.workers.dev/report',siteKey:'0x4AAAAAAFW88K0K9FyRmEzA',fallbackEmail:'will@digirunestudios.com'};</script>
+<script>window.DIGIRUNE_FEEDBACK={app:'Twisted Companion',version:'1.1.16',endpoint:'https://digirune-feedback.will-6d6.workers.dev/report',siteKey:'0x4AAAAAAFW88K0K9FyRmEzA',fallbackEmail:'will@digirunestudios.com'};</script>
 <script src="digirune-feedback.js"></script>
 
 <script>
@@ -1182,6 +1182,7 @@ body.game-mode nav{justify-content:center;}
 .co-chips,.co-line{display:flex;gap:.5rem;margin-bottom:.6rem}
 .co-line input{flex:1 1 0;min-width:0;min-height:44px;box-sizing:border-box;padding:.3rem .7rem;border-radius:8px;border:1px solid rgba(212,184,74,.5);background:rgba(10,8,5,.6);color:#f2ead6;font:400 1.05rem 'Josefin Sans',sans-serif}
 .co-line button{flex:0 0 auto;padding:.3rem 1rem;background:#d4b84a;color:#1a140a;border:0}
+.co-del{text-align:left}#co-del-yes{border-color:#c0392b;background:#8f2418;color:#fff}
 .co-panel p{margin:0;color:#e2d6b4;font:400 1rem/1.4 'Josefin Sans',sans-serif}
 
 /* ── BUILDER EXTRACTED CLASSES (#6) ──────────────────────── */
@@ -2221,7 +2222,12 @@ function offerUndo(msg,old,then){
   const u=document.createElement('button');u.type='button';u.textContent='Undo';
   u.onclick=function(){
     const o=undoBar.old,f=undoBar.then;if(!o)return;
-    try{Object.keys(o).forEach(k=>{if(o[k]===null)localStorage.removeItem(k);else localStorage.setItem(k,o[k]);});}catch{_saveWarned=0;saveFailed();return;}   // still full: Undo stays available
+    const now={};Object.keys(o).forEach(k=>now[k]=localStorage.getItem(k));
+    try{Object.keys(o).forEach(k=>{if(o[k]===null)localStorage.removeItem(k);else localStorage.setItem(k,o[k]);});}
+    catch{   // the phone is full: all of it or none of it, and Undo stays
+      Object.keys(o).forEach(k=>localStorage.removeItem(k));Object.keys(now).forEach(k=>{try{if(now[k]!==null)localStorage.setItem(k,now[k]);}catch{}});
+      s.textContent='This phone is out of space. Free some up, then tap Undo again.';clearTimeout(undoBar.t);undoBar.t=setTimeout(hideUndo,120000);return;
+    }
     hideUndo();if(f)f();if(window.__syncSoon)window.__syncSoon();showToast('Put back');
   };
   b.append(s,u);document.body.appendChild(b);
@@ -2289,7 +2295,7 @@ const Store={
 };
 
 // ── APP VERSION (diagnostic) ─────────────────────────────
-const APP_VERSION='1.1.15';   // bump together with CACHE in sw.js (twisted-v1040 = 1.1.15)
+const APP_VERSION='1.1.16';   // bump together with CACHE in sw.js (twisted-v1042 = 1.1.16)
 
 // ── HTML ESCAPE HELPER (XSS guard for user-injected strings) ──
 function escapeHTML(s){
@@ -5972,6 +5978,7 @@ function setLimit(v){
   if(!companySetLimit(n))return;
   window._coPanel=null;refreshCompany();showToast(`Limit set to ${n} points`);
 }
+function coDelete(on){window._coPanel=on?'delete':null;window._coAt=Date.now();renderBuilder();if(on){const e=document.getElementById('co-del');if(e){e.onkeydown=v=>{if(v.key==='Escape')coDelete(false);};const see=()=>{if(e.isConnected)e.scrollIntoView({block:'center'});};see();setTimeout(see,120);e.querySelector('#co-del-yes+button').focus({preventScroll:true});}}}
 function renameStart(){const e=document.getElementById('roster-name');if(!e)return;e.focus();try{e.select();}catch{}}
 function renameCompany(e){
   const v=e.value.trim(),was=Store.get('roster_name','My Company');
@@ -6050,6 +6057,7 @@ function renderBuilder(){
   ${delRoster.length>0?`<div style="margin-top:.75rem;padding-top:.65rem;border-top:1px solid rgba(212,184,74,.15)"><div style="font-family:'Josefin Sans',sans-serif;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--brass-dark);margin-bottom:.4rem"><svg class="gi gi-inl" aria-hidden="true"><use href="#gi-delights"/></svg> Delights (${delTotal}pts)</div>${delRoster.map((d,i)=>`<div class="bldr-roster-item" style="border-color:rgba(200,160,60,.3)"><div style="flex:1;cursor:pointer" onclick="navTo('delights');setTimeout(()=>{const el=document.getElementById('delight-'+('${jsAttr(d.n)}'.replace(/[^a-zA-Z0-9]/g,'_')));if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.style.boxShadow='0 0 18px rgba(212,184,74,.5)';setTimeout(()=>el.style.boxShadow='',1500)}},200)"><div class="bldr-char-name" translate="no">${escapeHTML(d.n)}</div></div><div class="bldr-char-pts">${d.pts}pt</div><button onclick="event.stopPropagation();removeDelight(${i})" title="Remove" class="bldr-action-btn remove" aria-label="Remove ${escapeHTML(d.n)}">\u2715</button></div>`).join('')}</div>`:''}
   ${total<limit&&roster.length>0?`<div style="text-align:center;margin-top:.65rem;font-size:.82rem;color:var(--parchment-dark)">${limit-total}pts remaining \u00B7 <a href="#" onclick="event.preventDefault();document.querySelector('.nav-btn[data-panel=delights]').click()" style="color:var(--brass-light)">browse Delights</a></div>`:''}
   ${roster.length>0||delRoster.length>0?`<div style="text-align:center;margin-top:1rem"><button onclick="clearRoster()" class="bldr-clear-btn">Clear All</button></div>`:''}
+  ${companyCanDelete()?(window._coPanel==='delete'?`<div class="co-panel co-del" id="co-del" role="alertdialog" aria-label="Delete this Company"><div class="co-lbl">Delete <span translate="no">${escapeHTML(Store.get('roster_name','My Company'))}</span>?</div><p>${roster.length||delRoster.length?'Everything in it goes too. ':''}${companyOthers()?'Your other Companies stay.':''}</p><div class="co-tools"><button type="button" id="co-del-yes" onclick="companyDelete()">Delete it</button><button type="button" onclick="coDelete(false)">Keep it</button></div></div>`:`<div style="text-align:center;margin-top:.8rem"><button type="button" onclick="coDelete(true)" class="bldr-clear-btn">Delete this Company</button></div>`):''}
 </div>`;
   setTimeout(()=>initTutorial('company'),50);
 }
@@ -8252,7 +8260,7 @@ else document.addEventListener('DOMContentLoaded',xlRestore);
     }
     return c;
   }
-  function activeIdx(){var i=Store.get('active_company',0);var c=getCompanies();if(typeof i!=='number'||i<0||i>=c.length)i=0;return i;}
+  function activeIdx(){var i=Store.get('active_company',0);var c=getCompanies();if(typeof i!=='number'||i<0||i>=c.length){i=0;var n=Store.get('roster_name',null);for(var j=c.length-1;j>=0;j--)if(c[j]&&(c[j].name===n||blankSlot(c[j]))){i=j;if(c[j].name===n)break;}}return i;}
   /* The open Company goes back into its place. Anything else kept with it (its points limit) stays. False: the phone is full. */
   function snapshotActive(){
     var c=getCompanies(),i=activeIdx(),o={},k,x=c[i]&&typeof c[i]==='object'?c[i]:{};
@@ -8273,7 +8281,22 @@ else document.addEventListener('DOMContentLoaded',xlRestore);
     return ok;
   }
   function blankSlot(x){return !!x&&!(x.roster||[]).length&&!(x.delights||[]).length&&x.limit===undefined&&/^(My Company|Company \d+)$/.test(x.name||'');}
-  function roomAt(){var c=getCompanies(),a=activeIdx();if(c.length<MAX)return c.length;for(var i=0;i<c.length;i++)if(i!==a&&blankSlot(c[i]))return i;return -1;}   // a new place, or an untouched empty Company
+  function shown(c,a,i){return i===a||!blankSlot(c[i]);}   // an empty, untouched place is not a Company
+  function roomAt(){var c=getCompanies(),a=activeIdx();if(c.filter(function(x,i){return shown(c,a,i);}).length>=MAX)return -1;for(var j=0;j<c.length;j++)if(j!==a&&blankSlot(c[j]))return j;if(c.length<MAX)return c.length;for(var i=0;i<c.length;i++)if(i!==a&&blankSlot(c[i]))return i;return -1;}   // a new place, or an untouched empty Company
+  window.companyOthers=function(){return getCompanies().some(function(x,i){return i!==activeIdx()&&!blankSlot(x);});};
+  window.companyCanDelete=function(){return !blankSlot({name:Store.get('roster_name','My Company'),roster:Store.get('roster',[]),delights:Store.get('delights_roster',[]),limit:(getCompanies()[activeIdx()]||{}).limit})||companyOthers();};
+  window.companyDelete=function(){
+    if(Date.now()-(window._coAt||0)<700)return;   // a double tap on the first button is not an answer
+    var old=rawSaves(['companies','active_company','roster','roster_name','delights_roster']),nm=String(Store.get('roster_name','My Company'));
+    if(!whole(function(){
+      var c=snapshotActive();if(!c)return false;
+      var a=activeIdx(),to=a,i;c[a]={name:nm==='Company '+(a+1)?'My Company':'Company '+(a+1),roster:[],delights:[]};
+      for(i=a-1;i>=0&&to===a;i--)if(!blankSlot(c[i]))to=i;
+      for(i=a+1;i<c.length&&to===a;i++)if(!blankSlot(c[i]))to=i;
+      return Store.set('companies',c)!==false&&Store.set('active_company',to)!==false&&loadSlot(to);
+    }))return;
+    window._coPanel=null;refreshCompany();offerUndo(nm+' deleted',old,refreshCompany);window.scrollTo(0,0);
+  };
   window.companyRoom=function(){return roomAt()>=0;};
   window.companySetLimit=function(n){return whole(function(){var c=snapshotActive();if(!c)return false;c[activeIdx()].limit=n;return Store.set('companies',c);});};
   window.companyCopy=function(name){
@@ -8296,22 +8319,25 @@ else document.addEventListener('DOMContentLoaded',xlRestore);
     }))return;
     window._coPanel=null;hideUndo();refreshCompany();
   };
-  window.companyAdd=function(){var n=getCompanies().length;if(n<MAX)window.companySwitch(n);};
+  window.companyAdd=function(){var at=roomAt(),c=getCompanies(),act=activeIdx();if(at<0)return;
+    if(c[at]){var nm='Company '+(at+1),j=1;while(c.some(function(x,i){return i!==at&&(i===act?Store.get('roster_name',''):x.name)===nm;}))nm='Company '+(j++);if(!whole(function(){c[at].name=nm;return Store.set('companies',c);}))return;}
+    window.companySwitch(at);};
 
   function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
   function pillsHTML(){
     var c=getCompanies(),act=activeIdx();
     var h='<div id="company-pills" role="tablist" aria-label="Saved companies" style="display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;margin:.25rem 0 .7rem;">';
-    for(var i=0;i<c.length;i++){
+    for(var i=0,no=0;i<c.length;i++){
+      if(!shown(c,act,i))continue;no++;
       var raw=(i===act)?(Store.get('roster_name','My Company')||('Company '+(i+1))):((c[i]&&c[i].name)||('Company '+(i+1)));
       var nm=esc(String(raw).slice(0,18)); var on=(i===act);
       h+='<button type="button" role="tab" aria-selected="'+on+'" onclick="companySwitch('+i+')" title="Switch to '+nm+'" '
         +'style="min-height:34px;padding:.3rem .7rem;border-radius:999px;cursor:pointer;font-family:\'Josefin Sans\',sans-serif;font-size:.78rem;font-weight:600;letter-spacing:.02em;'
         +(on?'color:#1a140a;background:linear-gradient(135deg,var(--brass-light,#e8d8a0),var(--brass,#d4b84a));border:1px solid var(--brass,#d4b84a);'
             :'color:var(--brass-light,#e8d8a0);background:transparent;border:1px solid rgba(212,184,74,.4);')+'">'
-        +'<span style="opacity:.6;margin-right:.3rem;">'+(i+1)+'</span>'+nm+'</button>';
+        +'<span style="opacity:.6;margin-right:.3rem;">'+no+'</span>'+nm+'</button>';
     }
-    if(c.length<MAX){
+    if(roomAt()>=0){
       h+='<button type="button" onclick="companyAdd()" title="Add a new company" aria-label="Add a new company" '
         +'style="min-height:34px;padding:.3rem .8rem;border-radius:999px;cursor:pointer;font-family:\'Josefin Sans\',sans-serif;font-size:.78rem;font-weight:600;'
         +'color:var(--brass,#d4b84a);background:transparent;border:1px dashed rgba(212,184,74,.55);">+ New</button>';
