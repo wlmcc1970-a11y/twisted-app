@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <style>:root{--fb-accent:#d4b84a;--fb-accent-ink:#1a140a}</style>
-<script>window.DIGIRUNE_FEEDBACK={app:'Twisted Companion',version:'1.1.18',endpoint:'https://digirune-feedback.will-6d6.workers.dev/report',siteKey:'0x4AAAAAAFW88K0K9FyRmEzA',fallbackEmail:'will@digirunestudios.com'};</script>
+<script>window.DIGIRUNE_FEEDBACK={app:'Twisted Companion',version:'1.1.19',endpoint:'https://digirune-feedback.will-6d6.workers.dev/report',siteKey:'0x4AAAAAAFW88K0K9FyRmEzA',fallbackEmail:'will@digirunestudios.com'};</script>
 <script src="digirune-feedback.js"></script>
 
 <script>
@@ -1962,11 +1962,30 @@ main{padding-bottom:calc(5rem + env(safe-area-inset-bottom,0px))!important}
 <symbol id="gi-bullets" viewBox="0 0 512 512"><path fill="currentColor" d="M162.322 17.943l-28.316 105.682 18.053 4.838 4.194-15.654 169.764 45.487 11.28-42.088-169.872-45.105 4.838-18.052 169.87 45.103 4.038-15.066L176.404 37.6l3.97-14.82-18.052-4.837zM361.336 98.7l-14.453 53.943c53.99 13.97 102.986 20.59 150.95 10.964-37.1-32.648-82.453-50.034-136.497-64.906zM128.676 145l-41.82 101.104 17.27 7.142 6.216-15.023L272.75 305.4l16.36-39.556-162.43-67.12 7.142-17.27 162.432 67.118 6.254-15.12-162.406-67.18 5.843-14.13-17.27-7.142zm186.818 105.95l-21.344 51.605c51.717 20.872 99.435 33.81 148.24 30.502-32.538-37.196-75.244-60.332-126.896-82.106zM77.107 266.067l-54.705 94.752 16.186 9.346 8.133-14.086 152.23 87.893 20.472-35.452L66.988 320.97l9.344-16.183 152.434 87.545 9.117-15.79L85.65 288.647l7.643-13.238-16.186-9.344zM248.46 395.594l-27.92 48.363c48.526 27.46 94.13 46.532 142.942 49.647-27.38-41.132-66.678-69.662-115.02-98.01z"/></symbol>
 </svg>
 <!-- SPLASH SCREEN -->
+<script>
+/* THE NEW LOOK FOR EVERYONE (1.1.19). Decided here, before anything is drawn. One phone-only word (it never syncs, and it is not a save):
+   1 = new look   n = new customer: new look, files still being saved   w = customer from before: the earlier look until every file is on the phone
+   - = too old a phone for it   0 = switched off with seven taps on the version line   x:version = this phone could not draw it; tried again with the next version */
+(function(){
+  var K='twlook.v1',v='0',i;
+  try{
+    v=localStorage.getItem(K)||'';
+    if(v.charAt(0)==='x'&&v!=='x:1.1.19')v='w';
+    if(!v){v='n';for(i=0;i<localStorage.length;i++)if(/^(twisted_(?!migrated_)|twseen)/.test(localStorage.key(i)||'')){v=window.caches?'w':'n';break;}}
+    localStorage.setItem(K,v);
+    if(localStorage.getItem(K)!==v)v='0';
+  }catch(e){v='0';}
+  try{if(!CSS.supports('selector(:has(a))'))v='-';}catch(e){v='-';}
+  window.__lookState=v;
+  if(v==='1'||v==='n')document.documentElement.classList.add('lk-first');
+})();
+</script>
+<style>.lk-first #splash-screen{background:#28330f!important}.lk-first #splash-screen img{filter:none!important}.lk-first #splash-screen>div{color:#f3e7c8!important}.lk-first #splash-screen>div:last-of-type>div{background:#c9a24a!important}</style>
 <div id="splash-screen" style="position:fixed;inset:0;z-index:9999;background:#1F2620;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .25s ease">
   <img src="icons/twisted-logo.png" alt="Twisted" translate="no" style="width:min(74vw,360px);height:auto;margin-bottom:.25rem;filter:drop-shadow(0 3px 16px rgba(0,0,0,.55))">
   <div style="font-family:'Josefin Sans',sans-serif;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:#BFAE48">Loading Companion...</div>
   <div id="splash-slow" hidden role="alert" style="margin-top:1.6rem;padding:0 1.5rem;text-align:center;color:#f2ead6;font:400 1.1rem/1.45 'Josefin Sans',sans-serif">The app is taking a long time to load.<br>Check your connection, then try again.<br>
-    <button type="button" onclick="location.reload()" style="margin-top:1rem;min-height:48px;min-width:160px;border:0;border-radius:8px;background:#d4b84a;color:#1a140a;font:700 1.1rem 'Josefin Sans',sans-serif">Try again</button></div>
+    <button type="button" onclick="if(window.__lookState==='n')try{localStorage.setItem('twlook.v1','w')}catch(e){};location.reload()" style="margin-top:1rem;min-height:48px;min-width:160px;border:0;border-radius:8px;background:#d4b84a;color:#1a140a;font:700 1.1rem 'Josefin Sans',sans-serif">Try again</button></div>
   <div style="width:200px;height:3px;background:rgba(212,184,74,.12);border-radius:2px;margin-top:2rem;overflow:hidden"><div style="width:35%;height:100%;background:linear-gradient(90deg,#7D7406,#F5DC7A);border-radius:2px;animation:splashBar 1.2s ease-in-out infinite"></div></div>
 </div>
 <script>setTimeout(function(){if(!window.__twReady){var e=document.getElementById('splash-slow');if(e)e.hidden=false;}},Math.max(500,10000-performance.now()));</script>   <!-- ten seconds from the tap, not from here -->
@@ -2299,7 +2318,7 @@ const Store={
 };
 
 // ── APP VERSION (diagnostic) ─────────────────────────────
-const APP_VERSION='1.1.18';   // bump together with CACHE in sw.js (twisted-v1046 = 1.1.18)
+const APP_VERSION='1.1.19';   // bump together with CACHE in sw.js (twisted-v1048 = 1.1.19)
 
 // ── HTML ESCAPE HELPER (XSS guard for user-injected strings) ──
 function escapeHTML(s){
@@ -7260,10 +7279,11 @@ if('serviceWorker' in navigator){
   window.addEventListener('load',swStart);setTimeout(swStart,6000);
 }
 // "What's new": one card on Home after an update, once per version, on this phone only. A brand-new customer never sees it.
-const WHATS_NEW_FOR='1.1.12';   // change this, and the list, only when customers should see the card again
-const WHATS_NEW=['Set your own points limit for each Company: 100, 150, 200, 300 or your own number.','Copy a Company in two taps to try a variant.','Going over your limit is allowed now. The app tells you by how much.','The app opens faster, and changes from your other phone arrive without a restart.','The phone\u2019s Back button closes the open card or menu first.'];
+const WHATS_NEW_FOR='1.1.19';   // change this, and the list, only when customers should see the card again
+const WHATS_NEW=['A whole new look, drawn from the rulebook.','Real 3D dice.','Every Character shows the words from the back of their card.','Rules and abilities open to their full entry from the book.','Each Alchemancer keeps their own count of Essences.','Delete a Company you no longer need.','Text size is in the menu.'];
 function showWhatsNew(){
   try{
+    if(!/^[1n]$/.test(window.__lookState))return;   // the card comes together with the new look
     const K='twseen.v1',was=localStorage.getItem(K);if(was===WHATS_NEW_FOR)return;
     let old=!!was;if(!was)for(let i=0;i<localStorage.length;i++)if(/^twisted_(roster$|fav_|camp_|mission$|ct_(?!version$)|ess_)/.test(localStorage.key(i)||'')){old=true;break;}
     if(!old||!WHATS_NEW.length){localStorage.setItem(K,WHATS_NEW_FOR);return;}
@@ -7276,12 +7296,12 @@ function showWhatsNew(){
 document.addEventListener('DOMContentLoaded',()=>setTimeout(showWhatsNew,300));
 // Dismissible "new version available" bar. Web/Android/iOS all load the live site, so this
 // covers every content/feature/fix update automatically; tapping Refresh loads the new version.
-function showUpdateBar(){
+function showUpdateBar(words){
   try{
     if(document.getElementById('update-bar')) return;
     var bar=document.createElement('div'); bar.id='update-bar';
     bar.style.cssText='position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 10px);z-index:99999;max-width:92%;width:420px;display:flex;align-items:center;gap:.55rem;background:linear-gradient(135deg,#241a0e,#1a140a);border:1px solid var(--brass,#d4b84a);border-radius:10px;padding:.6rem .7rem;box-shadow:0 8px 28px rgba(0,0,0,.45);font-family:\'Josefin Sans\',sans-serif;';
-    bar.innerHTML='<span style="flex:1;font-size:.78rem;line-height:1.35;color:#e8d8a0;">A new version of the app is available.</span>';
+    bar.innerHTML='<span style="flex:1;font-size:.78rem;line-height:1.35;color:#e8d8a0;">'+(words||'A new version of the app is available.')+'</span>';
     var go=document.createElement('button'); go.textContent='Refresh';
     go.style.cssText='flex:none;min-height:36px;padding:.35rem .8rem;font-family:inherit;font-size:.78rem;font-weight:600;color:#1a140a;background:var(--brass,#d4b84a);border:none;border-radius:7px;cursor:pointer;';
     var x=document.createElement('button'); x.setAttribute('aria-label','Dismiss'); x.textContent='✕';
@@ -8605,27 +8625,40 @@ else document.addEventListener('DOMContentLoaded',xlRestore);
 <script src="book-rules.js" defer></script>
 <script src="book-cards.js" defer></script>
 <script>
-/* ── THE NEW LOOK, SWITCHED OFF (1.1.13) ──
-   Nothing here runs for customers: the look's files are only fetched after seven taps on the version line at the foot of Home, and only on that phone.
-   One switch for every section. The switch is phone-only (no twisted_ in front, so it never syncs) and touches no saves. */
+/* THE NEW LOOK (1.1.19: on for everyone). What to show was decided above the splash screen; this loads it, saves its files and keeps the way back.
+   It touches no saves. */
 (function(){
-  var KEY='twlook.v1',on=false;try{on=localStorage.getItem(KEY)==='1';}catch(e){}
-  window.__look={on:on,
+  var KEY='twlook.v1',st=window.__lookState,on=st==='1'||st==='n';
+  function put(v){try{localStorage.setItem(KEY,v);return localStorage.getItem(KEY)===v;}catch(e){return false;}}
+  function getAll(step){   // every file of the look, so it also opens without a signal; what is already here is not fetched again
+    return fetch('look/files.json',{cache:'no-cache'}).then(function(x){if(!x.ok)throw 0;return x.json();}).then(function(l){
+      return caches.open(l.cache).catch(function(){throw 'nostore';}).then(function(c){
+        var q=l.files.slice(),one=function(){var u=q.shift();return u?c.match(u).then(function(h){if(h)return h;var a=new AbortController(),t=setTimeout(function(){a.abort();},60000);return c.add(new Request(u,{cache:'reload',signal:a.signal})).then(function(){clearTimeout(t);});}).then(one):0;},w=[];
+        for(var i=0;i<step;i++)w.push(one());
+        return Promise.all(w);
+      });
+    });
+  }
+  window.__look={on:on,state:st,
     set:function(v){
-      if(!v){try{localStorage.removeItem(KEY);}catch(e){}
-        var back=function(){location.reload();};caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x.indexOf('twisted-look-')===0;}).map(function(x){return caches.delete(x);}));}).then(back,back);return;}
+      if(!v){put('0');location.reload();return;}
       showToast('Getting the new look\u2026',60000);
-      var go=function(){try{localStorage.setItem(KEY,'1');}catch(e){}location.reload();};
-      var name='',late=new Promise(function(a,no){setTimeout(no,45000);});
-      Promise.race([late,fetch('look/files.json',{cache:'no-cache'}).then(function(x){if(!x.ok)throw 0;return x.json();}).then(function(l){name=l.cache;   /* everything first, so it also opens without a signal */
-        return caches.open(l.cache).then(function(c){return Promise.all(l.files.map(function(u){return c.match(u).then(function(h){return h||c.add(new Request(u,{cache:'reload'}));});}));});
-      })]).then(go,function(){if(name&&window.caches)caches.delete(name);   /* nothing half-fetched is left on the phone */
-        showToast('The new look could not be fetched. Check your connection, then try again.',6000);});
+      var late=new Promise(function(a,no){setTimeout(no,45000);});
+      Promise.race([late,getAll(12)]).then(function(){put('1');location.reload();},function(){showToast('The new look could not be fetched. Check your connection, then try again.',6000);});
     }};
   if(on){document.write('<link rel="stylesheet" href="look/look.css" onerror="window.__lookBad=1"><script src="look/tw-dice3d.js" onerror="window.__lookBad=1"><\/script><script src="look/look.js" onerror="window.__lookBad=1"><\/script>');
-    addEventListener('load',function(){if(window.__lookBad||!window.LK||!LK.ok){[].forEach.call(document.querySelectorAll('link[href^="look/"]'),function(l){l.remove();});try{localStorage.removeItem(KEY);}catch(e){}location.reload();}});}   /* half a look is never shown: back to the old one */
+    var judged=0,judge=function(){if(judged)return;if(window.__lookBad||!window.LK||!LK.ok){judged=1;   /* half a look is never shown: back to the earlier one, and no going round in circles */
+      if(put(window.__lookBad?'w':'x:'+APP_VERSION))location.reload();}};
+    document.addEventListener('DOMContentLoaded',judge);addEventListener('load',judge);}
+  if((on||st==='w')&&window.caches)addEventListener('load',function(){
+    var tries=0,go=function(){setTimeout(function(){getAll(4).then(function(){
+      if(st==='1'||localStorage.getItem(KEY)!==st||window.__lookBad)return;
+      if(put('1')&&st==='w')showUpdateBar('The new look is ready.');
+    }).catch(function(e){if(e==='nostore'&&st==='w'&&put('1'))showUpdateBar('The new look is ready.');else if(e!=='nostore'&&++tries<8)go();});},tries?15000:4000);};   // no luck: again every 15 seconds for a while, then at the next opening
+    if(navigator.serviceWorker)Promise.race([navigator.serviceWorker.ready,new Promise(function(a){setTimeout(a,15000);})]).then(go,go);else go();
+  });
   var n=0,t=0;
-  document.addEventListener('click',function(e){var v=e.target.closest&&e.target.closest('#app-version');if(!v)return;clearTimeout(t);t=setTimeout(function(){n=0;},1500);if(++n>=7){n=0;window.__look.set(!on);}});
+  document.addEventListener('click',function(e){var v=e.target.closest&&e.target.closest('#app-version');if(!v||st==='-')return;clearTimeout(t);t=setTimeout(function(){n=0;},1500);if(++n>=7){n=0;window.__look.set(!on);}});
 })();
 </script>
 </body>

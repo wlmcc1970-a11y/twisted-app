@@ -4,8 +4,8 @@
 // saved page, while the fresh one is fetched behind it and shows on the next open. Never a half page or an error page.
 // Bump CACHE when deploying updates (keep it in lockstep with the on-screen version stamp).
 
-const CACHE='twisted-v1046';   // 1.1.18 (the new look is inside, switched off); bump together with APP_VERSION in index.html
-const LOOK_CACHE='twisted-look-6b514218e1';   // the new look's own files: only on phones where it is switched on
+const CACHE='twisted-v1048';   // 1.1.19 (the new look is on); bump together with APP_VERSION in index.html
+const LOOK_CACHE='twisted-look-a7e9a2944c';   // the new look's own files: only on phones where it is switched on
 const NAV_WAIT=250;
 const FONT_CACHE='twisted-fonts-v1';
 const LIB_CACHE='twisted-libs-v1';
@@ -28,7 +28,7 @@ self.addEventListener('fetch',e=>{
   // Only handle GET requests — ignore POST/PUT/etc.
   if(e.request.method!=='GET')return;
   if(/\/look\//.test(new URL(e.request.url).pathname)&&new URL(e.request.url).origin===self.location.origin&&!/files\.json$/.test(e.request.url)){
-    e.respondWith(caches.open(LOOK_CACHE).then(c=>c.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request).then(res=>{if(res&&res.status===200)c.put(e.request,res.clone());return res;}).catch(()=>new Response('',{status:504,statusText:'Offline'})))));
+    e.respondWith(caches.open(LOOK_CACHE).then(c=>c.match(e.request,{ignoreSearch:true}).then(r=>r||(/\.(css|js)$/.test(new URL(e.request.url).pathname)?((a,t)=>{t=setTimeout(()=>a.abort(),4000);return fetch(e.request,{signal:a.signal}).then(x=>x.arrayBuffer().then(b=>{clearTimeout(t);return new Response(b,{status:x.status,headers:x.headers});}));})(new AbortController()):fetch(e.request)).then(res=>{if(res&&res.status===200)c.put(e.request,res.clone());return res;}).catch(()=>new Response('',{status:504,statusText:'Offline'})))));
     return;
   }
   if(pkArtResponse(e))return;   // Polish Kit art folder (art/): precached, cache-first

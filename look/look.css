@@ -1046,3 +1046,11 @@ main .pip::after{inset:-10px -2px!important}main .ess-any .pip::after{inset:-5px
 @media (max-width:350px){main .pip::after{inset:-12px -1px!important}main .ess-any .pip::after{inset:-5px -4px!important}main .ess-any .pip{width:26px!important;height:26px!important}}
 main .pip.pip-any{background:radial-gradient(circle at 38% 34%,#fff6d8 0 12%,#e7c65c 34%,#a5781c 74%,#5d4210 100%)!important;border-radius:50%}
 .cb-g{font:italic 400 16px/1.4 Zilla,serif;color:var(--ink,#2a2118)}
+
+/* 1.1.19, from the last review: the narrowest phones, and the card on tablets */
+.lh-role .mh-fac{display:inline-block!important}.lh-role .mh-fac::first-letter{text-transform:uppercase}
+@media (max-width:345px){
+  .bldr-char-meta{font-size:15px!important}.bldr-roster-item{gap:6px!important;padding-left:8px!important;padding-right:4px!important}.bldr-roster-item img{width:44px!important;height:44px!important}
+  .bldr-summary>div:first-child>div:first-child{flex:1 1 0;min-width:0}.bldr-summary>div:first-child{gap:10px}main input.bldr-name-input{width:100%!important;min-width:0!important}.bldr-pts{font-size:52px}
+}
+@media (min-width:760px){#whats-new{margin-left:auto!important;margin-right:auto!important}}
