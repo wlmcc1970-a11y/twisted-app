@@ -6848,6 +6848,9 @@ document.addEventListener('DOMContentLoaded',function(){
 #translate-popup .xl-note{font-family:'Josefin Sans',sans-serif;font-size:.66rem;line-height:1.4;color:var(--brass-dark);margin:.1rem 0 .45rem;white-space:normal}
 #translate-popup .xl-current{font-family:'Josefin Sans',sans-serif;font-size:.7rem;line-height:1.4;color:var(--brass-light);white-space:normal}
 #translate-popup .xl-current:empty{display:none}
+#translate-popup button.xl-go{justify-content:center!important;text-align:center;min-height:54px!important;margin:.25rem 0 .7rem;background:#3F4A1D!important;color:#fff!important;border:0!important;border-radius:6px!important;font-size:20px!important;font-weight:700!important;box-shadow:0 3px 7px rgba(35,31,32,.45)!important}
+#translate-popup button.xl-go:active{filter:brightness(1.25);transform:translateY(1px)}
+#translate-popup button.xl-go+.xl-note{font-size:16px!important}
 /* ---- Google Translate Element: suppress injected banner/offset/tooltip ----
    The legacy widget (used when the browser has no on-device Translator API — which
    includes the wrapped Android app) injects a toolbar iframe at the top of the page and
@@ -7186,7 +7189,7 @@ function xlBuildPicker(){
   if(XL_IOS_WRAP&&xlIosBridge()){
     if(head)head.innerHTML='<svg class="gi gi-inl" aria-hidden="true"><use href="#gi-translate"/></svg> Translate';
     const b=document.createElement('button');
-    b.className='lang-option';b.style.textAlign='center';b.textContent='Translate this page';
+    b.className='lang-option xl-go';b.textContent='Translate this page';
     b.onclick=xlSafariHandoff;
     list.appendChild(b);
     const note=document.createElement('div');
