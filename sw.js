@@ -5,7 +5,7 @@
 // Bump CACHE when deploying updates (keep it in lockstep with the on-screen version stamp).
 
 const CACHE='twisted-v1052';   // 1.1.22 (report form names the AI service; steps to remove Twisted from an Apple Account); bump together with APP_VERSION in index.html
-const LOOK_CACHE='twisted-look-bb9fb9a728';   // the new look's own files: only on phones where it is switched on
+const LOOK_CACHE='twisted-look-c3ade441da';   // the new look's own files: only on phones where it is switched on
 const NAV_WAIT=250;
 const FONT_CACHE='twisted-fonts-v1';
 const LIB_CACHE='twisted-libs-v1';

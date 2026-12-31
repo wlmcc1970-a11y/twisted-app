@@ -335,3 +335,27 @@ var e0=LK.each;LK.each=function(){e0&&e0();where();var p=LK.page();if(p==='compa
 })();
 
 LK.start();LK.ok=true;
+
+/* 1.1.22: buttons answer the finger at once, and a firm or slightly rolling press still counts */
+(function(){
+  var D=document,SEL='.welcome-card,.nav-btn,.filter-pill,.faction-tab,.header-icon-btn,.hamburger-btn,.mobile-nav-item,.rules-nav-item,.draw-btn,.gen-btn,.lk-tile,.lk-b,button',
+      GO='.welcome-card:not([data-k=shop]),.nav-btn,.mobile-nav-item,.rules-nav-item,.faction-tab,#lk-bar button,.lk-shb';   // only buttons that open a page may be pressed for you: never a roll, a delete or a sign-in
+  var down=null,x=0,y=0,t0=0,sy=0,lastScroll=0,moved=false,clicked=0,wait=0,saved=null,savedAt=0;
+  function up(){if(down){var d=down;down=null;setTimeout(function(){d.classList.remove('tw-down')},110)}}
+  addEventListener('scroll',function(){lastScroll=Date.now();moved=true;up()},{passive:true,capture:true});
+  D.addEventListener('touchstart',function(e){
+    clearTimeout(wait);wait=0;saved=null;up();if(e.touches.length!==1)return;
+    var b=e.target.closest&&e.target.closest(SEL);if(!b||b.disabled)return;
+    var p=e.touches[0];x=p.clientX;y=p.clientY;t0=Date.now();sy=scrollY;moved=t0-lastScroll<120;clicked=0;
+    down=b;if(!moved)b.classList.add('tw-down')},{passive:true,capture:true});
+  D.addEventListener('touchmove',function(e){var p=e.touches[0];if(down&&(Math.abs(p.clientX-x)>14||Math.abs(p.clientY-y)>14)){moved=true;up()}},{passive:true,capture:true});
+  D.addEventListener('touchcancel',up,{passive:true,capture:true});
+  D.addEventListener('touchend',function(e){
+    var b=down;up();if(!b||moved||e.touches.length||Math.abs(scrollY-sy)>2)return;
+    var ms=Date.now()-t0;if(ms>1200||!b.matches(GO))return;
+    /* the phone normally sends the tap itself; only if it never arrives do we press the button */
+    wait=setTimeout(function(){wait=0;if(clicked||!b.isConnected||!b.offsetParent)return;saved=b;savedAt=Date.now();b.click()},380)},{passive:true,capture:true});
+  D.addEventListener('click',function(e){
+    if(!e.isTrusted)return;clicked=1;clearTimeout(wait);wait=0;
+    if(saved&&Date.now()-savedAt<700){saved=null;e.preventDefault();e.stopImmediatePropagation()}},true);
+})();

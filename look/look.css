@@ -1054,3 +1054,8 @@ main .pip.pip-any{background:radial-gradient(circle at 38% 34%,#fff6d8 0 12%,#e7
   .bldr-summary>div:first-child>div:first-child{flex:1 1 0;min-width:0}.bldr-summary>div:first-child{gap:10px}main input.bldr-name-input{width:100%!important;min-width:0!important}.bldr-pts{font-size:52px}
 }
 @media (min-width:760px){#whats-new{margin-left:auto!important;margin-right:auto!important}}
+
+/* 1.1.22: buttons answer the finger at once */
+button,a,select,label,[role=button],[onclick],.welcome-card,.nav-btn,.char-card,.glo-entry,.filter-pill{touch-action:manipulation}
+.tw-down{scale:.965;filter:brightness(.86)!important;transition:none!important;animation:none!important}
+@media (prefers-reduced-motion:reduce){.tw-down{scale:1}}
