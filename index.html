@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <style>:root{--fb-accent:#d4b84a;--fb-accent-ink:#1a140a}</style>
-<script>window.DIGIRUNE_FEEDBACK={app:'Twisted Companion',version:'1.1.30',endpoint:'https://digirune-feedback.will-6d6.workers.dev/report',siteKey:'0x4AAAAAAFW88K0K9FyRmEzA',fallbackEmail:'will@digirunestudios.com',aiNotice:'I understand my note may be read with help from an AI service (Anthropic).'};</script>
+<script>window.DIGIRUNE_FEEDBACK={app:'Twisted Companion',version:'1.1.32',endpoint:'https://digirune-feedback.will-6d6.workers.dev/report',siteKey:'0x4AAAAAAFW88K0K9FyRmEzA',fallbackEmail:'will@digirunestudios.com',aiNotice:'I understand my note may be read with help from an AI service (Anthropic).'};</script>
 <script src="digirune-feedback.js"></script>
 
 <script>
@@ -2227,7 +2227,7 @@ function cleanSave(k,v,def){
 // A saved name placed inside onclick="fn('...')"
 function jsAttr(s){return escapeHTML(String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/[\r\n\u2028\u2029]/g,' '));}
 let _saveWarned=0;
-function saveFailed(){if(Date.now()-_saveWarned<8000)return;_saveWarned=Date.now();setTimeout(()=>showToast('This phone is out of space, so your last change was not saved. Free up some space, then make it again.',9000),60);}
+function saveFailed(){if(Date.now()-_saveWarned<8000)return;_saveWarned=Date.now();setTimeout(()=>showToast('This device is out of space, so your last change was not saved. Free up some space, then make it again.',9000),60);}
 // ── UNDO FOR ONE-TAP WIPES ──
 // The old values wait in memory for 10 seconds. Undo writes them back the normal way, so sync carries them.
 const undoBar={keys:null,old:null,then:null,t:0};
@@ -2244,7 +2244,7 @@ function offerUndo(msg,old,then){
     try{Object.keys(o).forEach(k=>{if(o[k]===null)localStorage.removeItem(k);else localStorage.setItem(k,o[k]);});}
     catch{   // the phone is full: all of it or none of it, and Undo stays
       Object.keys(o).forEach(k=>localStorage.removeItem(k));Object.keys(now).forEach(k=>{try{if(now[k]!==null)localStorage.setItem(k,now[k]);}catch{}});
-      s.textContent='This phone is out of space. Free some up, then tap Undo again.';clearTimeout(undoBar.t);undoBar.t=setTimeout(hideUndo,120000);return;
+      s.textContent='This device is out of space. Free some up, then tap Undo again.';clearTimeout(undoBar.t);undoBar.t=setTimeout(hideUndo,120000);return;
     }
     hideUndo();if(f)f();if(window.__syncSoon)window.__syncSoon();showToast('Put back');
   };
@@ -2308,7 +2308,7 @@ const Store={
 };
 
 // ── APP VERSION (diagnostic) ─────────────────────────────
-const APP_VERSION='1.1.30';   // bump together with CACHE in sw.js (twisted-v1060 = 1.1.30)
+const APP_VERSION='1.1.32';   // bump together with CACHE in sw.js (twisted-v1062 = 1.1.32)
 
 // ── HTML ESCAPE HELPER (XSS guard for user-injected strings) ──
 function escapeHTML(s){
@@ -7191,7 +7191,7 @@ function xlBuildPicker(){
     list.appendChild(b);
     const note=document.createElement('div');
     note.className='xl-note';note.setAttribute('translate','no');
-    note.textContent='Opens in Safari, which translates it on your device. Tap “aA” in the Safari toolbar, choose Translate, then your language. Core game terms stay in English.';
+    note.textContent='Opens in Safari, which translates it on your device. In Safari, tap the Page Menu button in the address bar (it shows “aA” on older iOS), then tap Translate to your language. Core game terms stay in English.';
     list.appendChild(note);
     return;
   }
@@ -7432,7 +7432,7 @@ else document.addEventListener('DOMContentLoaded',xlRestore);
       b.onclick=function(){
         if(!window.confirm('Bring back this copy? What you have now is saved as a safety copy first, so you can switch back.'))return;
         var now=gatherLocal();
-        if(!keepCopy(now,'before bringing back',signedUid||baseUid())||!applyLocal(x.map,now,true)){setStatus('Your phone is out of space, so nothing was changed.');return;}
+        if(!keepCopy(now,'before bringing back',signedUid||baseUid())||!applyLocal(x.map,now,true)){setStatus('Your device is out of space, so nothing was changed.');return;}
         if(!signedUid&&baseUid()&&x.uid!==baseUid())markOwner(x.uid||'?');   // not the last account's saves: never sync them into it
         location.reload();
       };
@@ -7594,30 +7594,30 @@ else document.addEventListener('DOMContentLoaded',xlRestore);
         syncing=false;failed=0;
         if(!currentUser||currentUser.uid!==uid)return currentUser?syncNow():undefined;
         var now=gatherLocal();
-        if(meaning(now)!==meaning(L)||now.twisted_active_company!==L.twisted_active_company){again=false;if(other)return syncNow();if(res.lost.L&&!keepCopy(L,'this phone',owner())){setStatus('Your phone is out of space. Free some up, then open the app again to sync.');return;}writeBase(uid,L,line);return syncNow();}   // changed while we were syncing: go round again before touching this device
+        if(meaning(now)!==meaning(L)||now.twisted_active_company!==L.twisted_active_company){again=false;if(other)return syncNow();if(res.lost.L&&!keepCopy(L,'this phone',owner())){setStatus('Your device is out of space. Free some up, then open the app again to sync.');return;}writeBase(uid,L,line);return syncNow();}   // changed while we were syncing: go round again before touching this device
         var differs=meaning(res.map)!==meaning(L)||(damaged(L)&&!damaged(res.map));
         if(differs&&(inUse()||(held&&Date.now()-touched<10000))){
           /* What this device had is already in the cloud: remember that, so newer changes from elsewhere are not taken for a clash. */
           if(!other&&!startDamaged&&!damaged(L)&&(!res.lost.L||keepCopy(L,'this phone',owner())))writeBase(uid,L,line);
           whenFree();goodStatus();return;}
         if(differs){
-          if(res.lost.L&&!keepCopy(L,'this phone',owner())){setStatus('Your phone is out of space. Free some up, then open the app again to sync.');return;}
-          if(!applyLocal(res.map,L)){setStatus('Your phone is out of space. Free some up, then open the app again to sync.');return;}
+          if(res.lost.L&&!keepCopy(L,'this phone',owner())){setStatus('Your device is out of space. Free some up, then open the app again to sync.');return;}
+          if(!applyLocal(res.map,L)){setStatus('Your device is out of space. Free some up, then open the app again to sync.');return;}
         }
         var stray=other&&differs&&!owner();writeBase(uid,res.map,line);
-        if(differs){try{if(res.made&&res.made.length)localStorage.setItem('twistedsync.v1.note','Two of your devices had different versions of '+res.made[0]+'. We kept both. The second one ends in (copy).');else if(stray)localStorage.setItem('twistedsync.v1.note','This phone had other saves on it. They are kept in Menu, Sync, under Safety copies.');}catch(e){}
+        if(differs){try{if(res.made&&res.made.length)localStorage.setItem('twistedsync.v1.note','Two of your devices had different versions of '+res.made[0]+'. We kept both. The second one ends in (copy).');else if(stray)localStorage.setItem('twistedsync.v1.note','This device had other saves on it. They are kept in Menu, Sync, under Safety copies.');}catch(e){}
           if(other||window.__hurtNow||!window.savesChanged(L,gatherLocal())){location.reload();return;}   // someone else's saves, or a repair: start clean
           renderCopies();showNote(300);}
         goodStatus();if(again)return syncNow();
       }).catch(function(e){
         syncing=false;if(!currentUser||currentUser.uid!==uid){failed=0;return currentUser?syncNow():undefined;}
         if(e&&e.code==='ask-first'){
-          answer={uid:uid,add:window.confirm('This phone has Companies from another account. Copy them into this account too?\n\nOK: copy them.\nCancel: start fresh. The other Companies stay safe on this device.')};
+          answer={uid:uid,add:window.confirm('This device has Companies from another account. Copy them into this account too?\n\nOK: copy them.\nCancel: start fresh. The other Companies stay safe on this device.')};
           return syncNow();
         }
         failed++;
         if(e&&e.code==='bad-cloud-copy')setStatus('Your online copy could not be read, so syncing is paused. Your saves on this device are safe. Tap Report a problem below and we will help.');
-        else if(e&&e.code==='phone-full')setStatus('Your phone is out of space. Free some up, then open the app again to sync.');
+        else if(e&&e.code==='phone-full')setStatus('Your device is out of space. Free some up, then open the app again to sync.');
         else{setStatus('Saved on this device. It will sync when you have internet.');if(failed<4)setTimeout(syncNow,failed*15000);}
       });
     }
