@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <style>:root{--fb-accent:#d4b84a;--fb-accent-ink:#1a140a}</style>
-<script>window.DIGIRUNE_FEEDBACK={app:'Twisted Companion',version:'1.1.32',endpoint:'https://digirune-feedback.will-6d6.workers.dev/report',siteKey:'0x4AAAAAAFW88K0K9FyRmEzA',fallbackEmail:'will@digirunestudios.com',aiNotice:'I understand my note may be read with help from an AI service (Anthropic).'};</script>
+<script>window.DIGIRUNE_FEEDBACK={app:'Twisted Companion',version:'1.1.34',endpoint:'https://digirune-feedback.will-6d6.workers.dev/report',siteKey:'0x4AAAAAAFW88K0K9FyRmEzA',fallbackEmail:'will@digirunestudios.com',aiNotice:'I understand my note may be read with help from an AI service (Anthropic).'};</script>
 <script src="digirune-feedback.js"></script>
 
 <script>
@@ -2308,7 +2308,7 @@ const Store={
 };
 
 // ── APP VERSION (diagnostic) ─────────────────────────────
-const APP_VERSION='1.1.32';   // bump together with CACHE in sw.js (twisted-v1062 = 1.1.32)
+const APP_VERSION='1.1.34';   // bump together with CACHE in sw.js (twisted-v1064 = 1.1.34)
 
 // ── HTML ESCAPE HELPER (XSS guard for user-injected strings) ──
 function escapeHTML(s){
@@ -7191,7 +7191,7 @@ function xlBuildPicker(){
     list.appendChild(b);
     const note=document.createElement('div');
     note.className='xl-note';note.setAttribute('translate','no');
-    note.textContent='Opens in Safari, which translates it on your device. In Safari, tap the Page Menu button in the address bar (it shows “aA” on older iOS), then tap Translate to your language. Core game terms stay in English.';
+    note.textContent='Opens in Safari, which can translate it on your device. There, tap the button with lines beside the web address (“aA” on some older versions), then the Translate line. No Translate line? Add your language first in your device’s Settings app: General, then Language & Region. Core game terms stay in English.';
     list.appendChild(note);
     return;
   }
