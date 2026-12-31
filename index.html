@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <style>:root{--fb-accent:#d4b84a;--fb-accent-ink:#1a140a}</style>
-<script>window.DIGIRUNE_FEEDBACK={app:'Twisted Companion',version:'1.1.28',endpoint:'https://digirune-feedback.will-6d6.workers.dev/report',siteKey:'0x4AAAAAAFW88K0K9FyRmEzA',fallbackEmail:'will@digirunestudios.com',aiNotice:'I understand my note may be read with help from an AI service (Anthropic).'};</script>
+<script>window.DIGIRUNE_FEEDBACK={app:'Twisted Companion',version:'1.1.30',endpoint:'https://digirune-feedback.will-6d6.workers.dev/report',siteKey:'0x4AAAAAAFW88K0K9FyRmEzA',fallbackEmail:'will@digirunestudios.com',aiNotice:'I understand my note may be read with help from an AI service (Anthropic).'};</script>
 <script src="digirune-feedback.js"></script>
 
 <script>
@@ -395,7 +395,6 @@ main{position:relative;z-index:1;max-width:1400px;margin:0 auto;padding:1.35rem 
 .modal-overlay{display:none;position:fixed;inset:0;background:rgba(10,8,15,.85);z-index:1000;backdrop-filter:blur(4px);justify-content:center;align-items:center;padding:1rem;}
 .modal-overlay.open{display:flex;animation:fadeIn .2s ease;}
 /* ── COMBAT TRACKER ──────────────────────────────────────── */
-#combat-modal .modal-box{max-width:640px;max-height:92vh;overflow-y:auto;}
 .ct-header{position:relative;border-radius:10px;overflow:hidden;margin-bottom:1rem;}
 .ct-hero{height:130px;display:flex;align-items:center;justify-content:center;position:relative;}
 .ct-hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,6,18,.98) 30%,rgba(8,6,18,.5) 70%,transparent);}
@@ -1689,11 +1688,11 @@ header{
 }
 
 /* ---------- 44px targets, part 2: controls with inline styles or later in-page styles ---------- */
-main button,main select,main summary,.modal button,#combat-modal button,#combat-modal select,#search-overlay input,
+main button,main select,main summary,.modal button,#search-overlay input,
 #mobile-menu button,.gm-option,#translate-popup button,.lang-option,.stat-pill,main a[onclick]{min-height:45px!important}
 main a[onclick]{display:inline-flex;align-items:center}
-main button,.modal button,#combat-modal button{min-width:44px!important}
-main input:not([type=checkbox]):not([type=radio]):not([type=range]),#combat-modal input:not([type=checkbox]):not([type=range]),.modal input{min-height:44px!important}
+main button,.modal button{min-width:44px!important}
+main input:not([type=checkbox]):not([type=radio]):not([type=range]),.modal input{min-height:44px!important}
 .stat-pill{display:inline-flex!important;align-items:center}
 .spirit-entry{min-height:44px;display:flex;flex-direction:column;justify-content:center}
 .card-title[onclick]{min-height:44px;display:flex;flex-direction:row;align-items:center}
@@ -1704,10 +1703,10 @@ main input:not([type=checkbox]):not([type=radio]):not([type=range]),#combat-moda
 .pip::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%);border-radius:50%}
 .logo-twisted,.mobile-menu-header>span{position:relative}
 .logo-twisted::after,.mobile-menu-header>span::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;min-width:44px;transform:translateY(-50%)}
-main input[type=checkbox],#combat-modal input[type=checkbox],.modal input[type=checkbox]{
+main input[type=checkbox],.modal input[type=checkbox]{
   -webkit-appearance:none;appearance:none;width:44px;height:44px;margin:-12px -8px -12px -12px;flex:none;cursor:pointer;vertical-align:middle;border:0;border-radius:6px;
   background:linear-gradient(#1b2119,#1b2119) center/16px 16px no-repeat,linear-gradient(var(--brass),var(--brass)) center/20px 20px no-repeat}
-main input[type=checkbox]:checked,#combat-modal input[type=checkbox]:checked,.modal input[type=checkbox]:checked{
+main input[type=checkbox]:checked,.modal input[type=checkbox]:checked{
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10.5l4 4 8-9' fill='none' stroke='%231a140a' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px 20px no-repeat,linear-gradient(var(--brass-light),var(--brass-light)) center/20px 20px no-repeat}
 main input[type=checkbox]:focus-visible{outline:2px solid var(--brass-light);outline-offset:-8px}
 
@@ -1967,7 +1966,7 @@ main{padding-bottom:calc(5rem + env(safe-area-inset-bottom,0px))!important}
 <script>
 /* THE NEW LOOK FOR EVERYONE (1.1.19). Decided here, before anything is drawn. One phone-only word (it never syncs, and it is not a save):
    1 = new look   n = new customer: new look, files still being saved   w = customer from before: the earlier look until every file is on the phone
-   - = too old a phone for it   0 = was switched off by hand before 1.1.28; treated as w now   x:version = this phone could not draw it; tried again with the next version */
+   - = too old a phone for it   0 = was switched off by hand before 1.1.28; treated as w now   x:version = this device could not draw it; tried again with the next version */
 (function(){
   var K='twlook.v1',v='0',i;
   try{
@@ -2020,7 +2019,7 @@ main{padding-bottom:calc(5rem + env(safe-area-inset-bottom,0px))!important}
           </div>
         </div>
         <button id="translate-btn" translate="no" onclick="toggleTranslatePopup()" title="Translate" aria-label="Translate" class="header-icon-btn"><svg class="gi" aria-hidden="true"><use href="#gi-translate"/></svg><span class="hib-cap" translate="no" aria-hidden="true">Language</span></button>
-        <button id="pwa-install-btn" onclick="pwaInstall()" style="display:none;background:linear-gradient(135deg,rgba(212,184,74,.18),rgba(168,106,40,.18));border:1px solid var(--brass-dark);color:var(--brass-light);font-family:'Josefin Sans',sans-serif;font-size:.68rem;letter-spacing:.07em;padding:.3rem .52rem;border-radius:4px;cursor:pointer;align-items:center;gap:.3rem;white-space:nowrap;flex-shrink:0"><svg class="gi" aria-hidden="true"><use href="#gi-install"/></svg> Install</button>
+        
       </div>
     </div>
     <nav id="main-nav" role="navigation" aria-label="Main navigation">
@@ -2055,7 +2054,7 @@ main{padding-bottom:calc(5rem + env(safe-area-inset-bottom,0px))!important}
     <button id="sync-btn" type="button" style="display:none;width:100%;min-height:44px;padding:.6rem 1rem;font-family:'Josefin Sans',sans-serif;font-size:.85rem;font-weight:600;letter-spacing:.03em;color:#1a140a;background:linear-gradient(135deg,var(--brass-light,#e8d8a0),var(--brass,#d4b84a));border:none;border-radius:8px;cursor:pointer;">Sign in to sync</button>
     <button id="google-signin-btn" type="button" style="display:none;width:100%;min-height:44px;border-radius:8px;border:1px solid #747775;background:#fff;color:#1f1f1f;font-family:'Josefin Sans',sans-serif;font-size:.9rem;font-weight:600;cursor:pointer;align-items:center;justify-content:center;gap:.5rem;"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Sign in with Google</button>
     <button id="apple-signin-btn" type="button" style="display:none;width:100%;min-height:44px;margin-top:.5rem;border-radius:8px;border:1px solid #000;background:#000;color:#fff;font-family:'Josefin Sans',sans-serif;font-size:.9rem;font-weight:600;cursor:pointer;align-items:center;justify-content:center;gap:.5rem;"><svg width="15" height="18" viewBox="0 0 14 17" fill="currentColor" aria-hidden="true"><path d="M11.6 9c0-1.9 1.5-2.8 1.6-2.9-0.9-1.3-2.2-1.5-2.7-1.5-1.1-.1-2.2.7-2.8.7s-1.5-.7-2.4-.6c-1.2 0-2.4.7-3 1.8-1.3 2.2-.3 5.5.9 7.3.6.9 1.3 1.9 2.3 1.8.9 0 1.3-.6 2.4-.6s1.4.6 2.4.6 1.6-.9 2.2-1.8c.7-1 .9-2 1-2-.1 0-1.9-.7-1.9-2.9zM9.8 3.2c.5-.6.8-1.5.8-2.4-.7 0-1.6.5-2.1 1.1-.5.5-.9 1.4-.8 2.3.8.1 1.6-.4 2.1-1z"/></svg>Sign in with Apple</button>
-    <div id="sync-note" style="font-size:.95rem;line-height:1.45;color:#e8d8a0;margin-top:.6rem;">Optional. Signing in saves your Companies, battle notes, campaign and favourites online with DigiRune Studios, so they follow you to your other devices. Signing out leaves them on this phone. <a href="https://digirunestudios.com/privacy/" target="_blank" rel="noopener" style="color:var(--brass,#d4b84a);display:inline-block;padding:.5rem 0">Privacy Policy</a> &nbsp; <a href="https://digirunestudios.com/privacy/#data-deletion" target="_blank" rel="noopener" style="color:var(--brass,#d4b84a);display:inline-block;padding:.5rem 0">Deleting your data</a></div>
+    <div id="sync-note" style="font-size:.95rem;line-height:1.45;color:#e8d8a0;margin-top:.6rem;">Optional. Signing in saves your Companies, campaign and favourites online with DigiRune Studios, so they follow you to your other devices. Signing out leaves them on this device. <a href="https://digirunestudios.com/privacy/" target="_blank" rel="noopener" style="color:var(--brass,#d4b84a);display:inline-block;padding:.5rem 0">Privacy Policy</a> &nbsp; <a href="https://digirunestudios.com/privacy/#data-deletion" target="_blank" rel="noopener" style="color:var(--brass,#d4b84a);display:inline-block;padding:.5rem 0">Deleting your data</a></div>
     <button id="delete-account-btn" type="button" style="display:none;width:100%;min-height:44px;margin-top:.75rem;border-radius:8px;border:1px solid #a33;background:transparent;color:#e08a8a;font-family:'Josefin Sans',sans-serif;font-size:.82rem;cursor:pointer;">Delete account &amp; synced data</button>
     <p id="delete-account-note" style="display:none;font-size:.7rem;color:#9a8f7a;margin:.35rem 0 0;">Permanently deletes your synced cloud data and your sign-in account. Your on-device data stays unless you remove the app. This cannot be undone.</p>
     <div id="sync-copies" style="display:none;margin-top:.85rem;font-family:'Josefin Sans',sans-serif;color:var(--brass-light,#e8d8a0);"></div>
@@ -2094,13 +2093,7 @@ main{padding-bottom:calc(5rem + env(safe-area-inset-bottom,0px))!important}
 <button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">▲</button>
 <div id="toast"></div>
 
-<!-- COMBAT TRACKER MODAL -->
-<div class="modal-overlay" id="combat-modal" role="dialog" aria-modal="true" aria-label="Combat Tracker" onclick="if(event.target===this)closeCombatTracker()" style="z-index:1100">
-  <div style="background:linear-gradient(160deg,rgba(14,10,26,.98),rgba(20,14,8,.98));border:1px solid rgba(212,184,74,.3);border-radius:14px;padding:1.2rem;max-width:640px;width:100%;max-height:92vh;overflow-y:auto;position:relative;box-shadow:0 24px 70px rgba(0,0,0,.8)">
-    <button onclick="closeCombatTracker()" style="position:absolute;top:.75rem;right:.85rem;background:transparent;border:1px solid rgba(212,184,74,.25);color:var(--brass-dark);width:1.9rem;height:1.9rem;border-radius:50%;cursor:pointer;font-size:.9rem;z-index:10;transition:all .2s" onmouseover="this.style.borderColor='var(--brass)';this.style.color='var(--brass-light)'" onmouseout="this.style.borderColor='rgba(212,184,74,.25)';this.style.color='var(--brass-dark)'">✕</button>
-    <div id="ct-content"></div>
-  </div>
-</div>
+
 
 <div class="modal-overlay" id="char-modal" role="dialog" aria-modal="true" aria-label="Character Details" onclick="if(event.target===this)this.classList.remove('open')">
   <div class="modal">
@@ -2297,11 +2290,6 @@ function savesChanged(before,now){
       showCampaign();window._pnames=Store.get('camp_names',{a:'Company A',b:'Company B'});
       ['a','b'].forEach(x=>{const e=document.getElementById('pname-'+x);if(e)e.value=window._pnames[x];});
     }
-    if(any(/^ct_/)){   // the tracker keeps its fighters in memory: read them again, or old numbers would be saved back
-      Object.keys(CombatState._cache).forEach(n=>{if(keys.includes(CombatState._key(n))){delete CombatState._cache[n];delete CombatState._undo[n];}});
-      const m=document.getElementById('combat-modal'),e=m.classList.contains('open')&&m.querySelector('.ct-name'),n=e&&e.dataset.name;
-      if(n&&keys.includes(CombatState._key(n))){if(CombatState.get(n))document.getElementById('ct-content').innerHTML=window._ctBuilders[n]();else closeCombatTracker();}
-    }
     if(Math.abs(window.scrollY-y)>2)window.scrollTo(0,y);
     return true;
   }catch(e){return false;}
@@ -2320,7 +2308,7 @@ const Store={
 };
 
 // ── APP VERSION (diagnostic) ─────────────────────────────
-const APP_VERSION='1.1.28';   // bump together with CACHE in sw.js (twisted-v1058 = 1.1.28)
+const APP_VERSION='1.1.30';   // bump together with CACHE in sw.js (twisted-v1060 = 1.1.30)
 
 // ── HTML ESCAPE HELPER (XSS guard for user-injected strings) ──
 function escapeHTML(s){
@@ -2356,8 +2344,6 @@ const LAYERS=[   // from the bottom up
   {el:()=>document.getElementById('mobile-menu'),on:e=>e.classList.contains('open'),close:()=>toggleMobileMenu()},
   {el:()=>document.getElementById('search-overlay'),search:1,on:e=>e.style.display!=='none',close:e=>{_srArmed=false;e.style.display='none';}},
   {el:()=>document.getElementById('char-modal'),on:e=>e.classList.contains('open'),close:e=>e.classList.remove('open')},
-  {el:()=>document.getElementById('combat-modal'),on:e=>e.classList.contains('open'),close:()=>closeCombatTracker()},
-  {el:()=>document.getElementById('ct-cdmg-input'),on:()=>true,close:e=>e.closest('.modal-overlay').remove()},
   {el:()=>document.getElementById('term-tooltip'),on:()=>true,close:e=>e.remove()},
   {el:()=>document.querySelector('.archive-letter-modal'),on:()=>true,close:e=>e.remove()}
 ];
@@ -2389,7 +2375,7 @@ window.addEventListener('popstate',function(e){
 });
 document.addEventListener('DOMContentLoaded',()=>{
   const o=new MutationObserver(layersSoon);
-  ['gm-dropdown','translate-popup','mobile-menu','search-overlay','char-modal','combat-modal'].forEach(id=>{const e=document.getElementById(id);if(e)o.observe(e,{attributes:true,attributeFilter:['class','style']});});
+  ['gm-dropdown','translate-popup','mobile-menu','search-overlay','char-modal'].forEach(id=>{const e=document.getElementById(id);if(e)o.observe(e,{attributes:true,attributeFilter:['class','style']});});
   o.observe(document.body,{childList:true});
 });
 
@@ -2440,71 +2426,6 @@ window._delightsRoster=Store.get('delights_roster',[]);
     }
   }catch{}
 })();
-
-// ── CONSOLIDATED COMBAT STATE (#2) ───────────────────────
-const CombatState={
-  _cache:{},
-  _undo:{},
-  _key(name){return'ct_'+name.replace(/[^a-z0-9]/gi,'_');},
-  get(name){
-    if(this._cache[name])return this._cache[name];
-    const s=Store.get(this._key(name),null);
-    if(s){this._cache[name]=s;return s;}
-    return null;
-  },
-  init(name,maxLife){
-    const s={life:maxLife,conds:[],notes:'',actions:0,round:1,maint:[],oppEnemy:4,oppStat:null};
-    this._cache[name]=s;
-    this._undo[name]=[];
-    Store.set(this._key(name),s);
-    return s;
-  },
-  getOrInit(name,maxLife){return this.get(name)||this.init(name,maxLife);},
-  _save(name){Store.set(this._key(name),this._cache[name]);},
-  _pushUndo(name,field,oldVal){
-    if(!this._undo[name])this._undo[name]=[];
-    this._undo[name].push({field,val:JSON.parse(JSON.stringify(oldVal)),ts:Date.now()});
-    if(this._undo[name].length>15)this._undo[name].shift();
-  },
-  canUndo(name){return(this._undo[name]||[]).length>0;},
-  undo(name){
-    const stack=this._undo[name];
-    if(!stack||!stack.length)return null;
-    const entry=stack.pop();
-    const s=this._cache[name];
-    if(s){s[entry.field]=entry.val;this._save(name);}
-    return entry.field;
-  },
-  setField(name,field,val,undoable=true){
-    const s=this.get(name);
-    if(!s)return;
-    if(undoable)this._pushUndo(name,field,s[field]);
-    s[field]=val;
-    this._save(name);
-  },
-  reset(name,maxLife){
-    this._cache[name]={life:maxLife,conds:[],notes:'',actions:0,round:this._cache[name]?.round||1,maint:[],oppEnemy:this._cache[name]?.oppEnemy||4,oppStat:this._cache[name]?.oppStat||null};
-    this._undo[name]=[];
-    this._save(name);
-  },
-  migrate(name,maxLife){
-    const oldKey=(n,f)=>'ct_'+n.replace(/[^a-z0-9]/gi,'_')+'_'+f;
-    const existing=this.get(name);
-    if(existing)return existing;
-    const life=Store.get(oldKey(name,'life'),maxLife);
-    const conds=Store.get(oldKey(name,'conds'),[]);
-    const notes=Store.get(oldKey(name,'notes'),'');
-    const actions=Store.get(oldKey(name,'actions'),0);
-    const round=Store.get(oldKey(name,'round'),1);
-    const maint=Store.get(oldKey(name,'maint'),[]);
-    const s={life,conds,notes,actions,round,maint,oppEnemy:4,oppStat:null};
-    this._cache[name]=s;
-    this._undo[name]=[];
-    this._save(name);
-    ['life','conds','notes','actions','round','maint'].forEach(f=>Store.del(oldKey(name,f)));
-    return s;
-  }
-};
 
 // ── GAME MODE TOGGLE (#4) ────────────────────────────────
 function toggleGmDropdown(){
@@ -2710,7 +2631,7 @@ function eeSigilHTML(key,inlineStyle){
   <div style="display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center;align-items:center;margin-top:1.5rem">
     <button onclick="toggleSearch()" style="background:linear-gradient(135deg,rgba(212,184,74,.1),rgba(168,106,40,.08));border:1px solid rgba(212,184,74,.35);color:var(--brass-light);font-family:'Josefin Sans',sans-serif;font-size:.75rem;letter-spacing:.1em;padding:.6rem 1.35rem;border-radius:6px;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:.5rem" onmouseover="this.style.borderColor='var(--brass)'" onmouseout="this.style.borderColor='rgba(212,184,74,.35)'"><svg class="welcome-cta-icon" aria-hidden="true"><use href="#gi-search"/></svg> Search Everything <kbd class="kbd-hint" style="background:rgba(212,184,74,.1);border:1px solid rgba(212,184,74,.2);border-radius:3px;padding:.05rem .4rem;font-size:.68rem;font-family:monospace">⌘K</kbd></button>
     <div id="welcome-install" style="display:none">
-      <button onclick="pwaInstall()" style="background:linear-gradient(135deg,rgba(212,184,74,.15),rgba(168,106,40,.15));border:1px solid var(--brass);color:var(--brass-light);font-family:'Josefin Sans',sans-serif;font-size:.75rem;letter-spacing:.1em;padding:.6rem 1.35rem;border-radius:6px;cursor:pointer;transition:all .2s" onmouseover="this.style.borderColor='var(--brass-light)'" onmouseout="this.style.borderColor='var(--brass)'"><svg class="welcome-cta-icon" aria-hidden="true"><use href="#gi-install"/></svg> Add to Home Screen</button>
+      
     </div>
   </div>
   <div style="text-align:center;margin-top:2rem;padding-top:1rem;border-top:1px solid rgba(212,184,74,.1)">
@@ -6177,8 +6098,6 @@ function toggleSearch(){
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){
     if(document.getElementById('search-overlay').style.display!=='none')toggleSearch();
-    const cm=document.getElementById('combat-modal');
-    if(cm&&cm.classList.contains('open'))closeCombatTracker();
   }
   if((e.metaKey||e.ctrlKey)&&e.key==='k'){e.preventDefault();toggleSearch();}
 });
@@ -6662,520 +6581,6 @@ function matchScore(q,fields){
   return score;
 }
 
-// ── COMBAT TRACKER ────────────────────────────────────────────────────────
-function closeCombatTracker(){
-  document.getElementById('combat-modal').classList.remove('open');
-}
-
-function ctKey(name,field){return'ct_'+name.replace(/[^a-z0-9]/gi,'_')+'_'+field;}
-
-function openCombatTracker(name){
-  const charData=Object.values(CHARS).flat().find(x=>x.name===name);
-  if(!charData){showToast('Character not found');return;}
-  const faction=getFaction(name);
-  const crest=getCharCrest(name,charData.role,faction);
-  const pal=FACTION_PALETTES[faction]||FACTION_PALETTES.default;
-  const maxLife=parseInt(String(charData.stats['LIFE']||0).split('/')[0])||1;
-  const woundedAt=RED_BOXES[name]||0;
-
-  const CONDITIONS=['Stunned','Prone','Bleed','Entangled','Pinned','Dominated','On Fire','Poisoned'];
-  const statKeys=['SPD','STR','FIN','CC ATT','RNG ATT','CC DEF','RNG DEF','ARM','ALC','LIFE'];   // same order as the list card (walkthrough 2026-10-03)
-  const activeStats=statKeys.filter(k=>charData.stats[k]!==undefined);
-  const sKey=name.replace(/[^a-z0-9]/gi,'_');
-  const nameEsc=name.replace(/'/g,"\\'");
-
-  const state=CombatState.getOrInit(name,maxLife);
-
-  const COND_PENALTIES={
-    'Prone':{'CC ATT':-2,'CC DEF':-2},
-    'Entangled':{'CC ATT':-2,'CC DEF':-2},
-    'Pinned':{},'Dominated':{},'Stunned':{},'Bleed':{},
-    'On Fire':{'FIN':-2},
-    'Poisoned':{'STR':-2,'FIN':-2},
-  };
-
-  function lifeState(lv){
-    if(lv<=0)return'ooa';
-    if(lv<=woundedAt)return'wounded';
-    return'ok';
-  }
-
-  function getEffectivePenalties(st,curConds){
-    const pen={};
-    if(st==='wounded'||st==='ooa'){
-      ['SPD','STR','FIN','CC ATT','CC DEF','RNG ATT','RNG DEF','ALC'].forEach(k=>{pen[k]=(pen[k]||0)-2;});
-    }
-    curConds.forEach(cond=>{
-      const cp=COND_PENALTIES[cond]||{};
-      Object.entries(cp).forEach(([stat,val])=>{pen[stat]=(pen[stat]||0)+val;});
-    });
-    return pen;
-  }
-
-  function getEffStat(k,pen){
-    const raw=charData.stats[k];
-    if(raw===undefined)return{html:'',eff:0};
-    const baseNum=parseInt(String(raw).split('/')[0])||0;
-    const penalty=pen[k];
-    if(penalty===undefined)return{html:`<span class="ct-stat-val">${raw}</span>`,eff:baseNum};
-    const adj=baseNum+penalty;
-    return{html:`<span class="ct-stat-val debuffed" title="${k}: ${baseNum} (${penalty>0?'+':''}${penalty})">${adj}</span>`,eff:adj};
-  }
-
-  function getPenaltyNote(st,curConds){
-    const parts=[];
-    if(st==='wounded') parts.push('Wounded −2 all');
-    if(st==='ooa') parts.push('Out of Action');
-    curConds.forEach(cond=>{
-      const cp=COND_PENALTIES[cond]||{};
-      if(Object.keys(cp).length>0){
-        parts.push(cond+': '+Object.entries(cp).map(([s,v])=>s+' '+v).join(', '));
-      }
-    });
-    return parts.length?`<div style="font-family:'Josefin Sans',sans-serif;font-size:.68rem;color:var(--rust-light);margin-top:.35rem;line-height:1.5">${parts.join(' · ')}</div>`:'';
-  }
-
-  function parseWeapons(){
-    const raw=charData.weapons||'';
-    if(!raw) return[];
-    return raw.split('·').map(w=>w.trim()).filter(Boolean).map(w=>{
-      const m=w.match(/^(.+?)\s+(D\d+[^(]*?)\s*(?:\(([^)]+)\))?$/);
-      if(m) return{name:m[1].trim(),dmg:m[2].trim(),tags:(m[3]||'').split(',').map(t=>t.trim()).filter(Boolean)};
-      return{name:w,dmg:'',tags:[]};
-    });
-  }
-  const weapons=parseWeapons();
-  const dangerTags=['Bleed','Penetrating','Stun','Pain','Poison','Fire','Razor Sharp','Explosive','Tornado','Sever'];
-  const specialTags=['Ethereal','Slow','Free','Ranged','Time','Arc','Piercing','AoE','Blast'];
-
-  function getMaintItems(st,curConds){
-    const items=[{id:'activation',label:'Reset Action pips: new Activation begins'}];
-    if(curConds.includes('Bleed')) items.push({id:'bleed',label:'Bleed: lose D4 Life · Diff 12 FIN to clear'});
-    if(curConds.includes('On Fire')) items.push({id:'onfire',label:'On Fire: lose D4 Life · Diff 12 FIN to extinguish'});
-    if(curConds.includes('Stunned')) items.push({id:'stun',label:'Stunned clears at end of Maintenance'});
-    if(st==='wounded') items.push({id:'wound_note',label:'Wounded: all stats −2 (except Life & ARM)'});
-    if(charData.abilities&&charData.abilities.some(a=>/regen/i.test(a)))
-      items.push({id:'regen',label:'Regeneration: recover D4 Life during Maintenance'});
-    items.push({id:'essence',label:'Recover Essences (if Alchemancer)'});
-    items.push({id:'favour',label:'Check Favour of The Engine'});
-    return items;
-  }
-
-  // ── SURGICAL DOM UPDATES (#1, #10) ─────────────────────
-  function updateLifeSection(){
-    const s=CombatState.get(name);
-    const currentLife=s.life;
-    const st=lifeState(currentLife);
-    const pct=Math.max(0,Math.min(100,(currentLife/maxLife)*100));
-    const barClass=st==='ooa'?'critical':st==='wounded'?'wounded':'healthy';
-    const stateLabel=st==='ooa'?'Out of Action':st==='wounded'?'Wounded':'Active';
-    const numEl=document.getElementById('ct-life-num-'+sKey);
-    const barEl=document.getElementById('ct-life-bar-'+sKey);
-    const badgeEl=document.getElementById('ct-state-badge-'+sKey);
-    if(numEl)numEl.textContent=currentLife;
-    if(barEl){barEl.className='ct-bar-fill '+barClass;barEl.style.width=pct+'%';}
-    if(badgeEl){badgeEl.className='ct-state-badge '+st;badgeEl.textContent=stateLabel;}
-    updateStatsSection();
-    updateUndoBtn();
-  }
-
-  function updateStatsSection(){
-    const s=CombatState.get(name);
-    const st=lifeState(s.life);
-    const pen=getEffectivePenalties(st,s.conds);
-    activeStats.forEach(k=>{
-      const cell=document.getElementById('ct-statcell-'+sKey+'-'+k.replace(/\s/g,'_'));
-      if(cell){cell.innerHTML=getEffStat(k,pen).html;}
-    });
-    const penEl=document.getElementById('ct-pen-note-'+sKey);
-    if(penEl)penEl.innerHTML=getPenaltyNote(st,s.conds);
-    updateOppStatOptions();
-  }
-
-  function updateOppStatOptions(){
-    const s=CombatState.get(name);
-    const st=lifeState(s.life);
-    const pen=getEffectivePenalties(st,s.conds);
-    const sel=document.getElementById('ct-opp-stat-'+sKey);
-    if(!sel)return;
-    activeStats.filter(k=>k!=='LIFE'&&k!=='ARM').forEach(k=>{
-      const opt=[...sel.options].find(o=>o.dataset.stat===k);
-      if(opt){
-        const base=parseInt(String(charData.stats[k]||0).split('/')[0])||0;
-        const p=pen[k];
-        const eff=typeof p==='number'?base+p:base;
-        opt.value=eff;
-        opt.textContent=k+' ('+eff+')';
-      }
-    });
-    const valEl=document.getElementById('ct-opp-val-'+sKey);
-    if(valEl)valEl.textContent=sel.value;
-  }
-
-  function updateCondsSection(){
-    const s=CombatState.get(name);
-    CONDITIONS.forEach(cond=>{
-      const el=document.getElementById('ctc-'+sKey+'-'+cond.replace(/\s/g,'_'));
-      if(el)el.classList.toggle('active',s.conds.includes(cond));
-    });
-    updateStatsSection();
-    updateUndoBtn();
-  }
-
-  function updateActionsSection(){
-    const s=CombatState.get(name);
-    [0,1].forEach(i=>{
-      const pip=document.getElementById('ct-apip-'+sKey+'-'+i);
-      if(pip)pip.classList.toggle('used',i<s.actions);
-    });
-    const lbl=document.getElementById('ct-act-lbl-'+sKey);
-    if(lbl)lbl.innerHTML='<svg class="gi gi-inl" aria-hidden="true"><use href="#gi-abilities"/></svg> Actions ('+(2-s.actions)+' left)';
-    updateUndoBtn();
-  }
-
-  function updateUndoBtn(){
-    const btn=document.getElementById('ct-undo-'+sKey);
-    if(btn)btn.disabled=!CombatState.canUndo(name);
-  }
-
-  function buildContent(){
-    const s=CombatState.get(name);
-    const currentLife=s.life;const curConds=s.conds;const curNotes=s.notes;
-    const curActions=s.actions;const curRound=s.round;const curMaint=s.maint;
-    const st=lifeState(currentLife);
-    const pct=Math.max(0,Math.min(100,(currentLife/maxLife)*100));
-    const barClass=st==='ooa'?'critical':st==='wounded'?'wounded':'healthy';
-    const stateLabel=st==='ooa'?'Out of Action':st==='wounded'?'Wounded':'Active';
-    const pen=getEffectivePenalties(st,curConds);
-    const firstAtkStat=s.oppStat||activeStats.find(k=>k==='CC ATT'||k==='RNG ATT'||k==='FIN')||activeStats[0]||'SPD';
-    const firstAtkBase=parseInt(String(charData.stats[firstAtkStat]||0).split('/')[0])||0;
-    const firstAtkPen=pen[firstAtkStat];
-    const firstAtkEff=typeof firstAtkPen==='number'?firstAtkBase+firstAtkPen:firstAtkBase;
-    const oppEnemy=s.oppEnemy||4;
-    const maintItems=getMaintItems(st,curConds);
-
-    return `
-    <div class="ct-header">
-      <div class="ct-hero" style="background:${crest.bg||'linear-gradient(135deg,rgba(26,18,8,.95),rgba(10,6,20,.98))'}">
-        <div style="position:absolute;inset:0"></div>
-        <div style="position:relative;transform:scale(1.3);filter:drop-shadow(0 4px 12px rgba(0,0,0,.6))">${crest.svg||''}</div>
-        <div class="ct-hero-overlay"></div>
-        <div class="ct-title-row">
-          <div><div class="ct-name" data-name="${name}">${name}</div><div class="ct-role">${charData.role} · ${faction}</div></div>
-          <div style="text-align:right"><div class="ct-pts">${charData.pts}</div><div style="font-family:'Josefin Sans',sans-serif;font-size:.65rem;color:${pal.rim||'var(--brass)'};letter-spacing:.1em">PTS</div></div>
-        </div>
-      </div>
-    </div>
-
-    <div style="display:flex;justify-content:flex-end;margin-bottom:.5rem;gap:.4rem">
-      <button class="ct-undo-btn" id="ct-undo-${sKey}" onclick="ctUndo('${nameEsc}',${maxLife})" ${CombatState.canUndo(name)?'':'disabled'} aria-label="Undo last action">↩ Undo</button>
-    </div>
-
-    <div class="ct-section" style="padding:.7rem 1rem">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;align-items:start">
-        <div>
-          <div class="ct-section-title" style="margin-bottom:.5rem"><svg class="ig" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96a7.03 7.03 0 0 0-1.62-.94l-.36-2.54A.484.484 0 0 0 13.9 2h-3.84a.48.48 0 0 0-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.07.63-.07.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.47.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 0 0-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg> Round</div>
-          <div class="ct-round-row">
-            <button class="ct-round-btn" onclick="ctAdjRound('${nameEsc}',-1)" aria-label="Previous round">−</button>
-            <div class="ct-round-num" id="ctr-${sKey}">${curRound}</div>
-            <button class="ct-round-btn" onclick="ctAdjRound('${nameEsc}',1)" aria-label="Next round">+</button>
-          </div>
-        </div>
-        <div>
-          <div class="ct-section-title" style="margin-bottom:.5rem" id="ct-act-lbl-${sKey}"><svg class="gi gi-inl" aria-hidden="true"><use href="#gi-abilities"/></svg> Actions (${2-curActions} left)</div>
-          <div class="ct-actions-row">
-            ${[0,1].map(i=>`<div class="ct-action-pip${i<curActions?' used':''}" id="ct-apip-${sKey}-${i}" onclick="ctToggleAction('${nameEsc}',${i})" role="checkbox" aria-checked="${i<curActions}" aria-label="Action ${i+1}"><div class="pip-inner"></div></div>`).join('')}
-          </div>
-          <div style="font-family:'Josefin Sans',sans-serif;font-size:.68rem;text-align:center;color:var(--brass-dark);margin-top:.28rem">tap pip to use/restore</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="ct-section">
-      <div class="ct-section-title"><svg class="gi gi-ct-header" aria-hidden="true"><use href="#gi-heart-plus"/></svg>Life Tracker</div>
-      <div class="ct-life-display">
-        <div style="text-align:center;min-width:3.5rem">
-          <div class="ct-life-num" id="ct-life-num-${sKey}">${currentLife}</div>
-          <div class="ct-life-max">/ ${maxLife}</div>
-        </div>
-        <div class="ct-life-bar-wrap">
-          <div style="display:flex;justify-content:space-between;font-family:'Josefin Sans',sans-serif;font-size:.68rem;color:var(--brass);margin-bottom:.3rem">
-            <span>LIFE POINTS</span><span style="color:var(--rust-light)">${woundedAt?'Wounded ≤ '+woundedAt:'No Wounded state'}</span>
-          </div>
-          <div class="ct-bar" style="position:relative;overflow:visible">
-            <div class="ct-bar-fill ${barClass}" id="ct-life-bar-${sKey}" style="width:${pct}%"></div>
-            <div style="position:absolute;left:${(woundedAt/maxLife)*100}%;top:-2px;height:18px;width:2px;background:rgba(231,76,60,.75)"></div>
-          </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:.35rem">
-            <span style="font-family:'Josefin Sans',sans-serif;font-size:.68rem;color:var(--rust-light)">0</span>
-            <span class="ct-state-badge ${st}" id="ct-state-badge-${sKey}">${stateLabel}</span>
-            <span style="font-family:'Josefin Sans',sans-serif;font-size:.68rem;color:#6BCFA8">${maxLife}</span>
-          </div>
-        </div>
-      </div>
-      <div class="ct-stepper">
-        <button class="ct-step-btn minus" onclick="ctStepLife('${nameEsc}',-1,${maxLife})" aria-label="Decrease life">−</button>
-        <div class="ct-step-center">
-          <select class="ct-step-select" id="ct-step-sel-${sKey}" aria-label="Damage amount">
-            <option value="1">1</option><option value="2">2</option><option value="3">3</option>
-            <option value="4">4</option><option value="5">5</option><option value="6">6</option>
-            <option value="8">8</option><option value="10">10</option>
-          </select>
-          <div class="ct-step-lbl">amount</div>
-        </div>
-        <button class="ct-step-btn plus" onclick="ctStepLife('${nameEsc}',1,${maxLife})" aria-label="Increase life">+</button>
-      </div>
-      <div style="display:flex;gap:.4rem;justify-content:center;margin-top:.4rem">
-        <button class="ct-custom-btn" onclick="ctCustomDmg('${nameEsc}',${maxLife})">Custom ±</button>
-      </div>
-    </div>
-
-    <div class="ct-section">
-      <div class="ct-section-title"><svg class="gi gi-inl" aria-hidden="true"><use href="#gi-bar-chart"/></svg> Characteristics</div>
-      <div class="ct-stats">${activeStats.map(k=>`<div class="ct-stat"><span class="ct-stat-lbl">${k}</span><span id="ct-statcell-${sKey}-${k.replace(/\s/g,'_')}">${getEffStat(k,pen).html}</span></div>`).join('')}</div>
-      <div id="ct-pen-note-${sKey}">${getPenaltyNote(st,curConds)}</div>
-    </div>
-
-    <div class="ct-section">
-      <div class="ct-section-title"><svg class="gi gi-ct-header" aria-hidden="true"><use href="#gi-death-skull"/></svg>Conditions <span style="font-family:'Josefin Sans',sans-serif;font-size:.68rem;color:var(--brass-dark)">(tap to apply · updates stats above)</span></div>
-      <div class="ct-cond-grid">${CONDITIONS.map(cond=>{
-        const active=curConds.includes(cond);
-        return `<div class="ct-cond${active?' active':''}" id="ctc-${sKey}-${cond.replace(/\s/g,'_')}" onclick="ctToggleCond('${nameEsc}','${cond}')" role="checkbox" aria-checked="${active}" aria-label="${cond} condition"><div class="ct-cond-dot"></div><span class="ct-cond-name">${cond}</span></div>`;
-      }).join('')}</div>
-    </div>
-
-    <div class="ct-section">
-      <div class="ct-section-title"><svg class="gi gi-inl" aria-hidden="true"><use href="#gi-dice"/></svg> Dice Roller</div>
-      <div class="ct-dice-row" style="margin-bottom:.5rem">
-        ${['D4','D6','D8','D10','D12','D20'].map(d=>`<button class="ct-die-btn" onclick="ctRollDie('${d}','${sKey}')" aria-label="Roll ${d}">${d}</button>`).join('')}
-      </div>
-      <div class="ct-roll-result" id="ct-roll-${sKey}" aria-live="polite">–</div>
-      <div class="ct-roll-detail" id="ct-roll-det-${sKey}"></div>
-      <div style="border-top:1px solid rgba(212,184,74,.1);padding-top:.65rem;margin-top:.6rem">
-        <div style="font-family:'Josefin Sans',sans-serif;font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;color:var(--brass-dark);margin-bottom:.45rem;text-align:center">Opposed D20 Roll</div>
-        <div class="ct-opp-grid">
-          <div class="ct-opp-side">
-            <select id="ct-opp-stat-${sKey}" onchange="ctSaveOppStat('${nameEsc}',this)" style="background:rgba(26,18,8,.8);border:1px solid rgba(212,184,74,.25);color:var(--brass-light);font-family:'Josefin Sans',sans-serif;font-size:.72rem;padding:.25rem .35rem;border-radius:5px;width:100%;outline:none;margin-bottom:.25rem" aria-label="Your stat for opposed roll">
-              ${activeStats.filter(k=>k!=='LIFE'&&k!=='ARM').map(k=>{
-                const raw=charData.stats[k]||0;const base=parseInt(String(raw).split('/')[0])||0;
-                const p=pen[k];const eff=typeof p==='number'?base+p:base;
-                return`<option value="${eff}" data-stat="${k}"${k===firstAtkStat?' selected':''}>${k} (${eff})</option>`;
-              }).join('')}
-            </select>
-            <div class="ct-opp-stat-val" id="ct-opp-val-${sKey}">${firstAtkEff}</div>
-            <div class="ct-opp-die" id="ct-opp-die-${sKey}">–</div>
-            <div class="ct-opp-total" id="ct-opp-tot-${sKey}"></div>
-          </div>
-          <div class="ct-vs-div">VS</div>
-          <div class="ct-opp-side">
-            <div style="font-family:'Josefin Sans',sans-serif;font-size:.6rem;color:var(--brass-dark);margin-bottom:.25rem">Enemy stat</div>
-            <input type="number" id="ct-opp-enemy-${sKey}" value="${oppEnemy}" min="0" max="20" onchange="ctSaveOppEnemy('${nameEsc}',this)" style="background:rgba(26,18,8,.8);border:1px solid rgba(212,184,74,.25);color:var(--parchment);font-family:'Josefin Sans',sans-serif;font-size:.85rem;padding:.22rem;border-radius:5px;width:100%;outline:none;text-align:center;margin-bottom:.25rem" aria-label="Enemy stat value">
-            <div class="ct-opp-die" id="ct-opp-enemy-die-${sKey}">–</div>
-            <div class="ct-opp-total" id="ct-opp-enemy-tot-${sKey}"></div>
-          </div>
-        </div>
-        <button class="ct-opp-roll-btn" onclick="ctOppRoll('${sKey}')"><svg class="gi gi-inl" aria-hidden="true"><use href="#gi-crossed-swords"/></svg> Roll Opposed D20</button>
-      </div>
-    </div>
-
-    <div class="ct-section">
-      <div class="ct-section-title"><svg class="gi gi-inl" aria-hidden="true"><use href="#gi-crossed-swords"/></svg> Weapons</div>
-      ${weapons.length?weapons.map(w=>`<div class="ct-weapon-card">
-        <div class="ct-weapon-header"><span class="ct-weapon-name">${w.name}</span>${w.dmg?`<span class="ct-weapon-dmg">${w.dmg}</span>`:''}</div>
-        ${w.tags.length?`<div class="ct-weapon-tags">${w.tags.map(t=>`<span class="ct-wtag${dangerTags.includes(t)?' danger':specialTags.includes(t)?' special':''}">${t}</span>`).join('')}</div>`:''}
-      </div>`).join(''):`<div style="font-family:'IM Fell English',serif;font-size:.88rem;color:var(--brass-dark)">${charData.weapons||'–'}</div>`}
-    </div>
-
-    <div class="ct-section">
-      <div class="ct-section-title"><svg class="gi gi-inl" aria-hidden="true"><use href="#gi-abilities"/></svg> Abilities <span style="font-family:'Josefin Sans',sans-serif;font-size:.68rem;color:var(--brass-dark)">(tap to expand)</span></div>
-      ${(charData.abilities||[]).map(aName=>{
-        const aDef=ABILITIES?ABILITIES.find(x=>x.n===aName):null;
-        return`<div class="ct-ability" onclick="this.classList.toggle('expanded')"><div class="ct-ability-header"><span class="ct-ability-name">${aName}</span>${aDef?`<span class="ct-ability-type">${aDef.t}</span>`:''}</div><div class="ct-ability-desc">${aDef?aDef.d:'See abilities glossary.'}</div></div>`;
-      }).join('')}
-    </div>
-
-    ${charData.schools?`<div class="ct-section">
-      <div class="ct-section-title"><svg class="gi gi-inl" aria-hidden="true"><use href="#gi-alchemancy"/></svg> Alchemancy Schools</div>
-      <div style="margin-bottom:.65rem">${charData.schools.map(s=>`<button class="ct-school-btn" onclick="ctToggleSchool('${nameEsc}','${s}',this)"><svg class="gi gi-inl" aria-hidden="true"><use href="#gi-alchemancy"/></svg> ${s}</button>`).join('')}</div>
-      <div id="ct-invocs-${sKey}" style="font-family:'IM Fell English',serif;font-size:.85rem;color:var(--brass-dark);text-align:center;padding:.5rem">Tap a school to see its invocations</div>
-    </div>`:''}
-
-    <div class="ct-section" id="ct-maint-section-${sKey}">
-      <div class="ct-section-title"><svg class="gi gi-ct-header" aria-hidden="true"><use href="#gi-spanner"/></svg>Maintenance Checklist</div>
-      ${maintItems.map(item=>{
-        const done=curMaint.includes(item.id);
-        return`<div class="ct-maint-item${done?' done':''}" id="ctm-${sKey}-${item.id}" onclick="ctToggleMaint('${nameEsc}','${item.id}')"><div class="ct-maint-check">${done?'✓':''}</div><div class="ct-maint-text">${item.label}</div></div>`;
-      }).join('')}
-      <button onclick="ctClearMaint('${nameEsc}')" style="background:transparent;border:1px solid rgba(212,184,74,.18);color:var(--brass-dark);font-family:'Josefin Sans',sans-serif;font-size:.68rem;padding:.22rem .6rem;border-radius:4px;cursor:pointer;margin-top:.3rem;transition:all .2s">↺ Reset checklist</button>
-    </div>
-
-    <div class="ct-section">
-      <div class="ct-section-title"><svg class="gi gi-ct-header" aria-hidden="true"><use href="#gi-quill-ink"/></svg>Battle Notes</div>
-      <textarea class="ct-notes" placeholder="Objectives, enemy conditions, VP scored, special orders…" oninput="ctSaveNotes('${nameEsc}',this.value)" aria-label="Battle notes">${escapeHTML(curNotes)}</textarea>
-    </div>
-
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:.75rem;gap:.5rem;flex-wrap:wrap">
-      <button class="ct-reset-btn" onclick="ctReset('${nameEsc}',${maxLife})">↺ Reset All</button>
-      <button onclick="openChar('${nameEsc}');closeCombatTracker()" style="background:rgba(212,184,74,.1);border:1px solid rgba(212,184,74,.3);color:var(--brass-light);font-family:'Josefin Sans',sans-serif;font-size:.72rem;padding:.38rem .85rem;border-radius:5px;cursor:pointer;transition:all .2s"><svg class="gi gi-inl" aria-hidden="true"><use href="#gi-characters"/></svg> Full Character Card</button>
-    </div>
-    `;
-  }
-
-  window._ctUpdaters=window._ctUpdaters||{};
-  window._ctUpdaters[name]={updateLifeSection,updateCondsSection,updateActionsSection,updateStatsSection,updateUndoBtn};
-  window._ctBuilders=window._ctBuilders||{};
-  window._ctBuilders[name]=buildContent;
-  document.getElementById('ct-content').innerHTML=buildContent();
-  document.getElementById('combat-modal').classList.add('open');
-}
-
-function ctAdjLife(name,delta,max){
-  const s=CombatState.get(name);if(!s)return;
-  CombatState.setField(name,'life',Math.max(0,Math.min(max,s.life+delta)));
-  if(window._ctUpdaters&&window._ctUpdaters[name])window._ctUpdaters[name].updateLifeSection();
-}
-function ctStepLife(name,dir,max){
-  const sKey=name.replace(/[^a-z0-9]/gi,'_');
-  const sel=document.getElementById('ct-step-sel-'+sKey);
-  ctAdjLife(name,dir*(sel?parseInt(sel.value)||1:1),max);
-}
-function ctAdjRound(name,delta){
-  const s=CombatState.get(name);if(!s)return;
-  const next=Math.max(1,s.round+delta);
-  CombatState.setField(name,'round',next,false);
-  const el=document.getElementById('ctr-'+name.replace(/[^a-z0-9]/gi,'_'));
-  if(el) el.textContent=next;
-}
-function ctToggleAction(name,idx){
-  const s=CombatState.get(name);if(!s)return;
-  CombatState.setField(name,'actions',idx<s.actions?idx:idx+1);
-  if(window._ctUpdaters&&window._ctUpdaters[name])window._ctUpdaters[name].updateActionsSection();
-}
-function ctToggleCond(name,cond){
-  const s=CombatState.get(name);if(!s)return;
-  const conds=[...s.conds];const i=conds.indexOf(cond);
-  if(i>=0)conds.splice(i,1);else conds.push(cond);
-  CombatState.setField(name,'conds',conds);
-  if(window._ctUpdaters&&window._ctUpdaters[name])window._ctUpdaters[name].updateCondsSection();
-}
-function ctToggleCondEl(el){
-  const sKey=el.dataset.ctname;const cond=el.dataset.ctcond;
-  const name=Object.keys(window._ctBuilders||{}).find(n=>n.replace(/[^a-z0-9]/gi,'_')===sKey)||sKey;
-  ctToggleCond(name,cond);
-}
-function ctRollDie(die,sKey){
-  const sides=parseInt(die.slice(1));const roll=Math.floor(Math.random()*sides)+1;
-  const resEl=document.getElementById('ct-roll-'+sKey);const detEl=document.getElementById('ct-roll-det-'+sKey);
-  if(!resEl) return;
-  resEl.className='ct-roll-result'+(die==='D20'&&roll===20?' crit':die==='D20'&&roll===1?' fumble':'');
-  resEl.textContent=roll;
-  if(detEl){
-    if(die==='D20'&&roll===20) detEl.innerHTML='<svg class="gi gi-inl" aria-hidden="true"><use href="#gi-star-formation"/></svg> CRITICAL HIT: Natural 20!';
-    else if(die==='D20'&&roll===1) detEl.innerHTML='<svg class="gi gi-inl" aria-hidden="true"><use href="#gi-death-skull"/></svg> CRITICAL FAILURE: Natural 1';
-    else detEl.textContent=die+' roll';
-  }
-}
-function ctOppRoll(sKey){
-  const statSel=document.getElementById('ct-opp-stat-'+sKey);
-  const enemyInp=document.getElementById('ct-opp-enemy-'+sKey);
-  if(!statSel||!enemyInp) return;
-  const myStat=parseInt(statSel.value)||0;const enemyStat=parseInt(enemyInp.value)||0;
-  const myRoll=Math.floor(Math.random()*20)+1;const enemyRoll=Math.floor(Math.random()*20)+1;
-  const myTotal=myStat+myRoll;const enemyTotal=enemyStat+enemyRoll;const myWin=myTotal>enemyTotal;
-  const myDieEl=document.getElementById('ct-opp-die-'+sKey);const myTotEl=document.getElementById('ct-opp-tot-'+sKey);
-  const enDieEl=document.getElementById('ct-opp-enemy-die-'+sKey);const enTotEl=document.getElementById('ct-opp-enemy-tot-'+sKey);
-  if(myDieEl) myDieEl.innerHTML=myRoll+(myRoll===20?' <svg class="gi gi-inl" aria-hidden="true"><use href="#gi-star-formation"/></svg>':myRoll===1?' <svg class="gi gi-inl" aria-hidden="true"><use href="#gi-death-skull"/></svg>':'');
-  if(enDieEl) enDieEl.innerHTML=enemyRoll+(enemyRoll===20?' <svg class="gi gi-inl" aria-hidden="true"><use href="#gi-star-formation"/></svg>':enemyRoll===1?' <svg class="gi gi-inl" aria-hidden="true"><use href="#gi-death-skull"/></svg>':'');
-  const tie=myTotal===enemyTotal;
-  if(myTotEl){myTotEl.className='ct-opp-total'+(tie?' ':myWin?' win':' lose');myTotEl.textContent=myTotal+(tie?' TIE→Favour':'');}
-  if(enTotEl){enTotEl.className='ct-opp-total'+(tie?' ':myWin?' lose':' win');enTotEl.textContent=enemyTotal+(tie?' TIE→Favour':'');}
-}
-function ctSaveOppStat(name,sel){
-  const opt=sel.options[sel.selectedIndex];
-  if(opt)CombatState.setField(name,'oppStat',opt.dataset.stat,false);
-  const valEl=document.getElementById('ct-opp-val-'+name.replace(/[^a-z0-9]/gi,'_'));
-  if(valEl)valEl.textContent=sel.value;
-}
-function ctSaveOppEnemy(name,inp){CombatState.setField(name,'oppEnemy',parseInt(inp.value)||0,false);}
-function ctToggleMaint(name,itemId){
-  const s=CombatState.get(name);if(!s)return;
-  const maint=[...s.maint];const idx=maint.indexOf(itemId);
-  if(idx>=0)maint.splice(idx,1);else maint.push(itemId);
-  CombatState.setField(name,'maint',maint,false);
-  const sKey=name.replace(/[^a-z0-9]/gi,'_');
-  const el=document.getElementById('ctm-'+sKey+'-'+itemId);
-  if(el){const done=maint.includes(itemId);el.classList.toggle('done',done);const check=el.querySelector('.ct-maint-check');if(check) check.textContent=done?'✓':'';}
-}
-function ctClearMaint(name){
-  CombatState.setField(name,'maint',[],false);
-  if(window._ctBuilders&&window._ctBuilders[name])document.getElementById('ct-content').innerHTML=window._ctBuilders[name]();
-}
-function ctSaveNotes(name,val){CombatState.setField(name,'notes',val,false);}
-function ctCustomDmg(name,max){
-  // Build a steampunk-themed prompt modal (replaces native prompt() which is ugly on iOS Safari and may be stripped by some PWA wrappers)
-  const overlay=document.createElement('div');
-  overlay.className='modal-overlay open';
-  overlay.style.zIndex='1300';
-  overlay.innerHTML=`
-    <div style="background:linear-gradient(160deg,rgba(14,10,26,.98),rgba(20,14,8,.98));border:1px solid rgba(212,184,74,.45);border-radius:12px;padding:1.4rem 1.4rem 1.2rem;max-width:380px;width:100%;box-shadow:0 24px 70px rgba(0,0,0,.85)">
-      <div style="font-family:'Cinzel Decorative',serif;color:var(--brass-light);font-size:1.05rem;margin-bottom:.5rem;text-align:center">Custom Adjustment</div>
-      <div style="font-family:'Josefin Sans',sans-serif;font-size:.78rem;color:var(--parchment-dark);text-align:center;margin-bottom:1rem;line-height:1.5">Enter a value (e.g. <span style="color:var(--rust-light)">-7</span> for damage, <span style="color:#6BCFA8">+3</span> for healing)</div>
-      <input type="number" id="ct-cdmg-input" inputmode="numeric" autofocus style="width:100%;padding:.65rem;background:rgba(26,18,8,.7);border:1px solid rgba(212,184,74,.35);border-radius:6px;color:var(--brass-light);font-family:'Cinzel',serif;font-size:1.15rem;text-align:center;outline:none">
-      <div style="display:flex;gap:.5rem;margin-top:1rem">
-        <button id="ct-cdmg-cancel" style="flex:1;background:transparent;border:1px solid rgba(212,184,74,.3);color:var(--brass-dark);font-family:'Cinzel',serif;font-size:.85rem;padding:.6rem;border-radius:6px;cursor:pointer;transition:all .2s">Cancel</button>
-        <button id="ct-cdmg-ok" style="flex:1;background:linear-gradient(135deg,rgba(212,184,74,.22),rgba(168,106,40,.12));border:1px solid rgba(212,184,74,.5);color:var(--brass-light);font-family:'Cinzel',serif;font-size:.85rem;padding:.6rem;border-radius:6px;cursor:pointer;transition:all .2s">Apply</button>
-      </div>
-    </div>`;
-  document.body.appendChild(overlay);
-  const input=document.getElementById('ct-cdmg-input');
-  setTimeout(()=>input.focus(),50);
-  const close=()=>overlay.remove();
-  const submit=()=>{
-    const n=parseInt(input.value);
-    if(isNaN(n)){showToast('Invalid number');return;}
-    close();
-    ctAdjLife(name,n,max);
-  };
-  document.getElementById('ct-cdmg-cancel').onclick=close;
-  document.getElementById('ct-cdmg-ok').onclick=submit;
-  input.addEventListener('keydown',e=>{
-    if(e.key==='Enter'){e.preventDefault();submit();}
-    if(e.key==='Escape'){e.preventDefault();close();}
-  });
-  overlay.addEventListener('click',e=>{if(e.target===overlay)close();});
-}
-function ctUndo(name,max){
-  const field=CombatState.undo(name);
-  if(!field){showToast('Nothing to undo');return;}
-  const u=window._ctUpdaters&&window._ctUpdaters[name];
-  if(!u)return;
-  if(field==='life')u.updateLifeSection();
-  else if(field==='conds')u.updateCondsSection();
-  else if(field==='actions')u.updateActionsSection();
-  else if(window._ctBuilders&&window._ctBuilders[name])document.getElementById('ct-content').innerHTML=window._ctBuilders[name]();
-  showToast('↩ Undone: '+field);
-}
-function ctReset(name,max){
-  CombatState.reset(name,max);
-  if(window._ctBuilders&&window._ctBuilders[name])document.getElementById('ct-content').innerHTML=window._ctBuilders[name]();
-  showToast(name+' reset to full');
-}
-function ctUpdateOppStat(sKey){
-  const sel=document.getElementById('ct-opp-stat-'+sKey);const valEl=document.getElementById('ct-opp-val-'+sKey);
-  if(sel&&valEl) valEl.textContent=sel.value;
-}
-function ctToggleSchool(name,school,btn){
-  const invocs=INVOC&&INVOC[school.toLowerCase()];
-  const sKey=name.replace(/[^a-z0-9]/gi,'_');
-  const container=document.getElementById(`ct-invocs-${sKey}`);if(!container)return;
-  const wasActive=btn.classList.contains('ct-school-active');
-  btn.parentElement.querySelectorAll('.ct-school-btn').forEach(b=>{b.classList.remove('ct-school-active');b.style.background='rgba(100,40,160,.12)';});
-  if(wasActive){container.innerHTML='<div style="font-family:\'IM Fell English\',serif;font-size:.85rem;color:var(--brass-dark);text-align:center;padding:.5rem">Tap a school to see its invocations</div>';return;}
-  btn.classList.add('ct-school-active');btn.style.background='rgba(100,40,160,.35)';
-  if(!invocs||!invocs.length){container.innerHTML='<div style="color:var(--brass-dark);font-size:.82rem;padding:.5rem">No invocations found.</div>';return;}
-  container.innerHTML=invocs.map(v=>`<div class="ct-invoc" onclick="this.classList.toggle('expanded')"><div style="display:flex;justify-content:space-between"><span class="ct-invoc-name" translate="no">${v.n}</span><span class="ct-invoc-power">Power ${v.pw}</span></div><div class="ct-invoc-desc">${v.d}</div></div>`).join('');
-}
-
 // ── TERMINOLOGY & STAT DEFINITIONS ───────────────────────────────────────
 const TERM_DEFS={
   'SPD':     {title:'SPD: Speed',      type:'Characteristic',body:'How many inches the character can move per Move Action. Higher Speed characters can cross the battlefield quickly and are harder to pin down.',example:'SPD 5 = moves up to 5" per Move Action. Dodger has SPD 7.'},
@@ -7280,7 +6685,7 @@ if('serviceWorker' in navigator){
   };
   window.addEventListener('load',swStart);setTimeout(swStart,6000);
 }
-// "What's new": one card on Home after an update, once per version, on this phone only. A brand-new customer never sees it.
+// "What's new": one card on Home after an update, once per version, on this device only. A brand-new customer never sees it.
 const WHATS_NEW_FOR='1.1.19';   // change this, and the list, only when customers should see the card again
 const WHATS_NEW=['A whole new look, drawn from the rulebook.','Real 3D dice.','Every Character shows the words from the back of their card.','Rules and abilities open to their full entry from the book.','Each Alchemancer keeps their own count of Essences.','Delete a Company you no longer need.','Text size is in the menu.'];
 function showWhatsNew(){
@@ -7326,10 +6731,6 @@ window.addEventListener('appinstalled',()=>{
   if(btn)btn.style.display='none';
   _deferredPrompt=null;
 });
-function pwaInstall(){
-  if(_deferredPrompt){_deferredPrompt.prompt();_deferredPrompt.userChoice.then(()=>{_deferredPrompt=null;});}
-  else{alert('To install:\niPhone/iPad: Tap Share → "Add to Home Screen"\nAndroid: Tap menu → "Add to Home Screen"\nChrome: Look for install icon in address bar');}
-}
 
 function navTo(id,pushHistory){
   window.scrollTo(0,0);
@@ -7366,7 +6767,6 @@ function navTo(id,pushHistory){
     const t=e.target;
     if(t.closest('.modal-overlay.open'))return true;
     if(t.closest('#search-overlay'))return true;
-    if(t.closest('#combat-modal'))return true;
     const tag=t.tagName;
     if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT')return true;
     if(t.closest('.roll-hist')||t.closest('.ct-dice-row'))return true;
@@ -7844,11 +7244,11 @@ else document.addEventListener('DOMContentLoaded',xlRestore);
   /* ── SAFE SYNC (1.1.6, 2026-12-27) ─────────────────────────────────────────
      Rule: nobody loses a saved Company. Each phone remembers what it last agreed with the cloud (the "base"),
      so it can tell which side changed. Only one side changed: that side is used. Both changed: Companies are
-     kept side by side, lists are joined, and anything replaced goes into a dated safety copy on this phone.
+     kept side by side, lists are joined, and anything replaced goes into a dated safety copy on this device.
      The cloud document keeps the 1.1.5 shape {blob,updatedAt,device}, plus v:2, so older copies can read it.
      SYNC_BASE and SYNC_COPIES do not start with twisted_ on purpose: they are never uploaded. */
   var SYNC_BASE='twistedsync.v1.base',SYNC_COPIES='twistedsync.v1.copies',SYNC_SENT='twistedsync.v1.sent',P='twisted_';
-  var OWN={twisted_sync_device:1,twisted_sync_tip_seen:1,twisted_migrated_from_ghpages:1,twisted_ct_version:1};   // belongs to this phone only
+  var OWN={twisted_sync_device:1,twisted_sync_tip_seen:1,twisted_migrated_from_ghpages:1,twisted_ct_version:1};   // belongs to this device only
   var ACTIVE={twisted_companies:1,twisted_active_company:1,twisted_roster:1,twisted_roster_name:1,twisted_delights_roster:1};
   function pj(s,d){try{var v=JSON.parse(s);return v===null||v===undefined?d:v;}catch(e){return d;}}
   function same(a,b){return JSON.stringify(a)===JSON.stringify(b);}
@@ -7897,7 +7297,7 @@ else document.addEventListener('DOMContentLoaded',xlRestore);
     if(m.twisted_roster_name!==undefined&&pj(m.twisted_roster_name,null)===null&&s.name)localStorage.setItem('twisted_roster_name',JSON.stringify(String(s.name)));
     window._roster=Store.get('roster',[]);window._delightsRoster=Store.get('delights_roster',[]);
   })();}catch(e){}
-  if(window.__hurtNow)setTimeout(function(){showToast(hurtKept?'One of your saves was damaged. We kept a copy of it in Menu, under Sync. Please tell us with Report a problem.':'One of your saves is damaged and this phone is too full to keep a copy. Please free up some space, then open the app again.',10000);},2600);
+  if(window.__hurtNow)setTimeout(function(){showToast(hurtKept?'One of your saves was damaged. We kept a copy of it in Menu, under Sync. Please tell us with Report a problem.':'One of your saves is damaged and this device is too full to keep a copy. Please free up some space, then open the app again.',10000);},2600);
   function empty(c){return !c||(!c.roster.length&&!c.delights.length);}
   function blank(c){return empty(c)&&(!c||/^(My Company|Company \d+)$/.test(c.name));}
   function names(c){return c.roster.map(function(x){return x&&x.name;}).concat(c.delights.map(function(x){return x&&x.n;})).sort();}
@@ -7943,12 +7343,12 @@ else document.addEventListener('DOMContentLoaded',xlRestore);
     });
     return {list:out,lost:lost,made:made};
   }
-  /* B = what both sides last agreed on (or null), L = this phone, C = cloud. opt.cloudDeletes: a key missing in the cloud was really removed. */
+  /* B = what both sides last agreed on (or null), L = this device, C = cloud. opt.cloudDeletes: a key missing in the cloud was really removed. */
   function mergeSaves(B,L,C,opt){
     opt=opt||{};
     var lc=companiesOf(L),cc=companiesOf(C),bc=B?companiesOf(B):null;
     var m;
-    if(opt.oldWriter){m=mergeCompanies(null,cc.list,lc.list);m.lost={L:m.lost.C,C:m.lost.L};}   // this phone's list first, theirs added beside it
+    if(opt.oldWriter){m=mergeCompanies(null,cc.list,lc.list);m.lost={L:m.lost.C,C:m.lost.L};}   // this device's list first, theirs added beside it
     else m=mergeCompanies(bc&&bc.list,lc.list,cc.list);
     var lost=m.lost,out={};
     var l=rest(L),c=rest(C),b=B?rest(B):{},keys={},k;
@@ -7982,7 +7382,7 @@ else document.addEventListener('DOMContentLoaded',xlRestore);
   function meaning(m){return JSON.stringify([companiesOf(m).list,rest(m)]);}   // what matters, without which Company happens to be open
   function hasSaves(m){return !companiesOf(m).list.every(blank)||Object.keys(rest(m)).length>0;}
   function readBase(uid){try{var b=JSON.parse(localStorage.getItem(SYNC_BASE)||'null');return b&&b.uid===uid&&b.map?b.map:null;}catch(e){return null;}}
-  /* Whose saves are on this phone: the last account that synced here. '?' = not known (account deleted, or an untagged copy brought back). */
+  /* Whose saves are on this device: the last account that synced here. '?' = not known (account deleted, or an untagged copy brought back). */
   function baseUid(){try{return (JSON.parse(localStorage.getItem(SYNC_BASE)||'null')||{}).uid||null;}catch(e){return null;}}
   function markOwner(uid){try{localStorage.setItem(SYNC_BASE,JSON.stringify({uid:uid}));}catch(e){}}
   function othersSaves(uid){var b=baseUid();return !!b&&b!==uid;}
@@ -7999,7 +7399,7 @@ else document.addEventListener('DOMContentLoaded',xlRestore);
     while(a.length){try{localStorage.setItem(SYNC_COPIES,JSON.stringify(a));return true;}catch(e){if(a.length===1)return false;a.pop();}}
     return false;
   }
-  /* Write a merged set to this phone. All or nothing: if the phone is full, everything goes back as it was. */
+  /* Write a merged set to this device. All or nothing: if the phone is full, everything goes back as it was. */
   function applyLocal(map,before,keepOthers){
     var done=[],k;
     try{
@@ -8017,12 +7417,12 @@ else document.addEventListener('DOMContentLoaded',xlRestore);
     var box=document.getElementById('sync-copies');if(!box)return;var a=readCopies().filter(mine),bad=damagedCopies();bad=bad.length?JSON.stringify(bad):null;
     box.style.display=a.length||bad?'block':'none';box.innerHTML='';
     if(bad){
-      var p=document.createElement('div');p.textContent='A damaged save is kept on this phone. To see if we can rescue it, copy it and paste it into Report a problem.';p.style.cssText='font-size:.82rem;line-height:1.4;';box.appendChild(p);
+      var p=document.createElement('div');p.textContent='A damaged save is kept on this device. To see if we can rescue it, copy it and paste it into Report a problem.';p.style.cssText='font-size:.82rem;line-height:1.4;';box.appendChild(p);
       var q=document.createElement('button');q.type='button';q.textContent='Copy the damaged save';q.style.cssText='display:block;width:100%;min-height:44px;margin:.4rem 0 .8rem;border-radius:8px;border:1px solid rgba(212,184,74,.5);background:transparent;color:inherit;font-family:inherit;font-size:.82rem;cursor:pointer;';
-      q.onclick=function(){try{navigator.clipboard.writeText(bad).then(function(){showToast('Copied');},function(){showToast('Could not copy on this phone');});}catch(e){showToast('Could not copy on this phone');}};box.appendChild(q);
+      q.onclick=function(){try{navigator.clipboard.writeText(bad).then(function(){showToast('Copied');},function(){showToast('Could not copy on this device');});}catch(e){showToast('Could not copy on this device');}};box.appendChild(q);
     }
     if(!a.length)return;
-    var h=document.createElement('div');h.textContent='Safety copies on this phone';h.style.cssText='font-weight:600;font-size:.85rem;margin-bottom:.2rem;';box.appendChild(h);
+    var h=document.createElement('div');h.textContent='Safety copies on this device';h.style.cssText='font-weight:600;font-size:.85rem;margin-bottom:.2rem;';box.appendChild(h);
     var n=document.createElement('div');n.textContent='The app keeps one of these before it replaces anything. Tap one to bring it back.';n.style.cssText='font-size:.78rem;line-height:1.4;margin-bottom:.4rem;';box.appendChild(n);
     a.forEach(function(x){
       var c=companiesOf(x.map).list.filter(function(y){return !blank(y);}).map(function(y){return y.name;}).join(', ')||'no Companies';
@@ -8065,7 +7465,7 @@ else document.addEventListener('DOMContentLoaded',xlRestore);
   function show(id,v){var e=document.getElementById(id);if(e)e.style.display=v;}
   function early(id){wanted={id:id,at:Date.now()};setStatus('Getting sign-in ready\u2026');loadSignIn();}
   ['google-signin-btn','apple-signin-btn'].forEach(function(id){var e=document.getElementById(id);if(e)e.onclick=function(){early(id);};});
-  function wasSignedIn(){   // is a sign-in kept on this phone? true, false, or null when it cannot be told
+  function wasSignedIn(){   // is a sign-in kept on this device? true, false, or null when it cannot be told
     return new Promise(function(done){
       setTimeout(function(){done(null);},1500);
       try{
@@ -8116,7 +7516,7 @@ else document.addEventListener('DOMContentLoaded',xlRestore);
     function clearPendingDelete(){pendingDeleteUid=null;if(pendingDeleteTimer){clearTimeout(pendingDeleteTimer);pendingDeleteTimer=null;}}
     function armPendingDelete(uid){pendingDeleteUid=uid;if(pendingDeleteTimer)clearTimeout(pendingDeleteTimer);pendingDeleteTimer=setTimeout(function(){pendingDeleteUid=null;pendingDeleteTimer=null;},180000);}
     function delFail(e){return e&&e.half?'Your account could not be removed yet. Please tap Delete account again.':'Nothing was deleted. Check your internet, then try again.';}
-    function finishDelete(uid){deleting=true;var viaApple=false;try{viaApple=auth.currentUser.providerData.some(function(x){return x&&x.providerId==='apple.com';});}catch(e){}return running.catch(function(){}).then(function(){return fsMod.runTransaction(db,function(tx){return tx.get(docRef(uid)).then(function(d){if(d.exists())tx.delete(docRef(uid));});});}).then(function(){return auth.currentUser.delete().catch(function(e){e=e||{};try{e.half=true;}catch(x){}throw e;});}).then(function(){deleting=false;try{localStorage.removeItem(SYNC_SENT);}catch(e){}if(baseUid())markOwner('?');setStatus('Your account and everything saved online were deleted. The Companies on this phone are still here.'+(viaApple?' If Twisted still shows in your Apple Account, you can remove it: in Settings tap your name, then Sign in with Apple (on older iOS: Sign-In & Security first), choose Twisted and tap Delete (or Stop Using).':''));},function(e){deleting=false;setTimeout(syncNow,12000);throw e;});}
+    function finishDelete(uid){deleting=true;var viaApple=false;try{viaApple=auth.currentUser.providerData.some(function(x){return x&&x.providerId==='apple.com';});}catch(e){}return running.catch(function(){}).then(function(){return fsMod.runTransaction(db,function(tx){return tx.get(docRef(uid)).then(function(d){if(d.exists())tx.delete(docRef(uid));});});}).then(function(){return auth.currentUser.delete().catch(function(e){e=e||{};try{e.half=true;}catch(x){}throw e;});}).then(function(){deleting=false;try{localStorage.removeItem(SYNC_SENT);}catch(e){}if(baseUid())markOwner('?');setStatus('Your account and everything saved online were deleted. The Companies on this device are still here.'+(viaApple?' If Twisted still shows in your Apple Account, you can remove it: in Settings tap your name, then Sign in with Apple (on older iOS: Sign-In & Security first), choose Twisted and tap Delete (or Stop Using).':''));},function(e){deleting=false;setTimeout(syncNow,12000);throw e;});}
     /* Apple asks that deleting an account also cancels Sign in with Apple for this app (App Review 5.1.1(v)). Done just before the delete, while
        still signed in. In the iPhone app (1.0.2 and newer) the shell passes Apple's one-time code; in a pop-up Firebase gives a token.
        Best effort, 8 seconds at most: a hiccup at Apple must never stop anyone deleting their account. */
@@ -8146,7 +7546,7 @@ else document.addEventListener('DOMContentLoaded',xlRestore);
     function goodStatus(){if(currentUser)setStatus('Synced as '+(currentUser.email||currentUser.displayName||'your account'));}
     function typing(){var e=document.activeElement;return !!e&&(e.tagName==='TEXTAREA'||(e.tagName==='INPUT'&&!/^(button|checkbox|radio|range|submit)$/.test(e.type)));}
     /* In use: a box being filled in, a finger on the glass, or an Undo still on offer. The change waits; nothing is asked of the network meanwhile. */
-    function inUse(){return typing()||Date.now()-touched<400||!!document.getElementById('undo-bar')||!!document.getElementById('ct-cdmg-input');}
+    function inUse(){return typing()||Date.now()-touched<400||!!document.getElementById('undo-bar');}
     var touched=0,held=false,waiting=0;
     ['pointerdown','pointerup','pointercancel','touchstart','touchend','touchcancel'].forEach(function(t){addEventListener(t,function(e){
       touched=Date.now();if(e.pointerType==='touch')return;   // fingers are followed by the touch events: scrolling cancels the pointer, not the finger
@@ -8158,7 +7558,7 @@ else document.addEventListener('DOMContentLoaded',xlRestore);
       if(syncing){again=true;return Promise.resolve();}
       syncing=true;again=false;
       var uid=currentUser.uid,L=null,res=null,cloud=null,line=null,other=false;
-      function owner(){if(!other)return uid;var b=baseUid(),m=b&&readBase(b);return m&&meaning(m)===meaning(L)?b:null;}   // null: whose they are is not certain, so everyone on this phone can find the copy
+      function owner(){if(!other)return uid;var b=baseUid(),m=b&&readBase(b);return m&&meaning(m)===meaning(L)?b:null;}   // null: whose they are is not certain, so everyone on this device can find the copy
       return running=fsMod.runTransaction(db,function(tx){
         if(!currentUser||currentUser.uid!==uid)return Promise.reject({code:'signed-out'});   // a retry must never read the next person's saves
         return tx.get(docRef(uid)).then(function(snap){
@@ -8194,10 +7594,10 @@ else document.addEventListener('DOMContentLoaded',xlRestore);
         syncing=false;failed=0;
         if(!currentUser||currentUser.uid!==uid)return currentUser?syncNow():undefined;
         var now=gatherLocal();
-        if(meaning(now)!==meaning(L)||now.twisted_active_company!==L.twisted_active_company){again=false;if(other)return syncNow();if(res.lost.L&&!keepCopy(L,'this phone',owner())){setStatus('Your phone is out of space. Free some up, then open the app again to sync.');return;}writeBase(uid,L,line);return syncNow();}   // changed while we were syncing: go round again before touching this phone
+        if(meaning(now)!==meaning(L)||now.twisted_active_company!==L.twisted_active_company){again=false;if(other)return syncNow();if(res.lost.L&&!keepCopy(L,'this phone',owner())){setStatus('Your phone is out of space. Free some up, then open the app again to sync.');return;}writeBase(uid,L,line);return syncNow();}   // changed while we were syncing: go round again before touching this device
         var differs=meaning(res.map)!==meaning(L)||(damaged(L)&&!damaged(res.map));
         if(differs&&(inUse()||(held&&Date.now()-touched<10000))){
-          /* What this phone had is already in the cloud: remember that, so newer changes from elsewhere are not taken for a clash. */
+          /* What this device had is already in the cloud: remember that, so newer changes from elsewhere are not taken for a clash. */
           if(!other&&!startDamaged&&!damaged(L)&&(!res.lost.L||keepCopy(L,'this phone',owner())))writeBase(uid,L,line);
           whenFree();goodStatus();return;}
         if(differs){
@@ -8212,13 +7612,13 @@ else document.addEventListener('DOMContentLoaded',xlRestore);
       }).catch(function(e){
         syncing=false;if(!currentUser||currentUser.uid!==uid){failed=0;return currentUser?syncNow():undefined;}
         if(e&&e.code==='ask-first'){
-          answer={uid:uid,add:window.confirm('This phone has Companies from another account. Copy them into this account too?\n\nOK: copy them.\nCancel: start fresh. The other Companies stay safe on this phone.')};
+          answer={uid:uid,add:window.confirm('This phone has Companies from another account. Copy them into this account too?\n\nOK: copy them.\nCancel: start fresh. The other Companies stay safe on this device.')};
           return syncNow();
         }
         failed++;
-        if(e&&e.code==='bad-cloud-copy')setStatus('Your online copy could not be read, so syncing is paused. Your saves on this phone are safe. Tap Report a problem below and we will help.');
+        if(e&&e.code==='bad-cloud-copy')setStatus('Your online copy could not be read, so syncing is paused. Your saves on this device are safe. Tap Report a problem below and we will help.');
         else if(e&&e.code==='phone-full')setStatus('Your phone is out of space. Free some up, then open the app again to sync.');
-        else{setStatus('Saved on this phone. It will sync when you have internet.');if(failed<4)setTimeout(syncNow,failed*15000);}
+        else{setStatus('Saved on this device. It will sync when you have internet.');if(failed<4)setTimeout(syncNow,failed*15000);}
       });
     }
     /* Finish the last save before signing out, so it reaches this account and not the next person's. */
@@ -8228,7 +7628,7 @@ else document.addEventListener('DOMContentLoaded',xlRestore);
       function saved(){var b=readBase(uid);return !!b&&meaning(b)===meaning(gatherLocal());}
       function finish(){
         if(over)return;over=true;if(!currentUser||currentUser.uid!==uid)return;
-        if(saved()||!hasSaves(gatherLocal())||window.confirm('Your latest changes are not saved online yet. They are safe on this phone. Sign out anyway?'))authMod.signOut(auth);
+        if(saved()||!hasSaves(gatherLocal())||window.confirm('Your latest changes are not saved online yet. They are safe on this device. Sign out anyway?'))authMod.signOut(auth);
         else{setStatus('Still signed in. Your changes will sync when you have internet.');syncNow();}
       }
       setTimeout(finish,8000);
@@ -8247,7 +7647,7 @@ else document.addEventListener('DOMContentLoaded',xlRestore);
     var ab=document.getElementById('apple-signin-btn');
     if(ab){ab.onclick=function(){clearPendingDelete();setStatus('Opening Apple sign-in…');if(appleNative){try{window.webkit.messageHandlers.startAppleSignIn.postMessage({});return;}catch(e){}}authMod.signInWithPopup(auth,appleProvider,RESOLVER).catch(function(e){setStatus('Sign-in didn’t complete. Tap the button to try again');});};}
     var delBtn=document.getElementById('delete-account-btn');
-    if(delBtn){delBtn.onclick=function(){if(!currentUser){setStatus('Sign in first to manage your account.');return;}if(!window.confirm('Delete your account and everything saved online? This cannot be undone. The Companies on this phone stay here.'))return;var uid=currentUser.uid;var isApple=!!(currentUser.providerData[0]&&currentUser.providerData[0].providerId==='apple.com');setStatus('Deleting your account…');currentUser.getIdTokenResult().then(function(r){var t=(r&&r.authTime)?new Date(r.authTime).getTime():0;if(t&&(Date.now()-t)<4*60*1000&&!isApple){return finishDelete(uid);}return reauthThenDelete(uid,isApple);}).catch(function(e){if(e&&e.code==='auth/requires-recent-login'){return reauthThenDelete(uid,isApple);}setStatus(delFail(e));});};}
+    if(delBtn){delBtn.onclick=function(){if(!currentUser){setStatus('Sign in first to manage your account.');return;}if(!window.confirm('Delete your account and everything saved online? This cannot be undone. The Companies on this device stay here.'))return;var uid=currentUser.uid;var isApple=!!(currentUser.providerData[0]&&currentUser.providerData[0].providerId==='apple.com');setStatus('Deleting your account…');currentUser.getIdTokenResult().then(function(r){var t=(r&&r.authTime)?new Date(r.authTime).getTime():0;if(t&&(Date.now()-t)<4*60*1000&&!isApple){return finishDelete(uid);}return reauthThenDelete(uid,isApple);}).catch(function(e){if(e&&e.code==='auth/requires-recent-login'){return reauthThenDelete(uid,isApple);}setStatus(delFail(e));});};}
     /* popup keeps auth in-window; no redirect result to process */
     authMod.onAuthStateChanged(auth,function(user){
       currentUser=user;signedUid=user?user.uid:null;window.__authKnown=true;setTimeout(window.__syncOffer,50);answer=null;if(unsub){unsub();unsub=null;}
