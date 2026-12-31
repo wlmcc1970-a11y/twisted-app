@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <style>:root{--fb-accent:#d4b84a;--fb-accent-ink:#1a140a}</style>
-<script>window.DIGIRUNE_FEEDBACK={app:'Twisted Companion',version:'1.1.24',endpoint:'https://digirune-feedback.will-6d6.workers.dev/report',siteKey:'0x4AAAAAAFW88K0K9FyRmEzA',fallbackEmail:'will@digirunestudios.com',aiNotice:'I understand my note may be read with help from an AI service (Anthropic).'};</script>
+<script>window.DIGIRUNE_FEEDBACK={app:'Twisted Companion',version:'1.1.26',endpoint:'https://digirune-feedback.will-6d6.workers.dev/report',siteKey:'0x4AAAAAAFW88K0K9FyRmEzA',fallbackEmail:'will@digirunestudios.com',aiNotice:'I understand my note may be read with help from an AI service (Anthropic).'};</script>
 <script src="digirune-feedback.js"></script>
 
 <script>
@@ -2320,7 +2320,7 @@ const Store={
 };
 
 // ── APP VERSION (diagnostic) ─────────────────────────────
-const APP_VERSION='1.1.24';   // bump together with CACHE in sw.js (twisted-v1054 = 1.1.24)
+const APP_VERSION='1.1.26';   // bump together with CACHE in sw.js (twisted-v1056 = 1.1.26)
 
 // ── HTML ESCAPE HELPER (XSS guard for user-injected strings) ──
 function escapeHTML(s){
@@ -6174,6 +6174,8 @@ function toggleSearch(){
     setTimeout(()=>inp.focus(),50);
   }
 }
+/* Touch log (1.1.26): off for everyone; typing touchlog in Search starts it until the app is closed. Stays on the phone. */
+document.addEventListener('input',e=>{if(e.target.id==='global-search'&&!window.__touchlog&&e.target.value.replace(/\s/g,'').toLowerCase()==='touchlog'){const s=document.createElement('script');s.src='touchlog.js';s.onload=()=>{toggleSearch();showToast('Touch log is on')};s.onerror=()=>showToast('Touch log needs internet the first time');document.body.appendChild(s)}});
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){
     if(document.getElementById('search-overlay').style.display!=='none')toggleSearch();
