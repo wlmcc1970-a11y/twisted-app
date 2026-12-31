@@ -1039,7 +1039,7 @@ main #co-del-yes{background:#8F2B12!important;border-color:#8F2B12!important;col
 main .ess-any .ess-pips{flex-wrap:wrap}
 main .ess-row.ess-any{display:grid!important;grid-template-columns:1fr auto!important;row-gap:12px}main .ess-any .ess-pips{grid-column:1/-1;grid-row:2;display:grid!important;grid-template-columns:repeat(auto-fill,29px);gap:10px 8px!important;max-width:300px;justify-content:start}main .ess-any .lk-b{grid-column:2;grid-row:1}
 #m-body .stat-pill[data-school]{margin:0 8px 8px 0}
-@media (min-width:390px){main .ess-row:not(.ess-any) .ess-pips:not(:has(.pip:nth-child(6))) .pip{width:33px!important;height:33px!important}main .ess-row:not(.ess-any) .ess-pips:not(:has(.pip:nth-child(6))){justify-content:flex-start;gap:6px!important}}
+@media (min-width:410px){main .ess-row:not(.ess-any) .ess-pips:not(:has(.pip:nth-child(6))) .pip{width:33px!important;height:33px!important}main .ess-row:not(.ess-any) .ess-pips:not(:has(.pip:nth-child(6))){justify-content:flex-start;gap:6px!important}}
 /* a tap lands on the pip under the finger */
 main .pip::after,main .dom-pip::after{width:auto!important;height:auto!important;transform:none!important;border-radius:0!important}
 main .pip::after{inset:-10px -2px!important}main .ess-any .pip::after{inset:-5px -4px!important}
