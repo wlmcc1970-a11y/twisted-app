@@ -336,26 +336,32 @@ var e0=LK.each;LK.each=function(){e0&&e0();where();var p=LK.page();if(p==='compa
 
 LK.start();LK.ok=true;
 
-/* 1.1.22: buttons answer the finger at once, and a firm or slightly rolling press still counts */
+/* 1.1.24: buttons answer the finger at once. After a scroll the page keeps creeping for a second or two, and phones throw away
+   a tap made then; if the page was only creeping, or the finger rolled a little, the button still opens its page. */
 (function(){
   var D=document,SEL='.welcome-card,.nav-btn,.filter-pill,.faction-tab,.header-icon-btn,.hamburger-btn,.mobile-nav-item,.rules-nav-item,.draw-btn,.gen-btn,.lk-tile,.lk-b,button',
-      GO='.welcome-card:not([data-k=shop]),.nav-btn,.mobile-nav-item,.rules-nav-item,.faction-tab,#lk-bar button,.lk-shb';   // only buttons that open a page may be pressed for you: never a roll, a delete or a sign-in
-  var down=null,x=0,y=0,t0=0,sy=0,lastScroll=0,moved=false,clicked=0,wait=0,saved=null,savedAt=0;
-  function up(){if(down){var d=down;down=null;setTimeout(function(){d.classList.remove('tw-down')},110)}}
-  addEventListener('scroll',function(){lastScroll=Date.now();moved=true;up()},{passive:true,capture:true});
+      GO='.welcome-card:not([data-k=shop]),.nav-btn,.mobile-nav-item,.rules-nav-item,.faction-tab,#lk-bar button,.lk-shb,.char-card,.glo-entry',   // only things that open something may be pressed for you: never a roll, a delete or a sign-in
+      OWN='button,a,input,select,textarea,label,[onclick],[role=button]';
+  var hit=null,lit=null,tgt=null,x=0,y=0,t0=0,sy=0,bad=true,glide=false,clicked=false,wait=0,show=0,saved=false,savedAt=0,trail=[];
+  function on(){clearTimeout(show);show=0;if(lit)lit.classList.add('tw-down')}
+  function off(ms){clearTimeout(show);show=0;var d=lit;lit=null;if(d)setTimeout(function(){d.classList.remove('tw-down')},ms)}
+  function speed(){var n=performance.now(),a=trail.filter(function(h){return n-h[0]<130});return a.length<2?0:Math.abs(a[a.length-1][1]-a[0][1])/Math.max(16,n-a[0][0])}
+  addEventListener('scroll',function(e){if(e.target!==D)return;trail.push([performance.now(),scrollY]);if(trail.length>14)trail.shift();
+    if(hit&&Math.abs(scrollY-sy)>16){bad=true;off(0)}},{passive:true,capture:true});
   D.addEventListener('touchstart',function(e){
-    clearTimeout(wait);wait=0;saved=null;up();if(e.touches.length!==1)return;
-    var b=e.target.closest&&e.target.closest(SEL);if(!b||b.disabled)return;
-    var p=e.touches[0];x=p.clientX;y=p.clientY;t0=Date.now();sy=scrollY;moved=t0-lastScroll<120;clicked=0;
-    down=b;if(!moved)b.classList.add('tw-down')},{passive:true,capture:true});
-  D.addEventListener('touchmove',function(e){var p=e.touches[0];if(down&&(Math.abs(p.clientX-x)>14||Math.abs(p.clientY-y)>14)){moved=true;up()}},{passive:true,capture:true});
-  D.addEventListener('touchcancel',up,{passive:true,capture:true});
+    clearTimeout(wait);wait=0;saved=false;off(0);hit=null;bad=true;if(e.touches.length!==1||!e.target.closest)return;
+    var b=e.target.closest(SEL),v=speed();lit=b&&!b.disabled?b:null;hit=lit||e.target.closest(GO);if(!hit)return;
+    var p=e.touches[0];tgt=e.target;x=p.clientX;y=p.clientY;t0=Date.now();sy=scrollY;clicked=false;glide=v>.02;bad=v>.75;   // still really moving: that touch only stops the page
+    if(bad)lit=null;else show=setTimeout(on,40)},{passive:true,capture:true});
+  D.addEventListener('touchmove',function(e){var p=e.touches[0];if(hit&&!bad&&(Math.abs(p.clientX-x)>14||Math.abs(p.clientY-y)>14)){bad=true;off(0)}},{passive:true,capture:true});
+  D.addEventListener('touchcancel',function(){bad=true;hit=null;off(0)},{passive:true,capture:true});
   D.addEventListener('touchend',function(e){
-    var b=down;up();if(!b||moved||e.touches.length||Math.abs(scrollY-sy)>2)return;
-    var ms=Date.now()-t0;if(ms>1200||!b.matches(GO))return;
+    var b=hit,t=tgt;hit=null;if(!b||bad||e.touches.length){off(0);return}
+    on();off(130);if(Date.now()-t0>1200||Math.abs(scrollY-sy)>16||!b.matches(GO))return;
+    var own=t.closest(OWN);if(own&&own!==b&&b.contains(own))return;
     /* the phone normally sends the tap itself; only if it never arrives do we press the button */
-    wait=setTimeout(function(){wait=0;if(clicked||!b.isConnected||!b.offsetParent)return;saved=b;savedAt=Date.now();b.click()},380)},{passive:true,capture:true});
+    wait=setTimeout(function(){wait=0;if(clicked||!b.isConnected||!b.offsetWidth)return;saved=true;savedAt=Date.now();b.click()},glide?160:360)},{passive:true,capture:true});
   D.addEventListener('click',function(e){
-    if(!e.isTrusted)return;clicked=1;clearTimeout(wait);wait=0;
-    if(saved&&Date.now()-savedAt<700){saved=null;e.preventDefault();e.stopImmediatePropagation()}},true);
+    if(!e.isTrusted)return;clicked=true;clearTimeout(wait);wait=0;
+    if(saved&&Date.now()-savedAt<700){saved=false;e.preventDefault();e.stopImmediatePropagation()}},true);
 })();
