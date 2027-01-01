@@ -4,8 +4,8 @@
 // saved page, while the fresh one is fetched behind it and shows on the next open. Never a half page or an error page.
 // Bump CACHE when deploying updates (keep it in lockstep with the on-screen version stamp).
 
-const CACHE='twisted-v1072';   // 1.1.42 (clear words while Apple asks to confirm a delete; 1.1.40: deleting an Apple account names the iPhone app when it asks Apple to forget Twisted; 1.1.38: translate note: Apple does the translating, seen on a real iPhone; 1.1.36: Apple Account removal steps as Apple writes them today; 1.1.34: dice sounds heard on iPhone; translate steps written from a real iPhone; 1.1.32: Safari translate steps as Apple writes them; 1.1.30: old combat tracker code removed; 1.1.28: touch log and the look switch removed; 1.1.24: taps count while the page is still creeping after a scroll; 1.1.22: report form names the AI service; steps to remove Twisted from an Apple Account); bump together with APP_VERSION in index.html
-const LOOK_CACHE='twisted-look-d9f5e676d3';   // the new look's own files: only on phones where it is switched on
+const CACHE='twisted-v1074';   // 1.1.44 (iPhone: dice sound comes back after leaving the app, dice rebuild themselves if the phone drops the 3D; 1.1.42: clear words while Apple asks to confirm a delete; 1.1.40: deleting an Apple account names the iPhone app when it asks Apple to forget Twisted; 1.1.38: translate note: Apple does the translating, seen on a real iPhone; 1.1.36: Apple Account removal steps as Apple writes them today; 1.1.34: dice sounds heard on iPhone; translate steps written from a real iPhone; 1.1.32: Safari translate steps as Apple writes them; 1.1.30: old combat tracker code removed; 1.1.28: touch log and the look switch removed; 1.1.24: taps count while the page is still creeping after a scroll; 1.1.22: report form names the AI service; steps to remove Twisted from an Apple Account); bump together with APP_VERSION in index.html
+const LOOK_CACHE='twisted-look-762d7a7060';   // the new look's own files: only on phones where it is switched on
 const NAV_WAIT=250;
 const FONT_CACHE='twisted-fonts-v1';
 const LIB_CACHE='twisted-libs-v1';
