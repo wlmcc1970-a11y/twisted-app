@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <style>:root{--fb-accent:#d4b84a;--fb-accent-ink:#1a140a}</style>
-<script>window.DIGIRUNE_FEEDBACK={app:'Twisted Companion',version:'1.1.40',endpoint:'https://digirune-feedback.will-6d6.workers.dev/report',siteKey:'0x4AAAAAAFW88K0K9FyRmEzA',fallbackEmail:'will@digirunestudios.com',aiNotice:'I understand my note may be read with help from an AI service (Anthropic).'};</script>
+<script>window.DIGIRUNE_FEEDBACK={app:'Twisted Companion',version:'1.1.42',endpoint:'https://digirune-feedback.will-6d6.workers.dev/report',siteKey:'0x4AAAAAAFW88K0K9FyRmEzA',fallbackEmail:'will@digirunestudios.com',aiNotice:'I understand my note may be read with help from an AI service (Anthropic).'};</script>
 <script src="digirune-feedback.js"></script>
 
 <script>
@@ -2308,7 +2308,7 @@ const Store={
 };
 
 // ── APP VERSION (diagnostic) ─────────────────────────────
-const APP_VERSION='1.1.40';   // bump together with CACHE in sw.js (twisted-v1070 = 1.1.40)
+const APP_VERSION='1.1.42';   // bump together with CACHE in sw.js (twisted-v1072 = 1.1.42)
 
 // ── HTML ESCAPE HELPER (XSS guard for user-injected strings) ──
 function escapeHTML(s){
@@ -7532,7 +7532,7 @@ else document.addEventListener('DOMContentLoaded',xlRestore);
       return Promise.race([Promise.resolve(job).catch(function(){return false;}),new Promise(function(a){setTimeout(a,8000);})]);
     }
     function reauthThenDelete(uid,isApple){
-      setStatus('Please confirm it’s you to finish deleting…');
+      setStatus(isApple&&appleNative?'To finish deleting, confirm on Apple’s card below. Its button may say “Sign In”, but it only proves it’s you.':'To finish deleting, sign in once more. It only proves it’s you.');
       if(isApple&&appleNative){try{armPendingDelete(uid);window.webkit.messageHandlers.startAppleSignIn.postMessage({});return;}catch(e){clearPendingDelete();}}
       if(!isApple&&googleNative){try{armPendingDelete(uid);window.webkit.messageHandlers.startGoogleSignIn.postMessage({});return;}catch(e){clearPendingDelete();}}
       var p=isApple?appleProvider:provider;
