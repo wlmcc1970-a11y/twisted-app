@@ -1059,3 +1059,4 @@ main .pip.pip-any{background:radial-gradient(circle at 38% 34%,#fff6d8 0 12%,#e7
 button,a,select,label,[role=button],[onclick],.welcome-card,.nav-btn,.char-card,.glo-entry,.filter-pill{touch-action:manipulation}
 .tw-down{scale:.965;filter:brightness(.86)!important;transition:none!important;animation:none!important}
 @media (prefers-reduced-motion:reduce){.tw-down{scale:1}}
+@media (min-width:821px){html[data-page=dice] .section-header.tw-banner>.lk-op,html[data-page=dice] .lk-op::after{height:82px}html[data-page=dice] .section-header.tw-banner>.lk-op::before{display:block;inset:0 0 auto;height:10px;background:var(--cloth) center/553px 167px,var(--band);transition:none}}
