@@ -141,7 +141,7 @@ LK.onDice=function(s){var $=LK.$,el=LK.el,D=window.TWDice;if(!D)return;
     LK.$$('.lk-dtab',nav).forEach(function(b){b.addEventListener('click',function(){if(D.busy)D.skip();var k=b.getAttribute('data-t');show(k);rest(k)})});
     $('#dd').addEventListener('change',function(){if(tool()==='dmg'&&!D.busy){chips.innerHTML='';rest('dmg')}});});
   LK.$$('#opp-clear-btn,#dmg-clear-btn,#scatter-clear-btn',bar).concat([line.lastElementChild]).forEach(function(b){b.addEventListener('click',function(){var k=b===line.lastElementChild?'main':tool();done[k]=0;if(tool()===k)show(k)})});
-  var sb=$('.tw-snd',bar);sb.type='button';sb.setAttribute('aria-label','Dice sounds');sb.setAttribute('aria-pressed','true');sb.onclick=function(){var on=!D.sound();D.sound(on);sb.setAttribute('aria-pressed',on)}};
+  var sb=$('.tw-snd',bar);sb.type='button';sb.setAttribute('aria-label','Dice sounds');var off=0;try{off=localStorage.getItem('tw_dice_sound')==='off'}catch(e){}if(off)D.sound(false);sb.setAttribute('aria-pressed',off?'false':'true');sb.onclick=function(){var on=!D.sound();D.sound(on);sb.setAttribute('aria-pressed',on);try{localStorage.setItem('tw_dice_sound',on?'on':'off')}catch(e){}}};
 })();
 (function(){var F={dickensians:'#3F4A1D',servants:'#006A71',scions:'#9A5508',guild:'#50605C'};LK.each=function(){LK.$$('.char-card:not(.tw-c)').forEach(function(c){c.classList.add('tw-c');var n=LK.$('.char-name',c);if(n)c.style.setProperty('--fc',F[LK.fac(n.textContent.trim())])})}})();
 /* the Archivist's Letter card appears after all five eggs are found: give it a place on the new Home */
